@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astro App — UI/UX Case Study · Ananya Raj Khatiwada</title>
+<meta name="description" content="Astro App: bringing ancient guidance to a modern orbit. A trusted, all-in-one astrology platform with verified experts, live sessions, and guided remedies. UI/UX case study.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230D0A22'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23F6A52A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Nunito+Sans:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0C0920; --night-2:#13103A; --indigo:#241C5C; --indigo-soft:#2E2570;
+  --marigold:#F6A52A; --saffron:#FF8A2B; --gold:#FFD27A;
+  --cream:#F7ECD6; --ink:#F3EEE0; --muted:#B2A8D4; --faint:#7E76A6;
+  --online:#46D38A; --live:#FF5C72;
+  --line:rgba(255,255,255,.12); --line-2:rgba(255,255,255,.07);
+  --serif:"Fraunces",Georgia,serif; --body:"Nunito Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",monospace;
+  --ease:cubic-bezier(.16,1,.3,1); --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:clip;position:relative}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
+::selection{background:var(--marigold);color:var(--night)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:560;letter-spacing:-.01em;line-height:1.02}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:clamp(20px,5vw,56px)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.gold{color:var(--gold)}
+.mari{color:var(--marigold)}
+
+/* deep-space backdrop */
+.sky{position:fixed;inset:0;z-index:-3;background:
+  radial-gradient(120% 80% at 50% -10%, #1B1550 0%, transparent 55%),
+  radial-gradient(90% 70% at 85% 20%, rgba(246,165,42,.10) 0%, transparent 50%),
+  radial-gradient(80% 60% at 10% 80%, rgba(110,80,220,.16) 0%, transparent 55%),
+  linear-gradient(180deg,#0C0920 0%,#0A0718 100%)}
+#stars{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.04;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ============ NAV ============ */
+header.nav{position:fixed;inset:0 0 auto 0;z-index:60;height:64px;display:flex;align-items:center;transition:background .4s var(--ease),border-color .4s var(--ease),backdrop-filter .4s}
+header.nav.scrolled{background:rgba(12,9,32,.72);backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid var(--line-2)}
+.nav-in{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:clamp(20px,5vw,56px);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.back{display:inline-flex;align-items:center;gap:9px;font-size:14px;color:var(--muted);font-weight:600;transition:color .2s}
+.back:hover{color:var(--ink)}
+.back svg{width:16px;height:16px}
+.nav-mid{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;background:var(--marigold);color:var(--night);padding:9px 16px;border-radius:999px;transition:transform .25s var(--ease),background .25s}
+.nav-cta:hover{transform:translateY(-1px);background:var(--gold)}
+.scroll-bar{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--saffron),var(--gold));z-index:70;box-shadow:0 0 16px rgba(255,210,122,.6)}
+
+/* ============ HERO — split layout ============ */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;padding:96px clamp(32px,6vw,80px) 80px;overflow:hidden;gap:clamp(40px,5vw,80px);max-width:1400px;margin:0 auto}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 70% at 72% 48%,rgba(246,165,42,.09) 0%,transparent 65%),radial-gradient(40% 55% at 0% 50%,rgba(110,80,220,.11) 0%,transparent 60%);pointer-events:none;z-index:0}
+.orbits{position:relative;display:grid;place-items:center;z-index:1}
+.orbits::after{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(circle,rgba(246,165,42,.07),transparent 65%);pointer-events:none}
+.orbit-sys{position:relative;width:min(100%,520px);aspect-ratio:1;display:grid;place-items:center;will-change:transform}
+.sun{position:absolute;width:clamp(80px,12vw,140px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 38% 34%,#FFE6A8,#F6A52A 55%,#E0791A 100%);
+  box-shadow:0 0 60px rgba(246,165,42,.6),0 0 140px rgba(246,165,42,.35);}
+.sun::after{content:"";position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(circle,rgba(246,165,42,.35),transparent 65%);animation:pulse 5s var(--ease) infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.15);opacity:.4}}
+.ring{position:absolute;border:1px solid var(--line-2);border-radius:50%}
+.orbit{position:absolute;border-radius:50%;transform-style:preserve-3d}
+.o1{width:36%;height:36%;animation:spin 16s linear infinite}
+.o2{width:56%;height:56%;animation:spin 26s linear infinite reverse}
+.o3{width:78%;height:78%;animation:spin 40s linear infinite}
+.o4{width:100%;height:100%;animation:spin 60s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.planet{position:absolute;top:-1px;left:50%;border-radius:50%}
+.p1{width:18px;height:18px;margin:-9px 0 0 -9px;background:radial-gradient(circle at 35% 35%,#FFF,#C9D6FF);box-shadow:0 0 18px rgba(200,215,255,.7)}
+.p2{width:30px;height:30px;margin:-15px 0 0 -15px;background:radial-gradient(circle at 35% 35%,#FFD27A,#E0791A);box-shadow:0 0 24px rgba(246,165,42,.6)}
+.p3{width:14px;height:14px;margin:-7px 0 0 -7px;background:radial-gradient(circle at 35% 35%,#9AE6C4,#2BAE78);box-shadow:0 0 16px rgba(70,211,138,.6)}
+.p4{width:40px;height:40px;margin:-20px 0 0 -20px;background:radial-gradient(circle at 32% 32%,#C7B8FF,#5A41C8 70%);box-shadow:0 0 30px rgba(120,90,230,.6)}
+.p4::after{content:"";position:absolute;inset:-46% -22%;border:3px solid rgba(199,184,255,.5);border-radius:50%;transform:rotate(28deg)}
+
+.hero-in{position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(12,9,32,.4);backdrop-filter:blur(6px)}
+.hero h1{font-size:clamp(2.6rem,5.2vw,5rem);font-weight:500;margin:26px 0 0;line-height:.97}
+.hero h1 em{font-style:italic;color:var(--marigold)}
+.hero .sub{font-family:var(--body);font-size:clamp(1rem,1.4vw,1.2rem);color:var(--muted);max-width:50ch;margin:24px 0 0;line-height:1.65}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;margin-top:36px}
+.hero-meta .m{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:9px 15px;background:rgba(255,255,255,.03)}
+.hero-meta .m b{color:var(--ink);font-weight:500}
+.scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scrollcue .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:fall 1.8s var(--ease) infinite}
+@keyframes fall{0%{transform:translateY(-6px);opacity:0}40%{opacity:1}100%{transform:translateY(10px);opacity:0}}
+
+/* ============ SECTION SHELL ============ */
+.section{position:relative;padding-block:clamp(80px,12vw,160px);z-index:1}
+.kick{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--marigold)}
+.kick::before{content:"";width:24px;height:1px;background:var(--marigold)}
+.h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:500;margin-top:18px;max-width:20ch}
+.lead{color:var(--muted);font-size:1.12rem;max-width:54ch;margin-top:20px;line-height:1.7}
+.reveal{opacity:1}
+.gsap .reveal{opacity:0}
+
+/* floating planet accents */
+.float{position:absolute;border-radius:50%;z-index:0;pointer-events:none;will-change:transform}
+.f-a{width:120px;height:120px;right:6%;top:8%;background:radial-gradient(circle at 34% 34%,#FFD27A,#E0791A 70%);box-shadow:0 0 60px rgba(246,165,42,.35);opacity:.5}
+.f-b{width:70px;height:70px;left:8%;top:60%;background:radial-gradient(circle at 34% 34%,#9AE6C4,#2BAE78 70%);box-shadow:0 0 40px rgba(70,211,138,.3);opacity:.45}
+.f-c{width:200px;height:200px;left:-60px;top:10%;background:radial-gradient(circle at 32% 32%,#5A41C8,#241C5C 70%);box-shadow:0 0 80px rgba(90,65,200,.35);opacity:.4}
+
+/* ============ OVERVIEW PILLARS ============ */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:54px}
+.pillar{position:relative;border:1px solid var(--line);border-radius:20px;padding:30px 26px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));overflow:hidden;transition:transform .4s var(--ease),border-color .4s}
+.pillar:hover{transform:translateY(-6px);border-color:rgba(246,165,42,.5)}
+.pillar .pi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(246,165,42,.14);margin-bottom:18px}
+.pillar .pi svg{width:24px;height:24px;stroke:var(--gold)}
+.pillar h3{font-size:1.35rem;font-weight:600}
+.pillar p{color:var(--muted);font-size:.97rem;margin-top:10px}
+
+.stat-row{display:flex;flex-wrap:wrap;gap:18px 48px;margin-top:60px;padding-top:40px;border-top:1px solid var(--line-2)}
+.stat .n{font-family:var(--serif);font-size:clamp(2.4rem,4.4vw,3.6rem);font-weight:500;line-height:1}
+.stat .n .s{color:var(--marigold)}
+.stat .l{color:var(--muted);font-size:14px;margin-top:8px;max-width:22ch}
+
+/* ============ SPLIT (brief / role) ============ */
+.split{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,5vw,72px);align-items:start}
+.role-list{display:flex;flex-direction:column;gap:2px;margin-top:34px}
+.role{display:grid;grid-template-columns:auto 1fr;gap:20px;padding:24px 0;border-top:1px solid var(--line-2);align-items:start}
+.role .rn{font-family:var(--mono);font-size:13px;color:var(--marigold);padding-top:5px}
+.role h3{font-size:1.3rem;font-weight:600}
+.role p{color:var(--muted);font-size:.98rem;margin-top:8px;max-width:52ch}
+
+/* ============ DOUBLE DIAMOND ============ */
+.dd-wrap{margin-top:60px;border:1px solid var(--line);border-radius:24px;padding:clamp(26px,4vw,52px);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));overflow:hidden}
+.dd-labels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+.dd-svg{width:100%;height:auto;overflow:visible}
+.dd-phase{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+.dd-card h4{font-size:1.06rem;font-weight:700;font-family:var(--body)}
+.dd-card .ph{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--marigold);margin-bottom:8px}
+.dd-card p{color:var(--muted);font-size:.92rem;margin-top:6px}
+
+/* ============ DESIGN SYSTEM ============ */
+.sys-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,4vw,56px);align-items:center;margin-top:54px}
+.swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.sw{border-radius:16px;padding:18px;height:128px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line-2);position:relative;overflow:hidden;transition:transform .35s var(--ease)}
+.sw:hover{transform:translateY(-4px)}
+.sw .nm{font-weight:700;font-size:14px}
+.sw .hx{font-family:var(--mono);font-size:11px;opacity:.8;margin-top:2px}
+.zodiac{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.zwheel{position:relative;width:min(100%,500px);aspect-ratio:1;border-radius:50%;border:1px solid var(--line);cursor:grab;will-change:transform;background:radial-gradient(circle,rgba(36,28,92,.4),transparent 70%)}
+.zwheel:active{cursor:grabbing}
+.zwheel .zr{position:absolute;inset:22%;border:1px dashed rgba(255,255,255,.1);border-radius:50%}
+.zwheel .zr2{position:absolute;inset:6%;border:1px solid rgba(255,210,122,.12);border-radius:50%}
+.zsign{position:absolute;width:46px;height:46px;display:grid;place-items:center;font-size:20px;color:var(--gold);border-radius:50%;transition:color .2s,background .2s,scale .2s;cursor:pointer}
+.zsign:hover{color:var(--marigold);background:rgba(246,165,42,.16);scale:1.2}
+.zcenter{position:absolute;text-align:center;pointer-events:none;z-index:5}
+.zcenter .zg{font-family:var(--serif);font-style:italic;font-size:1.7rem;color:var(--ink);transition:color .3s}
+.zcenter .zl{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-top:6px}
+.type-spec{margin-top:40px;display:grid;gap:2px}
+.tspec{display:grid;grid-template-columns:.7fr 1.3fr;gap:24px;padding:22px 0;border-top:1px solid var(--line-2);align-items:baseline}
+.tspec .meta{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--faint);text-transform:uppercase}
+.tspec .meta b{display:block;color:var(--ink);font-size:13px;letter-spacing:0;text-transform:none;margin-top:4px}
+.tspec .samp{line-height:1.1}
+
+/* ============ FLOWS (phones) ============ */
+.flow-group{margin-top:60px}
+.flow-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.flow-head h3{font-size:1.5rem;font-weight:600}
+.flow-head .fc{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.phones{display:flex;gap:24px;overflow-x:auto;padding:10px 2px 24px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--indigo) transparent}
+.phones::-webkit-scrollbar{height:7px}.phones::-webkit-scrollbar-thumb{background:var(--indigo);border-radius:10px}
+.phone{flex:none;width:248px;scroll-snap-align:center;border-radius:34px;border:1px solid var(--line);background:#0A0718;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.5);transition:transform .4s var(--ease)}
+.phone:hover{transform:translateY(-8px)}
+.screen{border-radius:26px;overflow:hidden;height:480px;position:relative;background:linear-gradient(180deg,#1A1448,#0C0920)}
+.screen .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:80px;height:20px;background:#0A0718;border-radius:0 0 14px 14px;z-index:5}
+.scr-pad{padding:30px 16px 16px;height:100%;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.scr-cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:14px}
+/* mini app UI bits */
+.u-greet{font-family:var(--serif);font-size:1.1rem;color:var(--cream)}
+.u-greet span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.u-search{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:12px;height:34px;display:flex;align-items:center;padding:0 12px;font-size:11px;color:var(--faint);gap:7px}
+.u-card{border-radius:14px;padding:12px;background:linear-gradient(135deg,rgba(246,165,42,.18),rgba(90,65,200,.18));border:1px solid var(--line)}
+.u-card .t{font-family:var(--serif);font-size:.95rem;color:var(--ink)}
+.u-card .d{font-size:10px;color:var(--muted);margin-top:3px}
+.u-astro{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid var(--line-2);border-radius:12px;padding:9px}
+.u-av{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFD27A,#E0791A);flex:none;position:relative}
+.u-av.on::after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:var(--online);border:2px solid #0C0920}
+.u-astro .nm{font-size:11px;font-weight:700;color:var(--ink)}
+.u-astro .mt{font-size:9px;color:var(--faint);font-family:var(--mono)}
+.u-astro .pill{margin-left:auto;font-size:9px;font-weight:700;color:var(--night);background:var(--gold);padding:5px 9px;border-radius:999px}
+.u-live{margin-top:auto;border-radius:14px;height:160px;background:radial-gradient(120% 80% at 50% 0,#3A2A82,#0C0920);position:relative;overflow:hidden;border:1px solid var(--line)}
+.u-live .badge{position:absolute;top:10px;left:10px;font-size:9px;font-weight:800;color:#fff;background:var(--live);padding:4px 8px;border-radius:999px;letter-spacing:.05em}
+.u-live .chat{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-direction:column;gap:5px}
+.u-live .msg{font-size:9px;color:var(--ink);background:rgba(12,9,32,.6);border-radius:8px;padding:5px 8px;width:fit-content;max-width:88%}
+.u-cta{margin-top:auto;height:44px;border-radius:12px;background:var(--marigold);color:var(--night);font-weight:800;font-size:12px;display:grid;place-items:center}
+.u-row{display:flex;gap:9px}
+.u-tile{flex:1;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line-2);padding:11px;text-align:center}
+.u-tile .ic{font-size:18px}
+.u-tile .lb{font-size:9px;color:var(--muted);margin-top:5px}
+
+/* ============ BEFORE / AFTER ============ */
+.compare{position:relative;margin-top:54px;border-radius:24px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;max-width:920px;user-select:none;background:#0A0718}
+.cmp-pane{position:absolute;inset:0;display:grid;place-items:center;padding:40px}
+.cmp-after{clip-path:inset(0 0 0 50%);}
+.cmp-mock{width:min(70%,360px);border-radius:20px;border:1px solid var(--line);padding:24px;font-family:var(--mono);font-size:12px}
+.cmp-before .cmp-mock{background:#161233;color:var(--faint)}
+.cmp-after .cmp-mock{background:linear-gradient(160deg,#241C5C,#0C0920);color:var(--ink);box-shadow:0 0 40px rgba(246,165,42,.2)}
+.cmp-tag{position:absolute;top:16px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:rgba(12,9,32,.7);border:1px solid var(--line)}
+.cmp-before .cmp-tag{left:16px;color:var(--faint)}
+.cmp-after .cmp-tag{right:16px;color:var(--gold)}
+.cmp-handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--gold);z-index:5;cursor:ew-resize;box-shadow:0 0 18px rgba(255,210,122,.7)}
+.cmp-handle::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--gold);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.cmp-handle .ar{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;color:var(--night);font-size:14px;font-weight:800}
+
+/* ============ UX WRITING ============ */
+.ux-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:54px}
+.ux{border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
+.ux .lab{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--marigold);margin-bottom:14px}
+.ux .from{font-size:13px;color:var(--faint);text-decoration:line-through;text-decoration-color:rgba(255,92,114,.6)}
+.ux .to{font-size:1.05rem;color:var(--ink);font-weight:700;margin-top:6px;font-family:var(--serif)}
+.ux .why{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* ============ OUTCOMES ============ */
+.out-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:54px}
+.out{border:1px solid var(--line);border-radius:20px;padding:30px 26px;background:linear-gradient(180deg,rgba(246,165,42,.06),rgba(255,255,255,.01))}
+.out .on{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--marigold)}
+.out h3{font-size:1.2rem;font-weight:700;font-family:var(--body);margin-top:14px}
+.out p{color:var(--muted);font-size:.96rem;margin-top:10px}
+
+/* ============ END CTA ============ */
+.end{position:relative;text-align:center;padding-block:clamp(90px,14vw,180px)}
+.end h2{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:500;max-width:16ch;margin-inline:auto}
+.end h2 em{font-style:italic;color:var(--marigold)}
+.end .btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;border-radius:999px;padding:15px 26px;transition:transform .25s var(--ease),background .25s}
+.btn-p{background:var(--marigold);color:var(--night)}.btn-p:hover{background:var(--gold);transform:translateY(-2px)}
+.btn-g{border:1px solid var(--line);color:var(--ink)}.btn-g:hover{border-color:var(--gold);transform:translateY(-2px)}
+footer{border-top:1px solid var(--line-2);padding-block:30px;text-align:center;color:var(--faint);font-size:13px}
+
+@media (max-width:880px){
+  .hero{grid-template-columns:1fr;padding:100px 20px 80px;gap:32px;text-align:center}
+  .hero-in{text-align:center}
+  .hero .sub{margin:24px auto 0}
+  .hero-meta{justify-content:center}
+  .orbits{order:-1}
+  .orbit-sys{width:min(72vw,320px)}
+  .pillars,.out-grid{grid-template-columns:1fr}
+  .split,.sys-grid{grid-template-columns:1fr;gap:36px}
+  .dd-phase{grid-template-columns:1fr 1fr}
+  .ux-grid{grid-template-columns:1fr}
+  .swatches{grid-template-columns:1fr 1fr}
+  .nav-mid{display:none}
+  .tspec{grid-template-columns:1fr;gap:8px}
+}
+html.flat .hero{min-height:auto;padding-top:120px}
+html.flat .reveal,html.flat [data-h]{opacity:1 !important;transform:none !important}
+html.flat *{animation:none !important}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  .reveal{opacity:1 !important;transform:none !important}
+}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<canvas id="stars"></canvas>
+<div class="grain"></div>
+<div class="scroll-bar" id="bar"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a href="../index.html" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> All work</a>
+    <span class="nav-mid">Astro App · Astrology Platform</span>
+    <a href="mailto:Ananyark.khatiwada@gmail.com" class="nav-cta">Let's talk</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-in">
+    <span class="eyebrow" data-h>UI/UX Case Study · Mobile App</span>
+    <h1 data-h>Bringing ancient<br>guidance to a<br><em>modern orbit.</em></h1>
+    <p class="sub" data-h>A trusted, all-in-one astrology platform: verified experts, live sessions, and guided remedies, built for international markets.</p>
+    <div class="hero-meta" data-h>
+      <span class="m"><b>Role</b> &nbsp;UI/UX Designer &amp; PM</span>
+      <span class="m"><b>Platform</b> &nbsp;iOS · Android</span>
+      <span class="m"><b>Framework</b> &nbsp;Double Diamond</span>
+      <span class="m"><b>Scope</b> &nbsp;60+ screens</span>
+    </div>
+  </div>
+  <div class="orbits"><div class="orbit-sys" id="orbitSys">
+    <span class="ring" style="width:36%;height:36%"></span>
+    <span class="ring" style="width:56%;height:56%"></span>
+    <span class="ring" style="width:78%;height:78%"></span>
+    <span class="ring" style="width:100%;height:100%"></span>
+    <div class="sun"></div>
+    <div class="orbit o1"><span class="planet p1"></span></div>
+    <div class="orbit o2"><span class="planet p2"></span></div>
+    <div class="orbit o3"><span class="planet p3"></span></div>
+    <div class="orbit o4"><span class="planet p4"></span></div>
+  </div></div>
+  <div class="scrollcue"><span class="dot"></span>Scroll to explore</div>
+</section>
+
+<!-- ============ OVERVIEW ============ -->
+<section class="section wrap" id="overview">
+  <span class="kick reveal">Overview</span>
+  <h2 class="h2 reveal">One platform for insight, consultation &amp; remedy.</h2>
+  <p class="lead reveal">A dedicated space where seekers find verified astrologers, talk to them live, and follow through with guided remedies, poojas, and kundli readings. Three needs that usually live in three places, brought into one orbit.</p>
+  <div class="pillars">
+    <div class="pillar reveal"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg></div><h3>Insight</h3><p>Personalised horoscopes, kundli generation, and a hub that greets each seeker by their moment in the sky.</p></div>
+    <div class="pillar reveal" style="--i:1"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Consultation</h3><p>Discover verified astrologers, see ratings and wait times, then chat or join a live session at a transparent per-minute rate.</p></div>
+    <div class="pillar reveal" style="--i:2"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 5.6L20 8l-4 4 1 6-5-3-5 3 1-6-4-4 5.6-.4z"/></svg></div><h3>Remedy</h3><p>Book poojas, follow guided remedies, and complete the journey, tradition made native to a digital audience.</p></div>
+  </div>
+  <div class="stat-row">
+    <div class="stat reveal"><div class="n"><span class="ct" data-to="60">0</span><span class="s">+</span></div><div class="l">Screens designed across the product</div></div>
+    <div class="stat reveal" style="--i:1"><div class="n"><span class="ct" data-to="3">0</span></div><div class="l">Pillars: discover, consult, remedy</div></div>
+    <div class="stat reveal" style="--i:2"><div class="n">4<span class="s">D</span></div><div class="l">Double Diamond, discovery to delivery</div></div>
+    <div class="stat reveal" style="--i:3"><div class="n">1</div><div class="l">Connected ecosystem, one design system</div></div>
+  </div>
+</section>
+
+<!-- ============ BRIEF / PROBLEM ============ -->
+<section class="section wrap" id="brief">
+  <div class="float f-a" data-float="0.18"></div>
+  <div class="split">
+    <div>
+      <span class="kick reveal">Where we started</span>
+      <h2 class="h2 reveal">The brief</h2>
+    </div>
+    <div>
+      <p class="lead reveal" style="margin-top:0">The project began with a client brief to explore introducing an astrology-based application in <span class="gold">international markets</span>. The objective: design a reliable, modern, and accessible platform that could serve as a <span class="gold">trusted source of astrological guidance</span>.</p>
+      <p class="lead reveal" style="--i:1">The opportunity was clear. Build a trusted, all-in-one astrology platform by onboarding <span class="mari">verified experts</span>, so guidance feels credible and the whole experience feels like one product, not a directory.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MY ROLE ============ -->
+<section class="section wrap" id="role">
+  <div class="float f-c" data-float="0.1"></div>
+  <span class="kick reveal">My role</span>
+  <h2 class="h2 reveal">Designer, facilitator, translator.</h2>
+  <p class="lead reveal">I led the end-to-end design process from concept to final delivery as UI/UX Designer and Product Manager.</p>
+  <div class="role-list">
+    <div class="role reveal"><span class="rn">01</span><div><h3>Product direction</h3><p>Translated stakeholder requirements into clear product direction; facilitated stakeholder meetings and folded feedback into iterative design improvements.</p></div></div>
+    <div class="role reveal" style="--i:1"><span class="rn">02</span><div><h3>Design leadership</h3><p>Designed user-centred interfaces across 60+ screens and managed task allocation within the design team.</p></div></div>
+    <div class="role reveal" style="--i:2"><span class="rn">03</span><div><h3>Delivery alignment</h3><p>Coordinated closely with developers to ensure accurate implementation, maintaining alignment between business goals, technical feasibility, and user experience.</p></div></div>
+  </div>
+</section>
+
+<!-- ============ DOUBLE DIAMOND ============ -->
+<section class="section wrap" id="process">
+  <span class="kick reveal">Work process</span>
+  <h2 class="h2 reveal">Double Diamond, end to end.</h2>
+  <p class="lead reveal">The project moved through discovery, definition, development, and delivery, a structured approach that kept divergence and convergence deliberate.</p>
+  <div class="dd-wrap reveal">
+    <div class="dd-labels"><span>Problem space</span><span>Solution space</span></div>
+    <svg class="dd-svg" viewBox="0 0 1000 200" fill="none" preserveAspectRatio="xMidYMid meet">
+      <line x1="0" y1="100" x2="1000" y2="100" stroke="rgba(255,255,255,.1)" stroke-dasharray="4 6"/>
+      <path id="dd1" d="M20 100 L250 18 L480 100 L250 182 Z" stroke="#F6A52A" stroke-width="2.5" fill="rgba(246,165,42,.06)"/>
+      <path id="dd2" d="M520 100 L750 18 L980 100 L750 182 Z" stroke="#FFD27A" stroke-width="2.5" fill="rgba(255,210,122,.06)"/>
+      <circle class="ddp" cx="20" cy="100" r="5" fill="#F6A52A"/>
+      <circle class="ddp" cx="250" cy="18" r="5" fill="#fff"/>
+      <circle class="ddp" cx="480" cy="100" r="5" fill="#F6A52A"/>
+      <circle class="ddp" cx="750" cy="18" r="5" fill="#fff"/>
+      <circle class="ddp" cx="980" cy="100" r="5" fill="#FFD27A"/>
+      <text x="135" y="100" fill="#B2A8D4" font-family="IBM Plex Mono" font-size="13" text-anchor="middle">Discover</text>
+      <text x="365" y="100" fill="#B2A8D4" font-family="IBM Plex Mono" font-size="13" text-anchor="middle">Define</text>
+      <text x="635" y="100" fill="#B2A8D4" font-family="IBM Plex Mono" font-size="13" text-anchor="middle">Develop</text>
+      <text x="865" y="100" fill="#B2A8D4" font-family="IBM Plex Mono" font-size="13" text-anchor="middle">Deliver</text>
+    </svg>
+    <div class="dd-phase">
+      <div class="dd-card reveal"><div class="ph">Discover</div><h4>Market research</h4><p>Competitor analysis across existing astrology products to identify gaps, opportunities, and user expectations in international markets.</p></div>
+      <div class="dd-card reveal" style="--i:1"><div class="ph">Define</div><h4>Pattern formulation</h4><p>Brainstorming to shape solution ideas, converging on verified experts, live sessions, and guided remedies as core pillars.</p></div>
+      <div class="dd-card reveal" style="--i:2"><div class="ph">Develop</div><h4>Low-fi to iteration</h4><p>Insights translated into low-fidelity designs, refined through structured stakeholder feedback loops across wireframe and visual passes.</p></div>
+      <div class="dd-card reveal" style="--i:3"><div class="ph">Deliver</div><h4>Dev alignment</h4><p>Continuous alignment with developers on feasibility, component behaviour, and edge cases for a smooth implementation handoff.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESIGN SYSTEM ============ -->
+<section class="section wrap" id="system">
+  <div class="float f-b" data-float="0.22"></div>
+  <span class="kick reveal">Visual language</span>
+  <h2 class="h2 reveal">A design system drawn from the subject itself.</h2>
+  <p class="lead reveal">Marigold and saffron from ritual offerings, midnight indigo from the night sky, warm cream as a grounding surface. The palette carries meaning before a single word is read.</p>
+  <div class="sys-grid">
+    <div class="swatches">
+      <div class="sw reveal" style="background:linear-gradient(150deg,#F6A52A,#E0791A)"><div class="nm" style="color:#3a1c00">Marigold</div><div class="hx" style="color:#3a1c00">#F6A52A</div></div>
+      <div class="sw reveal" style="background:linear-gradient(150deg,#241C5C,#0C0920);--i:1"><div class="nm">Midnight</div><div class="hx">#13103A</div></div>
+      <div class="sw reveal" style="background:linear-gradient(150deg,#F7ECD6,#E7D6B4)"><div class="nm" style="color:#5a4a2a">Cream surface</div><div class="hx" style="color:#5a4a2a">#F7ECD6</div></div>
+      <div class="sw reveal" style="background:linear-gradient(150deg,#FFD27A,#F6A52A);--i:1"><div class="nm" style="color:#3a1c00">Celestial gold</div><div class="hx" style="color:#3a1c00">#FFD27A</div></div>
+      <div class="sw reveal" style="background:linear-gradient(150deg,#46D38A,#1f9c63)"><div class="nm" style="color:#06301d">Online · success</div><div class="hx" style="color:#06301d">#46D38A</div></div>
+      <div class="sw reveal" style="background:linear-gradient(150deg,#FF5C72,#d4324a);--i:1"><div class="nm">Live · alert</div><div class="hx">#FF5C72</div></div>
+    </div>
+    <div class="zodiac reveal">
+      <div class="zwheel" id="zwheel"><span class="zr"></span><span class="zr2"></span></div>
+      <div class="zcenter"><div class="zg" id="zg">♈ Aries</div><div class="zl">Drag · or hover a sign</div></div>
+    </div>
+  </div>
+  <div class="type-spec">
+    <div class="tspec reveal"><div class="meta">Display<b>Fraunces (serif)</b></div><div class="samp serif" style="font-size:clamp(1.8rem,4vw,2.8rem);font-style:italic">Celestial guidance</div></div>
+    <div class="tspec reveal" style="--i:1"><div class="meta">Body<b>Nunito Sans</b></div><div class="samp" style="font-size:clamp(1.4rem,3vw,2rem);font-weight:700">Talk to an astrologer</div></div>
+    <div class="tspec reveal" style="--i:2"><div class="meta">Data &amp; labels<b>IBM Plex Mono</b></div><div class="samp mono" style="font-size:clamp(1rem,2.4vw,1.4rem);text-transform:none;letter-spacing:0;color:var(--gold)">Rs.0.50/min · 4.8 ★</div></div>
+  </div>
+</section>
+
+<!-- ============ FLOWS ============ -->
+<section class="section wrap" id="flows">
+  <span class="kick reveal">The product</span>
+  <h2 class="h2 reveal">Key flows, screen by screen.</h2>
+  <p class="lead reveal">Three journeys carry the product: discover and consult, go live, and follow through with a remedy. Drag through each rail.</p>
+
+  <div class="flow-group reveal">
+    <div class="flow-head"><h3>Discover &amp; consult</h3><span class="fc">04 screens</span></div>
+    <div class="phones">
+      <div class="phone"><div class="screen"><div class="notch"></div><div class="scr-pad"><div class="u-greet"><span>Good evening, Ananya</span>The stars favour clarity tonight</div><div class="u-search">⌕ Search astrologers, kundli, poojas</div><div class="u-card"><div class="t">Today's horoscope</div><div class="d">A calm, decisive day. Trust your read.</div></div><div class="u-astro on"><div class="u-av on"></div><div><div class="nm">Pandit R.</div><div class="mt">Vedic · 4.8★</div></div><span class="pill">Live</span></div><div class="u-astro"><div class="u-av"></div><div><div class="nm">Meera J.</div><div class="mt">Tarot · 4.9★</div></div><span class="pill" style="background:rgba(255,255,255,.1);color:var(--muted)">8 min</span></div></div></div><div class="scr-cap">Home dashboard</div></div>
+      <div class="phone"><div class="screen"><div class="notch"></div><div class="scr-pad"><div class="u-greet"><span>Discover</span>Verified astrologers</div><div class="u-row"><span class="u-search" style="flex:1">All</span><span class="u-search" style="width:auto">Vedic</span><span class="u-search" style="width:auto">Tarot</span></div><div class="u-astro on"><div class="u-av on"></div><div><div class="nm">Pandit R.</div><div class="mt">Rs.0.50/min</div></div><span class="pill">Chat</span></div><div class="u-astro on"><div class="u-av on"></div><div><div class="nm">Surya N.</div><div class="mt">Rs.0.80/min</div></div><span class="pill">Chat</span></div><div class="u-astro"><div class="u-av"></div><div><div class="nm">Aanya K.</div><div class="mt">Numerology</div></div><span class="pill" style="background:rgba(255,255,255,.1);color:var(--muted)">Busy</span></div></div></div><div class="scr-cap">Astrologer discovery</div></div>
+      <div class="phone"><div class="screen"><div class="notch"></div><div class="scr-pad"><div style="display:grid;place-items:center;gap:8px;margin-top:8px"><div class="u-av on" style="width:64px;height:64px"></div><div class="u-greet" style="text-align:center">Pandit R.</div><div class="mt" style="text-align:center;font-family:var(--mono);font-size:10px;color:var(--gold)">VEDIC · 12 YRS · 4.8★</div></div><div class="u-card"><div class="t">About</div><div class="d">Guidance on career, relationships and remedies with a calm, practical voice.</div></div><div class="u-row"><div class="u-tile"><div class="ic">💬</div><div class="lb">Chat</div></div><div class="u-tile"><div class="ic">📞</div><div class="lb">Call</div></div><div class="u-tile"><div class="ic">🎥</div><div class="lb">Live</div></div></div><div class="u-cta">Talk now · Rs.0.50/min</div></div></div><div class="scr-cap">Astrologer profile</div></div>
+    </div>
+  </div>
+
+  <div class="flow-group reveal">
+    <div class="flow-head"><h3>Live sessions &amp; conversation</h3><span class="fc">04 screens</span></div>
+    <div class="phones">
+      <div class="phone"><div class="screen"><div class="notch"></div><div class="scr-pad"><div class="u-live" style="height:100%;margin:0"><span class="badge">● LIVE</span><div style="position:absolute;top:42px;left:12px;right:12px;text-align:center"><div class="u-av on" style="width:54px;height:54px;margin:0 auto"></div><div class="u-greet" style="margin-top:8px">Evening reading</div></div><div class="chat"><div class="msg">Namaste everyone 🙏</div><div class="msg">How's Saturn looking for me?</div></div></div></div></div><div class="scr-cap">Live · chat hidden</div></div>
+      <div class="phone"><div class="screen"><div class="notch"></div><div class="scr-pad"><div class="u-live" style="height:62%;margin:0"><span class="badge">● LIVE</span><div class="chat"><div class="msg">Welcome, keep it kind 🌙</div><div class="msg">When is a good day to travel?</div><div class="msg" style="background:rgba(246,165,42,.25)">Pandit R: After the 14th.</div></div></div><div class="u-search" style="margin-top:auto">Say something kind…</div></div></div><div class="scr-cap">Live with chat</div></div>
+      <div class="phone"><div class="screen"><div class="notch"></div><div class="scr-pad"><div class="u-greet"><span>Send a gift</span>Show appreciation</div><div class="u-row"><div class="u-tile"><div class="ic">🌹</div><div class="lb">Rose</div></div><div class="u-tile"><div class="ic">🪔</div><div class="lb">Diya</div></div><div class="u-tile"><div class="ic">⭐</div><div class="lb">Star</div></div></div><div class="u-row"><div class="u-tile"><div class="ic">🌙</div><div class="lb">Moon</div></div><div class="u-tile"><div class="ic">🔱</div><div class="lb">Trishul</div></div><div class="u-tile"><div class="ic">💎</div><div class="lb">Gem</div></div></div><div class="u-cta">Gift · Rs.20</div></div></div><div class="scr-cap">Gift panel</div></div>
+      <div class="phone"><div class="screen"><div class="notch"></div><div class="scr-pad"><div style="display:grid;place-items:center;gap:10px;margin:auto 0;text-align:center"><div class="u-av on" style="width:60px;height:60px"></div><div class="u-greet">You're 3rd in queue</div><div class="mt" style="font-family:var(--mono);font-size:11px;color:var(--muted)">Est. wait · 8 min</div><div class="u-card" style="width:100%"><div class="d">We'll notify you the moment Pandit R. is free. Feel free to browse meanwhile.</div></div></div><div class="u-cta" style="background:rgba(255,255,255,.1);color:var(--ink)">Leave queue</div></div></div><div class="scr-cap">Waiting queue</div></div>
+    </div>
+  </div>
+
+  <div class="flow-group reveal">
+    <div class="flow-head"><h3>Remedies &amp; transactions</h3><span class="fc">04 screens</span></div>
+    <div class="phones">
+      <div class="phone"><div class="screen"><div class="notch"></div><div class="scr-pad"><div class="u-greet"><span>Remedies</span>Find your path forward</div><div class="u-card"><div class="t">Book a pooja</div><div class="d">Guided rituals performed on your behalf.</div></div><div class="u-row"><div class="u-tile"><div class="ic">🪔</div><div class="lb">Pooja</div></div><div class="u-tile"><div class="ic">📜</div><div class="lb">Kundli</div></div></div><div class="u-row"><div class="u-tile"><div class="ic">💍</div><div class="lb">Gemstone</div></div><div class="u-tile"><div class="ic">🧿</div><div class="lb">Remedy</div></div></div></div></div><div class="scr-cap">Remedies hub</div></div>
+      <div class="phone"><div class="screen"><div class="notch"></div><div class="scr-pad"><div class="u-greet"><span>Book a pooja</span>Maha Mrityunjaya</div><div class="u-card"><div class="t">For health &amp; protection</div><div class="d">Performed by verified pandits, with video proof.</div></div><div class="u-astro"><div class="u-av"></div><div><div class="nm">Choose date</div><div class="mt">Next: Tue, 6 AM</div></div></div><div class="u-cta">Continue · Rs.1,100</div></div></div><div class="scr-cap">Book a pooja</div></div>
+      <div class="phone"><div class="screen"><div class="notch"></div><div class="scr-pad"><div class="u-greet"><span>Checkout</span>Confirm &amp; pay</div><div class="u-card"><div class="t">Maha Mrityunjaya Pooja</div><div class="d">Tue, 6 AM · video proof included</div></div><div class="u-astro"><div>Subtotal</div><span class="pill" style="background:none;color:var(--ink)">Rs.1,100</span></div><div class="u-astro"><div>Offering</div><span class="pill" style="background:none;color:var(--ink)">Rs.51</span></div><div class="u-cta">Pay Rs.1,151</div></div></div><div class="scr-cap">Pooja checkout</div></div>
+      <div class="phone"><div class="screen"><div class="notch"></div><div class="scr-pad"><div class="u-greet"><span>Your kundli</span>Birth chart ready</div><div class="u-card" style="height:150px;display:grid;place-items:center"><div style="width:90px;height:90px;border:1.5px solid var(--gold);transform:rotate(45deg);position:relative"><div style="position:absolute;inset:18px;border:1px solid rgba(255,210,122,.5)"></div></div></div><div class="u-row"><div class="u-tile"><div class="lb gold">Sun · Leo</div></div><div class="u-tile"><div class="lb gold">Moon · Pisces</div></div></div><div class="u-cta">Read full report</div></div></div><div class="scr-cap">Kundli results</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ITERATION / COMPARE ============ -->
+<section class="section wrap" id="iteration">
+  <span class="kick reveal">Iteration</span>
+  <h2 class="h2 reveal">Refining the core screens.</h2>
+  <p class="lead reveal">Core screens moved from functional to felt, structured feedback loops sharpened hierarchy, spacing, and trust cues. Drag the handle to compare.</p>
+  <div class="compare reveal" id="compare">
+    <div class="cmp-pane cmp-before">
+      <span class="cmp-tag">Early pass</span>
+      <div class="cmp-mock">HOME<br><br>greeting_text<br>[ search ]<br>astrologer_1 .... btn<br>astrologer_2 .... btn<br>banner_promo<br>tab_bar</div>
+    </div>
+    <div class="cmp-pane cmp-after" id="cmpAfter">
+      <span class="cmp-tag">Final</span>
+      <div class="cmp-mock">Good evening, Ananya<br>The stars favour clarity<br><br>⌕ Search astrologers…<br>● Pandit R. · 4.8★ · Live<br>○ Meera J. · 4.9★ · 8 min<br>Today's horoscope ✦</div>
+    </div>
+    <div class="cmp-handle" id="cmpHandle"><span class="ar">⇆</span></div>
+  </div>
+</section>
+
+<!-- ============ UX WRITING ============ -->
+<section class="section wrap" id="copy">
+  <span class="kick reveal">UX writing</span>
+  <h2 class="h2 reveal">Copy that guides, not labels.</h2>
+  <p class="lead reveal">Microcopy was rewritten alongside the visual pass, from system-speak placeholders to language a first-time user can act on.</p>
+  <div class="ux-grid">
+    <div class="ux reveal"><div class="lab">Home greeting</div><div class="from">Welcome back, user</div><div class="to">Good evening, Ananya, the stars favour clarity</div><div class="why">A time-aware greeting plus an astrology hook makes the hub feel personal.</div></div>
+    <div class="ux reveal" style="--i:1"><div class="lab">Search field</div><div class="from">SEARCH HERE...</div><div class="to">Search astrologers, kundli, poojas</div><div class="why">Drops filler, fixes casing, and sets the scope of what search covers.</div></div>
+    <div class="ux reveal"><div class="lab">Live CTA</div><div class="from">Start</div><div class="to">Talk now · Rs.0.50/min</div><div class="why">Pairs the price with the verb it buys, so there's no surprise.</div></div>
+    <div class="ux reveal" style="--i:1"><div class="lab">Busy expert</div><div class="from">[ disabled ] Chat</div><div class="to">Notify me when free</div><div class="why">Converts a dead end into a next step instead of a grey button.</div></div>
+    <div class="ux reveal"><div class="lab">Chat input</div><div class="from">Type a message</div><div class="to">Say something kind…</div><div class="why">Sets a community tone in live rooms from the first keystroke.</div></div>
+    <div class="ux reveal" style="--i:1"><div class="lab">Wait time</div><div class="from">Please wait</div><div class="to">You're 3rd in queue · est. 8 min</div><div class="why">A transparent queue length reduces abandonment anxiety.</div></div>
+  </div>
+</section>
+
+<!-- ============ OUTCOMES ============ -->
+<section class="section wrap" id="outcomes">
+  <div class="float f-a" data-float="0.14" style="left:4%;right:auto;top:4%"></div>
+  <span class="kick reveal">Closing</span>
+  <h2 class="h2 reveal">Outcomes &amp; learnings.</h2>
+  <div class="out-grid">
+    <div class="out reveal"><div class="on">01</div><h3>A trustworthy ecosystem</h3><p>Verified-expert onboarding, transparent pricing, ratings and wait times woven through every surface as design material, not a single badge.</p></div>
+    <div class="out reveal" style="--i:1"><div class="on">02</div><h3>System over screens</h3><p>Consolidating type families and accent hues into a tight token system cut design-developer friction and made 60+ screens feel like one product.</p></div>
+    <div class="out reveal" style="--i:2"><div class="on">03</div><h3>Tradition, translated</h3><p>Making poojas, kundli and live readings feel native to a digital, international audience without flattening their meaning.</p></div>
+  </div>
+</section>
+
+<!-- ============ END ============ -->
+<section class="end wrap">
+  <div class="orbits" style="opacity:.5"><div class="orbit-sys" style="width:min(80vw,560px)"><span class="ring" style="width:70%;height:70%"></span><div class="orbit o3" style="width:70%;height:70%"><span class="planet p2"></span></div></div></div>
+  <h2 class="reveal">Guidance, brought into <em>one orbit</em>.</h2>
+  <div class="btns reveal">
+    <a href="../index.html" class="btn btn-p"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> See more work</a>
+    <a href="mailto:Ananyark.khatiwada@gmail.com" class="btn btn-g">Let's talk</a>
+  </div>
+</section>
+<footer>Astro App · UI/UX Case Study · Designed by Ananya Raj Khatiwada</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var params=new URLSearchParams(location.search);
+  var flat=params.has("flat");
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches||flat;
+  if(flat)document.documentElement.classList.add("flat");
+
+  /* ===== STARFIELD ===== */
+  var cv=document.getElementById("stars"), ctx=cv.getContext("2d"), stars=[], W,H,dpr;
+  function resize(){dpr=Math.min(window.devicePixelRatio||1,2);W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr;cv.style.width=innerWidth+"px";cv.style.height=innerHeight+"px";
+    var n=Math.round((innerWidth*innerHeight)/9000);stars=[];for(var i=0;i<n;i++){stars.push({x:Math.random()*W,y:Math.random()*H,z:Math.random()*.8+.2,r:(Math.random()*1.3+.3)*dpr,t:Math.random()*6.28,c:Math.random()<.15?"#FFD27A":"#FFFFFF"});}}
+  resize(); addEventListener("resize",resize,{passive:true});
+  var sy=0, mx=0, my=0;
+  function draw(){ctx.clearRect(0,0,W,H);for(var i=0;i<stars.length;i++){var s=stars[i];s.t+=0.012;var tw=0.45+Math.abs(Math.sin(s.t))*0.55;var px=s.x+mx*s.z*40*dpr, py=s.y - sy*s.z*0.25*dpr + my*s.z*40*dpr;py=((py%H)+H)%H;ctx.globalAlpha=tw*s.z;ctx.fillStyle=s.c;ctx.beginPath();ctx.arc(px,py,s.r,0,6.28);ctx.fill();}ctx.globalAlpha=1;if(!reduce)requestAnimationFrame(draw);}
+  if(reduce){/* static single paint */ for(var i=0;i<stars.length;i++){var s=stars[i];ctx.globalAlpha=s.z*.8;ctx.fillStyle=s.c;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.28);ctx.fill();}ctx.globalAlpha=1;}
+  else requestAnimationFrame(draw);
+  addEventListener("scroll",function(){sy=window.scrollY;},{passive:true});
+  if(!reduce&&matchMedia("(pointer:fine)").matches){addEventListener("pointermove",function(e){mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2;});}
+
+  /* ===== ORBIT MOUSE PARALLAX ===== */
+  var orb=document.getElementById("orbitSys");
+  if(orb&&!reduce&&matchMedia("(pointer:fine)").matches){
+    addEventListener("pointermove",function(e){var x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);orb.style.transform="translate("+(x*26)+"px,"+(y*26)+"px)";});
+  }
+
+  /* ===== NAV + PROGRESS ===== */
+  var nav=document.getElementById("nav"), bar=document.getElementById("bar");
+  addEventListener("scroll",function(){nav.classList.toggle("scrolled",window.scrollY>20);
+    var h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?(window.scrollY/h*100):0)+"%";},{passive:true});
+
+  /* ===== ZODIAC WHEEL ===== */
+  var wheel=document.getElementById("zwheel"), zg=document.getElementById("zg");
+  var signs=[["♈","Aries"],["♉","Taurus"],["♊","Gemini"],["♋","Cancer"],["♌","Leo"],["♍","Virgo"],["♎","Libra"],["♏","Scorpio"],["♐","Sagittarius"],["♑","Capricorn"],["♒","Aquarius"],["♓","Pisces"]];
+  if(wheel){
+    var R=41; /* % of wheel radius — positions signs near the outer ring */
+    signs.forEach(function(s,i){
+      var a=(i/12)*6.283-1.5708;
+      var el=document.createElement("span");el.className="zsign";el.textContent=s[0];el.title=s[1];
+      /* left/top as % of parent places the center-point on the circle; translate(-50%,-50%) centers the element on that point */
+      el.style.left=(50+Math.cos(a)*R)+"%";
+      el.style.top=(50+Math.sin(a)*R)+"%";
+      el.style.transform="translate(-50%,-50%)";
+      el.addEventListener("mouseenter",function(){zg.textContent=s[0]+" "+s[1];});
+      wheel.appendChild(el);
+    });
+    var rot=0, autoRot=true, dragging=false, lastX=0;
+    function updateSigns(){
+      wheel.querySelectorAll('.zsign').forEach(function(z){z.style.transform="translate(-50%,-50%) rotate("+(-rot)+"deg)";});
+    }
+    function tick(){if(autoRot&&!reduce){rot+=0.10;wheel.style.transform="rotate("+rot+"deg)";updateSigns();}requestAnimationFrame(tick);}
+    if(!reduce)requestAnimationFrame(tick);
+    wheel.addEventListener("pointerdown",function(e){dragging=true;autoRot=false;lastX=e.clientX;wheel.setPointerCapture(e.pointerId);});
+    wheel.addEventListener("pointermove",function(e){if(!dragging)return;rot+=(e.clientX-lastX)*0.5;lastX=e.clientX;wheel.style.transform="rotate("+rot+"deg)";updateSigns();});
+    wheel.addEventListener("pointerup",function(){dragging=false;setTimeout(function(){autoRot=true;},2500);});
+    wheel.addEventListener("pointerleave",function(){dragging=false;});
+  }
+
+  /* ===== BEFORE/AFTER COMPARE ===== */
+  var cmp=document.getElementById("compare"), after=document.getElementById("cmpAfter"), handle=document.getElementById("cmpHandle");
+  if(cmp){var cd=false;
+    function setCmp(clientX){var r=cmp.getBoundingClientRect();var p=Math.max(4,Math.min(96,((clientX-r.left)/r.width)*100));after.style.clipPath="inset(0 0 0 "+p+"%)";handle.style.left=p+"%";}
+    handle.addEventListener("pointerdown",function(e){cd=true;handle.setPointerCapture(e.pointerId);});
+    addEventListener("pointermove",function(e){if(cd)setCmp(e.clientX);});
+    addEventListener("pointerup",function(){cd=false;});
+    cmp.addEventListener("click",function(e){if(e.target!==handle)setCmp(e.clientX);});
+  }
+
+  /* ===== COUNT-UPS ===== */
+  function countUp(el){var to=+el.getAttribute("data-to"),t0=null;function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1400,1);el.textContent=Math.round((1-Math.pow(1-p,3))*to);if(p<1)requestAnimationFrame(step);else el.textContent=to;}requestAnimationFrame(step);}
+
+  /* ===== GSAP ===== */
+  if(reduce||!window.gsap||!window.ScrollTrigger){
+    document.querySelectorAll(".ct").forEach(function(el){el.textContent=el.getAttribute("data-to");});
+    return;
+  }
+  document.documentElement.classList.add("gsap");
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* hero entrance */
+  gsap.from("[data-h]",{y:30,opacity:0,duration:1,ease:"power3.out",stagger:.12,delay:.15});
+
+  /* reveals */
+  gsap.utils.toArray(".reveal").forEach(function(el){
+    gsap.fromTo(el,{y:34,opacity:0},{y:0,opacity:1,duration:.9,ease:"power3.out",
+      delay:(+(el.style.getPropertyValue("--i"))||0)*0.06,
+      scrollTrigger:{trigger:el,start:"top 86%"}});
+  });
+
+  /* count-ups */
+  document.querySelectorAll(".ct").forEach(function(el){ScrollTrigger.create({trigger:el,start:"top 88%",once:true,onEnter:function(){countUp(el);}});});
+
+  /* floating planet parallax */
+  gsap.utils.toArray("[data-float]").forEach(function(el){
+    var sp=parseFloat(el.getAttribute("data-float"))||0.15;
+    gsap.to(el,{yPercent:-sp*100,ease:"none",scrollTrigger:{trigger:el.closest(".section"),start:"top bottom",end:"bottom top",scrub:true}});
+  });
+
+  /* double diamond draw */
+  ["#dd1","#dd2"].forEach(function(sel,i){
+    var p=document.querySelector(sel);if(!p)return;var len=p.getTotalLength();
+    gsap.set(p,{strokeDasharray:len,strokeDashoffset:len});
+    gsap.to(p,{strokeDashoffset:0,ease:"none",scrollTrigger:{trigger:".dd-wrap",start:"top 75%",end:"top 25%",scrub:.6}});
+  });
+  gsap.from(".ddp",{scale:0,transformOrigin:"center",duration:.5,stagger:.12,ease:"back.out(2)",scrollTrigger:{trigger:".dd-wrap",start:"top 60%"}});
+
+  /* hero parallax out */
+  gsap.to(".orbit-sys",{yPercent:18,opacity:.5,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+  gsap.to(".hero-in",{yPercent:-14,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+
+  ScrollTrigger.refresh();
+})();
+</script>
+</body>
+</html>

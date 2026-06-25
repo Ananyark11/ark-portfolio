@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manpower SAAS — Recruitment &amp; Workforce Platform · Case Study</title>
+<meta name="description" content="A product & UX case study for Manpower SAAS, a unified international-recruitment platform: candidate app, company portal, and super admin, with built-in verification and trust.">
+<style>
+/* ============================================================
+   Manpower SAAS — Case Study
+   design-taste-frontend: warm-light premium, teal accent, interactive
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#F5F6FA; --bg-2:#FAFBFD; --surface:#FFFFFF; --surface-2:#EFF1F7;
+  --ink:#171B2E; --body:#474D63; --muted:#7F86A0; --faint:#A9AFC2;
+  --line:#E6E8F1; --line-2:#F0F2F8;
+  --teal:#263077; --teal-bright:#3D4DB8; --teal-deep:#1A2356; --teal-50:#ECEEF9; --teal-dim:rgba(38,48,119,.10); --teal-line:rgba(38,48,119,.26);
+  --red:#D64545; --red-50:#FBEAEA;
+  --ink-deep:#10142E;
+  --maxw:1240px;
+  --rcard:18px; --rin:10px; /* shape lock: cards 18, inputs 10, buttons pill */
+  --sh-sm:0 2px 12px -4px rgba(19,22,29,.09);
+  --sh:0 26px 60px -26px rgba(19,22,29,.20);
+  --sh-teal:0 34px 80px -34px rgba(38,48,119,.42);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --fd:'Manrope',system-ui,sans-serif;
+  --fb:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--body);font-family:var(--fb);line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--fd);font-weight:700;color:var(--ink);line-height:1.05;letter-spacing:-.02em}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 36px}
+@media(max-width:640px){.wrap{padding:0 20px}}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--fd);font-size:.76rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--teal);border-radius:2px}
+.h-xl{font-size:clamp(2.5rem,5.2vw,4.4rem);letter-spacing:-.035em;line-height:1}
+.h-lg{font-size:clamp(1.9rem,3.6vw,3rem);letter-spacing:-.03em}
+.lede{font-size:clamp(1.05rem,1.5vw,1.28rem);color:var(--muted);max-width:62ch;line-height:1.55}
+section{padding:120px 0;position:relative}
+@media(max-width:760px){section{padding:80px 0}}
+
+/* scroll progress */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--teal-bright));z-index:200;transition:width .1s linear}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:68px;display:flex;align-items:center;transition:background .4s,box-shadow .4s,backdrop-filter .4s}
+.nav.scrolled{background:rgba(246,244,239,.8);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;width:100%}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--fd);font-weight:700;font-size:1.18rem;color:var(--ink);letter-spacing:-.02em}
+.brand .mk{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--teal-bright),var(--teal-deep));display:grid;place-items:center;box-shadow:0 6px 14px -4px var(--teal-line)}
+.brand .mk svg{width:19px;height:19px;color:#fff}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{font-size:.88rem;font-weight:600;color:var(--muted);padding:8px 13px;border-radius:99px;transition:all .2s}
+.nav-links a:hover{color:var(--ink);background:rgba(19,22,29,.04)}
+.nav-links a.active{color:var(--teal);background:var(--teal-dim)}
+@media(max-width:920px){.nav-links{display:none}}
+
+/* hero */
+.hero{min-height:100dvh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:48px;padding:120px 0 80px;position:relative}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(50% 55% at 78% 35%,var(--teal-dim),transparent 65%)}
+.hero>*{position:relative;z-index:1}
+.hero .kick{display:inline-flex;gap:9px;align-items:center;font-family:var(--fd);font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:24px}
+.hero .kick .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px var(--teal-dim)}
+.hero h1{font-size:clamp(2.6rem,5.4vw,4.5rem);letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p.sub{font-size:clamp(1.05rem,1.6vw,1.32rem);color:var(--body);max-width:46ch;margin:26px 0 32px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:99px;font-size:.83rem;font-weight:600;background:var(--surface);border:1px solid var(--line);color:var(--body);box-shadow:var(--sh-sm)}
+.chip svg{width:14px;height:14px;color:var(--teal)}
+.chip.ok{color:var(--teal-deep);background:var(--teal-50);border-color:var(--teal-line)}
+@media(max-width:880px){.hero{grid-template-columns:1fr;gap:40px;min-height:auto;padding:108px 0 40px}.hero-stage{display:none}}
+
+/* hero device cluster */
+.hero-stage{position:relative;height:540px;display:grid;place-items:center}
+.win{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
+.hero-stage .win-dash{width:430px;right:0;top:60px;transform:rotate(2deg)}
+.hero-stage .win-dash .bar{height:34px;background:var(--surface-2);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 12px}
+.hero-stage .win-dash .bar i{width:9px;height:9px;border-radius:50%;background:#D9D4C8}
+.hero-stage .win-dash .bodyimg{padding:14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.kpi{background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:11px}
+.kpi b{font-family:var(--fd);font-size:1.1rem;color:var(--ink);display:block;line-height:1}
+.kpi small{font-size:.56rem;color:var(--faint)}
+.kpi.col{grid-column:span 3;display:flex;gap:6px;align-items:flex-end;height:60px;padding:10px}
+.kpi.col i{flex:1;background:var(--teal-dim);border-radius:3px}
+.kpi.col i.t{background:var(--teal)}
+.hero-stage .phone-mini{width:178px;height:368px;left:0;bottom:0;border-radius:30px;background:#0c0e12;padding:7px;box-shadow:var(--sh-teal);z-index:3;transform:rotate(-4deg)}
+.phone-mini .scr{width:100%;height:100%;border-radius:24px;overflow:hidden;background:var(--bg-2);display:flex;flex-direction:column}
+.phone-mini .top{padding:14px 13px 8px;background:linear-gradient(135deg,var(--teal-deep),var(--teal));color:#fff}
+.phone-mini .top small{font-size:.5rem;opacity:.85}
+.phone-mini .top b{font-family:var(--fd);font-size:.74rem;display:block}
+.phone-mini .jc{margin:9px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px}
+.phone-mini .jc .r{display:flex;justify-content:space-between;align-items:center}
+.phone-mini .jc b{font-family:var(--fd);font-size:.6rem;color:var(--ink)}
+.phone-mini .jc .v{font-size:.46rem;font-weight:700;color:var(--teal);background:var(--teal-50);padding:2px 6px;border-radius:99px}
+.phone-mini .jc small{font-size:.5rem;color:var(--faint);display:block;margin-top:3px}
+.phone-mini .jc .tags{display:flex;gap:4px;margin-top:7px}
+.phone-mini .jc .tags span{font-size:.44rem;background:var(--surface-2);color:var(--muted);padding:2px 6px;border-radius:99px}
+
+/* buttons */
+.btn{font-family:var(--fd);font-weight:600;font-size:.95rem;padding:14px 24px;border-radius:99px;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:9px;transition:transform .25s var(--ease),background .25s,border-color .25s,box-shadow .25s}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 12px 24px -10px var(--teal-line)}
+.btn-primary:hover{background:var(--teal-deep);box-shadow:0 16px 30px -10px var(--teal-line)}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--ink)}
+
+/* stats band */
+.statband{background:var(--ink-deep);color:#fff;border-radius:0}
+.statband .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.statband .s .n{font-family:var(--fd);font-size:clamp(1.7rem,3vw,2.4rem);color:#fff;line-height:1}
+.statband .s .n em{font-style:normal;color:var(--teal-bright)}
+.statband .s p{font-size:.9rem;color:rgba(255,255,255,.6);margin-top:10px}
+@media(max-width:760px){.statband .grid{grid-template-columns:1fr 1fr;gap:30px 20px}}
+
+/* section head */
+.shead{max-width:760px;margin-bottom:8px}
+.shead .h-lg{margin-top:16px}.shead .lede{margin-top:18px}
+
+/* problem panels */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:50px}
+@media(max-width:820px){.duo{grid-template-columns:1fr}}
+.pane{border-radius:var(--rcard);padding:34px;border:1px solid var(--line);background:var(--surface)}
+.pane .who{font-family:var(--fd);font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+.pane h3{font-size:1.35rem;margin-bottom:10px}
+.pane p{color:var(--muted);font-size:.96rem}
+.pane ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:11px}
+.pane li{display:flex;gap:11px;font-size:.94rem;color:var(--body)}
+.pane li svg{flex:none;margin-top:3px;color:var(--faint)}
+
+/* ===== SYSTEM SWITCHER (interactive centerpiece) ===== */
+.systems{background:var(--bg-2)}
+.tabs{display:flex;gap:10px;margin-top:42px;flex-wrap:wrap}
+.tab{flex:1;min-width:220px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;cursor:pointer;transition:border-color .3s,box-shadow .3s,transform .3s var(--ease);font-family:var(--fb)}
+.tab:hover{transform:translateY(-3px);box-shadow:var(--sh-sm)}
+.tab.on{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),var(--sh-sm)}
+.tab .ti{display:flex;align-items:center;gap:11px}
+.tab .num{font-family:var(--fd);font-size:.7rem;font-weight:600;color:var(--faint)}
+.tab .ic{width:34px;height:34px;border-radius:10px;background:var(--teal-dim);color:var(--teal);display:grid;place-items:center;flex:none}
+.tab.on .ic{background:var(--teal);color:#fff}
+.tab b{font-family:var(--fd);font-size:1.02rem;color:var(--ink)}
+.tab small{display:block;font-size:.82rem;color:var(--muted);margin-top:7px}
+.sys-stage{margin-top:30px;display:grid;grid-template-columns:.92fr 1.08fr;gap:50px;align-items:center;background:var(--ink-deep);border-radius:26px;padding:48px;color:#fff;position:relative;overflow:hidden}
+.sys-stage::before{content:"";position:absolute;top:-30%;right:-10%;width:60%;height:80%;background:radial-gradient(circle,rgba(61,77,184,.22),transparent 70%);pointer-events:none}
+@media(max-width:900px){.sys-stage{grid-template-columns:1fr;gap:34px;padding:30px}}
+.sys-panel{position:relative;z-index:2}
+.sys-panel .lab{font-family:var(--fd);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-bright)}
+.sys-panel h3{color:#fff;font-size:1.8rem;margin:10px 0 14px}
+.sys-panel p{color:rgba(255,255,255,.66);font-size:1rem;margin-bottom:20px}
+.sys-panel ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.sys-panel li{display:flex;gap:11px;font-size:.92rem;color:rgba(255,255,255,.86)}
+.sys-panel li svg{flex:none;margin-top:2px;color:var(--teal-bright)}
+.sys-visual{position:relative;z-index:2;display:grid;place-items:center;min-height:360px}
+.sys-pane{display:none}
+.sys-pane.on{display:block;animation:fadeUp .5s var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* phone mock (candidate) */
+.phone{width:248px;height:506px;border-radius:38px;background:#06070a;padding:9px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08);margin:0 auto}
+.phone .scr{width:100%;height:100%;border-radius:30px;overflow:hidden;background:var(--bg-2);display:flex;flex-direction:column}
+.phone .sb{display:flex;justify-content:space-between;padding:12px 16px 6px;font-family:var(--fd);font-size:.66rem;font-weight:600;color:var(--ink)}
+.app{flex:1;overflow:hidden;display:flex;flex-direction:column;text-align:left}
+.cand-head{padding:4px 15px 12px}
+.cand-head b{font-family:var(--fd);font-size:.95rem;color:var(--ink)}
+.cand-head small{font-size:.62rem;color:var(--muted);display:block}
+.cand-search{margin:0 15px 12px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:.66rem;color:var(--faint);display:flex;gap:8px;align-items:center}
+.jcard{margin:0 15px 10px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px;box-shadow:var(--sh-sm)}
+.jcard .r1{display:flex;justify-content:space-between;align-items:flex-start}
+.jcard .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--teal),var(--teal-deep));flex:none}
+.jcard .v{font-size:.52rem;font-weight:700;color:var(--teal);background:var(--teal-50);padding:3px 8px;border-radius:99px;display:flex;align-items:center;gap:3px}
+.jcard b{font-family:var(--fd);font-size:.74rem;color:var(--ink);display:block;margin-top:8px}
+.jcard .loc{font-size:.58rem;color:var(--faint);margin-top:2px}
+.jcard .jfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:9px;border-top:1px solid var(--line-2)}
+.jcard .pay{font-family:var(--fd);font-size:.66rem;font-weight:700;color:var(--ink)}
+.jcard .apply{font-size:.56rem;font-weight:700;color:#fff;background:var(--teal);padding:5px 11px;border-radius:99px}
+.cand-track{margin:2px 15px 0;background:var(--teal-50);border:1px solid var(--teal-line);border-radius:12px;padding:11px}
+.cand-track .l{font-size:.56rem;font-weight:700;color:var(--teal-deep);text-transform:uppercase;letter-spacing:.06em}
+.cand-track .steps{display:flex;align-items:center;gap:4px;margin-top:8px}
+.cand-track .steps i{flex:1;height:4px;border-radius:9px;background:#fff}
+.cand-track .steps i.done{background:var(--teal)}
+.cand-track small{font-size:.58rem;color:var(--teal-deep);margin-top:7px;display:block;font-weight:600}
+
+/* browser window mock (portal / admin) */
+.bwin{width:100%;max-width:520px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);overflow:hidden;margin:0 auto}
+.bwin .tbar{height:38px;background:var(--surface-2);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px;padding:0 14px}
+.bwin .tbar i{width:10px;height:10px;border-radius:50%;background:#D9D4C8}
+.bwin .tbar .url{margin-left:10px;font-size:.6rem;color:var(--faint);background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 10px}
+.bwin .inner{padding:16px}
+.bwin .ihead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.bwin .ihead b{font-family:var(--fd);font-size:.84rem;color:var(--ink)}
+.bwin .ihead .pill{font-size:.56rem;font-weight:700;color:var(--teal);background:var(--teal-50);padding:4px 10px;border-radius:99px}
+/* kanban */
+.kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.kcol .kh{font-size:.56rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px;display:flex;justify-content:space-between}
+.kcol .kh span{color:var(--faint)}
+.kc{background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:7px}
+.kc .nm{display:flex;align-items:center;gap:6px}
+.kc .av{width:16px;height:16px;border-radius:50%;flex:none}
+.kc b{font-family:var(--fd);font-size:.56rem;color:var(--ink)}
+.kc small{font-size:.48rem;color:var(--faint);display:block;margin-top:4px}
+.kc .lab{display:inline-block;margin-top:6px;font-size:.46rem;font-weight:700;padding:2px 6px;border-radius:99px}
+/* verify table */
+.vtable .vrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-2)}
+.vtable .vrow:last-child{border-bottom:none}
+.vtable .co{width:30px;height:30px;border-radius:8px;background:var(--surface-2);display:grid;place-items:center;flex:none;font-family:var(--fd);font-weight:700;font-size:.6rem;color:var(--muted)}
+.vtable .tx{flex:1}
+.vtable .tx b{font-family:var(--fd);font-size:.68rem;color:var(--ink);display:block}
+.vtable .tx small{font-size:.52rem;color:var(--faint)}
+.vbadge{font-size:.52rem;font-weight:700;padding:4px 9px;border-radius:99px;display:flex;align-items:center;gap:4px}
+.vbadge.ok{color:var(--teal-deep);background:var(--teal-50)}
+.vbadge.flag{color:var(--red);background:var(--red-50)}
+.vbadge.pend{color:#9a6a00;background:#FBF1DA}
+
+/* ===== JOURNEY TIMELINE (scroll-synced) ===== */
+.journey{background:var(--surface)}
+.tl{position:relative;margin-top:54px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .fill{position:absolute;left:9px;top:6px;width:2px;background:linear-gradient(var(--teal),var(--teal-bright));border-radius:2px;height:0;transition:height .2s linear}
+.tstep{position:relative;padding:0 0 38px 36px}
+.tstep:last-child{padding-bottom:0}
+.tstep .dot{position:absolute;left:-1px;top:1px;width:22px;height:22px;border-radius:50%;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;transition:all .4s var(--ease);z-index:2}
+.tstep .dot::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--faint);transition:background .4s}
+.tstep.act .dot{border-color:var(--teal);box-shadow:0 0 0 5px var(--teal-dim)}
+.tstep.act .dot::after{background:var(--teal)}
+.tstep .n{font-family:var(--fd);font-size:.72rem;font-weight:600;color:var(--teal);opacity:.6;transition:opacity .4s}
+.tstep.act .n{opacity:1}
+.tstep h4{font-size:1.15rem;margin:4px 0 6px;color:var(--ink)}
+.tstep p{font-size:.94rem;color:var(--muted);max-width:54ch}
+.tstep.trust{background:var(--teal-50);border:1px solid var(--teal-line);border-radius:14px;padding:18px 18px 18px 22px;margin-left:8px}
+.tstep.trust .badge{display:inline-flex;align-items:center;gap:6px;font-size:.6rem;font-weight:700;color:var(--teal-deep);background:#fff;border:1px solid var(--teal-line);padding:4px 10px;border-radius:99px;margin-bottom:8px}
+
+/* spotlight (trust) */
+.spot{background:var(--ink-deep);color:#fff}
+.spot .grid{display:grid;grid-template-columns:1fr .9fr;gap:56px;align-items:center;margin-top:40px}
+@media(max-width:880px){.spot .grid{grid-template-columns:1fr;gap:36px}}
+.spot .eyebrow{color:var(--teal-bright)}.spot .eyebrow::before{background:var(--teal-bright)}
+.spot h2{color:#fff}
+.spot .ticks{margin-top:24px;display:flex;flex-direction:column;gap:14px}
+.spot .tick{display:flex;gap:13px;font-size:1rem;color:rgba(255,255,255,.86)}
+.spot .tick .t{width:26px;height:26px;border-radius:8px;background:rgba(61,77,184,.18);color:var(--teal-bright);display:grid;place-items:center;flex:none;margin-top:1px}
+.shield{display:grid;place-items:center}
+.shield .ring{width:230px;height:230px;border-radius:50%;background:radial-gradient(circle at 50% 35%,rgba(61,77,184,.22),transparent 65%);display:grid;place-items:center;position:relative}
+.shield .ring::before,.shield .ring::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(61,77,184,.25)}
+.shield .ring::before{inset:14px}.shield .ring::after{inset:42px;border-color:rgba(61,77,184,.4)}
+.shield .ic{width:96px;height:96px;border-radius:26px;background:linear-gradient(135deg,var(--teal-bright),var(--teal-deep));display:grid;place-items:center;box-shadow:0 20px 50px -14px rgba(61,77,184,.5);z-index:2}
+.shield .ic svg{width:48px;height:48px;color:#fff}
+
+/* features (grouped columns) */
+.feat-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+@media(max-width:900px){.feat-groups{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.feat-groups{grid-template-columns:1fr}}
+.fg{background:var(--surface);border:1px solid var(--line);border-radius:var(--rcard);padding:26px;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.fg:hover{transform:translateY(-4px);box-shadow:var(--sh-sm);border-color:var(--teal-line)}
+.fg .ic{width:44px;height:44px;border-radius:12px;background:var(--teal-dim);color:var(--teal);display:grid;place-items:center;margin-bottom:16px}
+.fg h3{font-size:1.12rem;margin-bottom:14px}
+.fg ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.fg li{display:flex;gap:9px;font-size:.88rem;color:var(--body)}
+.fg li svg{flex:none;margin-top:3px;color:var(--teal)}
+.fg.span2{grid-column:span 2}
+@media(max-width:900px){.fg.span2{grid-column:span 2}}@media(max-width:620px){.fg.span2{grid-column:span 1}}
+.fg.span2 ul{display:grid;grid-template-columns:1fr 1fr;gap:9px 24px}
+@media(max-width:520px){.fg.span2 ul{grid-template-columns:1fr}}
+
+/* process / role */
+.process{background:var(--bg-2)}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;margin-top:44px}
+@media(max-width:760px){.role-grid{grid-template-columns:1fr}}
+.role{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.role .n{font-family:var(--fd);font-weight:600;color:var(--teal);width:32px;flex:none}
+.role h4{font-size:1rem;margin-bottom:3px}.role p{font-size:.9rem;color:var(--muted)}
+.proc-steps{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.ps{flex:1;min-width:150px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.ps .n{font-family:var(--fd);font-size:.7rem;color:var(--teal);font-weight:600}
+.ps h4{font-size:1rem;margin:8px 0 6px}.ps p{font-size:.84rem;color:var(--muted)}
+
+/* outcome */
+.outcome .card{background:linear-gradient(140deg,var(--teal-deep),var(--teal));border-radius:26px;padding:54px;color:#fff;position:relative;overflow:hidden;margin-top:36px}
+.outcome .card::after{content:"";position:absolute;right:-60px;bottom:-80px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.08)}
+.outcome .card .big{font-family:var(--fd);font-size:clamp(1.5rem,2.8vw,2.2rem);font-weight:700;max-width:26ch;line-height:1.25;position:relative;z-index:2}
+.outcome .card .row{display:flex;gap:40px;margin-top:32px;position:relative;z-index:2;flex-wrap:wrap}
+.outcome .card .row .s b{font-family:var(--fd);font-size:1.6rem;display:block}
+.outcome .card .row .s span{font-size:.82rem;color:rgba(255,255,255,.78)}
+
+/* footer */
+.foot{background:var(--ink-deep);color:rgba(255,255,255,.6);padding:70px 0 44px}
+.foot .top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot .brand{color:#fff}.foot .brand .mk{box-shadow:none}
+.foot .top p{max-width:38ch;margin-top:14px;font-size:.92rem}
+.foot .bottom{display:flex;justify-content:space-between;padding-top:24px;font-size:.84rem;flex-wrap:wrap;gap:10px}
+
+/* ===== BENTO ===== */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;grid-auto-rows:minmax(118px,auto);margin-top:46px}
+.box{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:var(--rcard);padding:26px;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.box:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:var(--teal-line)}
+.box.plain{background:transparent;border:none;padding:0}
+.box.plain:hover{transform:none;box-shadow:none}
+.box.dark{background:var(--ink-deep);border-color:transparent;color:rgba(255,255,255,.78)}
+.box.dark h3,.box.dark h4,.box.dark .bignum{color:#fff}
+.box.dark .lab{color:var(--teal-bright)}
+.box.accent{background:radial-gradient(130% 130% at 0% 0%,var(--teal-bright),var(--teal) 55%,var(--teal-deep));border-color:transparent;color:#fff}
+.box.accent .bignum,.box.accent h3,.box.accent h4{color:#fff}
+.box.accent .blabel{color:rgba(255,255,255,.82)}
+.box.tint{background:var(--teal-50);border-color:var(--teal-line)}
+.box .lab{font-family:var(--fd);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.box .ic{width:46px;height:46px;border-radius:13px;background:var(--teal-dim);color:var(--teal);display:grid;place-items:center;margin-bottom:18px}
+.box.dark .ic{background:rgba(61,77,184,.28);color:#fff}
+.box.accent .ic{background:rgba(255,255,255,.18);color:#fff}
+.box .bignum{font-family:var(--fd);font-size:clamp(2rem,3.6vw,3rem);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+.box .blabel{font-size:.92rem;color:var(--muted);margin-top:10px}
+.box.dark .blabel{color:rgba(255,255,255,.66)}
+.box h3{font-size:1.14rem;margin-bottom:8px}
+.box p{font-size:.92rem;color:var(--muted)}
+.box.dark p{color:rgba(255,255,255,.7)}
+.box .mt-auto{margin-top:auto}
+/* cursor spotlight */
+.box.sp::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),var(--teal-dim),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none}
+.box.sp:hover::after{opacity:1}
+.box.dark.sp::after{background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(61,77,184,.34),transparent 60%)}
+.box.accent.sp::after{background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.18),transparent 60%)}
+/* feature list inside tile */
+.fl{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.fl.two{display:grid;grid-template-columns:1fr 1fr;gap:9px 24px}
+.fl li{display:flex;gap:9px;font-size:.86rem;color:var(--body)}
+.fl li svg{flex:none;margin-top:3px;color:var(--teal)}
+.box.dark .fl li{color:rgba(255,255,255,.84)}.box.dark .fl li svg{color:var(--teal-bright)}
+.box.accent .fl li{color:rgba(255,255,255,.92)}.box.accent .fl li svg{color:#fff}
+.box.accent p,.box.accent .blabel{color:rgba(255,255,255,.85)}
+/* spans */
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c9{grid-column:span 9}.c12{grid-column:span 12}
+.r2{grid-row:span 2}
+@media(max-width:920px){.bento{grid-template-columns:repeat(6,1fr)}.c3{grid-column:span 3}.c4,.c5,.c6,.c7,.c8,.c9,.c12{grid-column:span 6}.r2{grid-row:auto}}
+@media(max-width:560px){.bento{grid-template-columns:1fr;gap:14px}.c3,.c4,.c5,.c6,.c7,.c8,.c9,.c12{grid-column:1/-1}}
+
+/* ===== HERO (device showcase) ===== */
+.hero-sec{position:relative;overflow:hidden}
+.hero-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 60% at 84% 36%,var(--teal-dim),transparent 62%)}
+.hero-sec::after{content:"";position:absolute;inset:0;opacity:.55;background-image:linear-gradient(var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line-2) 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:radial-gradient(72% 70% at 66% 42%,#000,transparent 80%);mask-image:radial-gradient(72% 70% at 66% 42%,#000,transparent 80%)}
+.mhero{position:relative;z-index:1;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:50px;min-height:100dvh;padding:122px 0 70px}
+.mhero .kick{display:inline-flex;gap:9px;align-items:center;font-family:var(--fd);font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:20px}
+.mhero .kick .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px var(--teal-dim)}
+.mhero h1{font-size:clamp(2.5rem,5vw,4.3rem);letter-spacing:-.035em;line-height:1.0}
+.mhero h1 em{font-style:normal;color:var(--teal)}
+.mhero .sub{font-size:clamp(1.05rem,1.6vw,1.3rem);color:var(--body);max-width:44ch;margin:24px 0 30px}
+.mhero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.btn{font-family:var(--fd);font-weight:700;font-size:.95rem;padding:14px 24px;border-radius:13px;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:9px;transition:transform .25s var(--ease),background .25s,border-color .25s}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 12px 24px -10px var(--teal-line)}
+.btn-primary:hover{background:var(--teal-deep)}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--ink)}
+.mhero .pills{display:flex;gap:10px;flex-wrap:wrap}
+.hpill{display:inline-flex;align-items:center;gap:9px;padding:9px 16px 9px 9px;border-radius:99px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-sm);font-size:.86rem;font-weight:600;color:var(--muted)}
+.hpill .ic{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--teal-dim);color:var(--teal)}
+.hpill .ic svg{width:14px;height:14px}.hpill .ic.ok{background:#E2F6EC;color:#0c7a4a}
+.hpill b{color:var(--ink);font-weight:800}
+@media(max-width:880px){.mhero{grid-template-columns:1fr;gap:34px;min-height:auto;padding:108px 0 24px}.hstage{display:none}}
+
+/* device cluster */
+.hstage{position:relative;height:470px}
+.hwin{position:absolute;right:0;top:34px;width:432px;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);overflow:hidden;animation:floaty 6s var(--ease) infinite}
+.hwin .tbar{height:34px;background:var(--surface-2);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 12px}
+.hwin .tbar i{width:9px;height:9px;border-radius:50%;background:#D6DAE6}
+.hwin .tbar .u{margin-left:8px;font-size:.58rem;color:var(--faint)}
+.hwin .wb{padding:15px}
+.hwin .wb .lab{font-family:var(--fd);font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.hk{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.hk .k{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+.hk .k b{font-family:var(--fd);font-size:1.05rem;color:var(--ink);display:block;line-height:1}
+.hk .k small{font-size:.54rem;color:var(--faint)}
+.hk .k.up b{color:var(--teal)}
+.hbars{display:flex;gap:7px;align-items:flex-end;height:72px;margin-top:11px;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.hbars i{flex:1;background:var(--teal-dim);border-radius:4px 4px 0 0}
+.hbars i.t{background:var(--teal)}
+.hphone{position:absolute;left:0;bottom:0;width:166px;height:328px;border-radius:30px;background:#06080f;padding:7px;box-shadow:0 30px 60px -22px rgba(38,48,119,.5);z-index:3;animation:floaty 6s var(--ease) infinite .8s}
+.hphone .s{width:100%;height:100%;border-radius:24px;overflow:hidden;background:var(--bg-2);display:flex;flex-direction:column}
+.hphone .top{background:linear-gradient(135deg,var(--teal),var(--teal-deep));color:#fff;padding:13px 12px}
+.hphone .top small{font-size:.5rem;opacity:.8}.hphone .top b{font-family:var(--fd);font-size:.74rem;display:block}
+.hphone .jc{margin:8px 9px 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 9px;box-shadow:var(--sh-sm)}
+.hphone .jc .r{display:flex;align-items:center;gap:7px}
+.hphone .jc .lg{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--teal),var(--teal-deep));flex:none}
+.hphone .jc .ti{flex:1;min-width:0}
+.hphone .jc b{font-family:var(--fd);font-size:.6rem;color:var(--ink);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.hphone .jc b .vk{width:9px;height:9px;color:#0c7a4a;vertical-align:-1px;margin-left:3px}
+.hphone .jc .ti small{font-size:.48rem;color:var(--faint);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hphone .jc .v{font-size:.42rem;font-weight:700;color:#0c7a4a;background:#E2F6EC;padding:3px 6px;border-radius:99px;display:inline-flex;align-items:center;gap:3px;flex:none}
+.hphone .jc .v svg{width:7px;height:7px}
+.hphone .jc .jfoot{display:flex;justify-content:space-between;align-items:center;margin-top:7px;padding-top:6px;border-top:1px solid var(--line-2)}
+.hphone .jc .pay{font-family:var(--fd);font-size:.56rem;font-weight:800;color:var(--ink)}
+.hphone .jc .apply{font-size:.46rem;font-weight:700;color:#fff;background:var(--teal);padding:3px 9px;border-radius:99px}
+.hbadge{position:absolute;z-index:4;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);padding:10px 13px;display:flex;align-items:center;gap:9px;animation:floaty 5s var(--ease) infinite .4s}
+.hbadge .i{width:30px;height:30px;border-radius:9px;background:#E2F6EC;color:#0c7a4a;display:grid;place-items:center;flex:none}
+.hbadge b{font-family:var(--fd);font-size:.74rem;color:var(--ink);display:block}.hbadge small{font-size:.58rem;color:var(--muted)}
+.hbadge.b1{left:140px;top:0}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(prefers-reduced-motion:reduce){.hwin,.hphone,.hbadge{animation:none}}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.sys-pane.on{animation:none}}
+
+/* download */
+.dl-pdf{position:fixed;bottom:26px;right:26px;z-index:150;display:inline-flex;align-items:center;gap:9px;background:var(--teal);color:#fff;font-family:var(--fd);font-weight:600;font-size:.9rem;padding:13px 20px;border-radius:99px;border:none;cursor:pointer;box-shadow:0 16px 34px -10px var(--teal-line)}
+.dl-pdf:hover{transform:translateY(-2px)}.dl-pdf svg{width:17px;height:17px}
+@media(max-width:560px){.dl-pdf{bottom:16px;right:16px;padding:11px 15px;font-size:.82rem}}
+
+/* print */
+@media print{
+  @page{size:A4;margin:10mm 8mm}
+  html{scroll-behavior:auto}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .nav,.progress,.dl-pdf{display:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  section{padding:26px 0!important}
+  .mhero{min-height:0!important;page-break-after:always}
+  .hstage{display:none!important}
+  .sys-pane{display:block!important;page-break-inside:avoid;margin-bottom:14px}
+  .pane,.fg,.ps,.role,.tstep,.outcome .card,.sys-stage{page-break-inside:avoid}
+}
+body.printmode .nav,body.printmode .progress,body.printmode .dl-pdf{display:none!important}
+body.printmode .reveal{opacity:1!important;transform:none!important}
+body.printmode .mhero{min-height:auto}
+body.printmode .hstage{display:none}
+body.printmode .sys-pane{display:block!important;margin-bottom:14px}
+body.printmode .tstep .dot{border-color:var(--teal)}
+body.printmode .tstep .dot::after{background:var(--teal)}
+body.printmode .tstep .n{opacity:1}
+body.printmode .tl .fill{height:calc(100% - 12px)}
+@media print{
+  .tstep .dot{border-color:var(--teal)!important}
+  .tstep .dot::after{background:var(--teal)!important}
+  .tl .fill{height:calc(100% - 12px)!important}
+  .sys-stage{background:#10142E!important;color:#fff}
+}
+
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mk" viewBox="0 0 24 24">
+    <circle cx="6" cy="7" r="2.4" fill="#fff"/><circle cx="18" cy="7" r="2.4" fill="#fff"/><circle cx="12" cy="17" r="2.6" fill="#fff"/>
+    <path d="M7.6 8.4l3 6.4M16.4 8.4l-3 6.4M8 7h8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand"><span class="mk"><svg><use href="#mk"/></svg></span> Manpower</a>
+    <div class="nav-links" id="navlinks">
+      <a href="#overview">Overview</a>
+      <a href="#problem">Challenge</a>
+      <a href="#systems">The Systems</a>
+      <a href="#journey">Journey</a>
+      <a href="#features">Features</a>
+      <a href="#outcome">Outcome</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<!-- HERO (device showcase) -->
+<header class="hero-sec" id="top"><div class="wrap mhero">
+  <div class="mcol">
+    <div class="kick"><span class="dot"></span> Product &amp; UX Case Study</div>
+    <h1>The entire overseas hiring journey, in <em>one platform.</em></h1>
+    <p class="sub">A unified recruitment ecosystem connecting candidates, employers, recruiters, and administrators, with verification and trust built in.</p>
+    <div class="cta">
+      <a href="#systems" class="btn btn-primary">Explore the systems</a>
+      <a href="#journey" class="btn btn-ghost">See the journey</a>
+    </div>
+    <div class="pills">
+      <span class="hpill"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><b><span data-count="3">3</span></b>&nbsp;connected systems</span>
+      <span class="hpill"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h7a4 4 0 0 1 0 8H10a4 4 0 0 0 0 8h7" transform="scale(.78) translate(3 1)"/></svg></span><b><span data-count="8">8</span></b>&nbsp;step journey</span>
+      <span class="hpill"><span class="ic ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg></span><b>Approved</b>&nbsp;by client</span>
+    </div>
+  </div>
+  <div class="hstage">
+    <div class="hwin">
+      <div class="tbar"><i></i><i></i><i></i><span class="u">recruit.manpower.app</span></div>
+      <div class="wb">
+        <div class="lab">Company portal</div>
+        <div class="hk"><div class="k up"><b>NPR 4.2M</b><small>Inflow (sample)</small></div><div class="k"><b>318</b><small>Placements</small></div><div class="k"><b>26</b><small>Open roles</small></div></div>
+        <div class="hbars"><i style="height:42%"></i><i style="height:60%"></i><i style="height:50%"></i><i class="t" style="height:92%"></i><i style="height:70%"></i><i style="height:82%"></i><i style="height:58%"></i></div>
+      </div>
+    </div>
+    <div class="hphone">
+      <div class="s">
+        <div class="top"><small>Candidate app</small><b>Find work abroad</b></div>
+        <div class="jc">
+          <div class="r"><span class="lg"></span><span class="ti"><b>Site Supervisor<svg class="vk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M20 6L9 17l-5-5"/></svg></b><small>Doha, Qatar · Verified</small></span></div>
+          <div class="jfoot"><span class="pay">QAR 2,800/mo</span><span class="apply">Apply</span></div>
+        </div>
+        <div class="jc">
+          <div class="r"><span class="lg" style="background:linear-gradient(135deg,#3c6fd1,#1e3a8a)"></span><span class="ti"><b>CNC Operator<svg class="vk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M20 6L9 17l-5-5"/></svg></b><small>Dubai, UAE · Verified</small></span></div>
+          <div class="jfoot"><span class="pay">AED 3,500/mo</span><span class="apply">Apply</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hbadge b1"><span class="i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2l8 4v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Offer verified</b><small>by super admin</small></div></div>
+  </div>
+</div></header>
+
+<!-- OVERVIEW BENTO -->
+<section id="overview"><div class="wrap">
+  <div class="shead reveal"><span class="eyebrow">The Project</span><h2 class="h-lg">Overseas recruitment, untangled</h2></div>
+  <div class="bento">
+    <div class="box sp c7 r2 reveal">
+      <h3>One platform for a fragmented process</h3>
+      <p style="margin-top:6px">Manpower SAAS digitizes candidate profiles, recruitment workflows, communication, document verification, and operations into one transparent, secure platform. It is built for job seekers from developing countries and the agencies that place them abroad.</p>
+      <p style="margin-top:14px">The product spans three connected surfaces: a candidate mobile app for finding and applying to verified jobs, a company portal for running the full hiring pipeline, and a super admin platform that keeps fraud off the network.</p>
+    </div>
+    <div class="box dark sp c5 reveal d1">
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+      <h3 class="mt-auto" style="color:#fff">Built for both sides</h3>
+      <p>Job seekers chasing legitimate work abroad, and the recruiters and employers who need a single source of truth.</p>
+    </div>
+    <div class="box accent sp c5 reveal d2">
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3 class="mt-auto">Verification built in</h3>
+      <p>Employers and offer letters are checked before anyone commits to a job.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- PROBLEM BENTO -->
+<section id="problem" style="background:var(--bg-2)"><div class="wrap">
+  <div class="shead reveal"><span class="eyebrow">The Challenge</span><h2 class="h-lg">Two sides, both stuck</h2></div>
+  <div class="bento">
+    <div class="box dark sp c12 reveal"><p style="font-family:var(--fd);font-size:clamp(1.15rem,2vw,1.6rem);font-weight:600;color:#fff;line-height:1.4;max-width:60ch">Valuable opportunities, customer interactions, and conversions get lost before communication even begins, on both sides of the hire.</p></div>
+    <div class="box sp c6 reveal">
+      <div class="lab">For job seekers</div>
+      <h3>Opportunity, no certainty</h3>
+      <ul class="fl">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg> Hard to find verified, legitimate roles</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg> No professional CV or application materials</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg> Zero visibility into application status</li>
+      </ul>
+    </div>
+    <div class="box sp c6 reveal d1">
+      <div class="lab">For agencies &amp; employers</div>
+      <h3>Spreadsheets holding it together</h3>
+      <ul class="fl">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg> Fragmented candidate management</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg> Manual documentation and follow-up</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg> No visibility across the hiring pipeline</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- SYSTEM SWITCHER (interactive) -->
+<section class="systems" id="systems"><div class="wrap">
+  <div class="shead reveal"><span class="eyebrow">One Ecosystem, Three Surfaces</span><h2 class="h-lg">Built for everyone in the room</h2><p class="lede">Each user group gets a surface tuned to their job. Switch between them.</p></div>
+  <div class="tabs reveal d1" id="tabs">
+    <button class="tab on" data-sys="candidate">
+      <div class="ti"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><span class="num">01</span></div>
+      <b style="display:block;margin-top:10px">Candidate App</b><small>Find verified jobs, apply, and track every step.</small>
+    </button>
+    <button class="tab" data-sys="portal">
+      <div class="ti"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h4"/></svg></span><span class="num">02</span></div>
+      <b style="display:block;margin-top:10px">Company Portal</b><small>Run the full recruitment pipeline and team.</small>
+    </button>
+    <button class="tab" data-sys="admin">
+      <div class="ti"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="num">03</span></div>
+      <b style="display:block;margin-top:10px">Super Admin</b><small>Verify employers and keep fraud off the platform.</small>
+    </button>
+  </div>
+  <div class="sys-wrap reveal d1">
+    <div class="sys-stage sys-pane on" data-sys="candidate">
+      <div class="sys-panel">
+        <div class="lab">Candidate Mobile App</div>
+        <h3>From profile to placement, in their pocket</h3>
+        <p>Candidates build a complete professional profile once, then discover verified roles and apply in a tap, with full visibility into where they stand.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Structured profile that powers a generated CV</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> One-click apply to verified opportunities</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Live status, interviews, and offer verification</li>
+        </ul>
+      </div>
+      <div class="sys-visual">
+        <div class="phone"><div class="scr">
+          <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="app">
+            <div class="cand-head"><b>Jobs for you</b><small>Matched to your skills · Welder</small></div>
+            <div class="cand-search"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg> Search roles, countries</div>
+            <div class="jcard">
+              <div class="r1"><span class="logo"></span><span class="v"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 4v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg> Verified</span></div>
+              <b>Structural Welder</b><div class="loc">Doha, Qatar · 2 year contract</div>
+              <div class="jfoot"><span class="pay">QAR 2,800/mo</span><span class="apply">Apply</span></div>
+            </div>
+            <div class="jcard">
+              <div class="r1"><span class="logo" style="background:linear-gradient(135deg,#3c6fd1,#1e3a8a)"></span><span class="v"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 4v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg> Verified</span></div>
+              <b>Heavy Equipment Op.</b><div class="loc">Dubai, UAE</div>
+              <div class="jfoot"><span class="pay">AED 3,500/mo</span><span class="apply">Apply</span></div>
+            </div>
+            <div class="cand-track">
+              <div class="l">Your application · Site Supervisor</div>
+              <div class="steps"><i class="done"></i><i class="done"></i><i class="done"></i><i></i><i></i></div>
+              <small>Stage: Interview scheduled · 14 Jun</small>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+    <div class="sys-stage sys-pane" data-sys="portal">
+      <div class="sys-panel">
+        <div class="lab">Company &amp; Recruitment Portal</div>
+        <h3>The whole pipeline on one board</h3>
+        <p>Recruiters post roles, source and shortlist candidates, message, schedule, and move applicants through a clear pipeline, with their whole team in sync.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Drag-and-drop recruitment pipeline</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Role-based multi-user company accounts</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Messaging, team notes, and labels in context</li>
+        </ul>
+      </div>
+      <div class="sys-visual">
+        <div class="bwin">
+          <div class="tbar"><i></i><i></i><i></i><span class="url">recruit.manpower.app/pipeline</span></div>
+          <div class="inner">
+            <div class="ihead"><b>Site Supervisor · Qatar</b><span class="pill">42 candidates</span></div>
+            <div class="kanban">
+              <div class="kcol"><div class="kh">Applied <span>18</span></div>
+                <div class="kc"><div class="nm"><span class="av" style="background:#3c6fd1"></span><b>Anish G.</b></div><span class="lab" style="background:var(--teal-50);color:var(--teal-deep)">Skilled</span></div>
+                <div class="kc"><div class="nm"><span class="av" style="background:#d68a45"></span><b>Bibek T.</b></div></div>
+              </div>
+              <div class="kcol"><div class="kh">Screening <span>9</span></div>
+                <div class="kc"><div class="nm"><span class="av" style="background:#0c7c6b"></span><b>Sita R.</b></div><span class="lab" style="background:#FBF1DA;color:#9a6a00">Docs due</span></div>
+              </div>
+              <div class="kcol"><div class="kh">Interview <span>6</span></div>
+                <div class="kc"><div class="nm"><span class="av" style="background:#a23ad6"></span><b>Raju M.</b></div><small>14 Jun · 3pm</small></div>
+              </div>
+              <div class="kcol"><div class="kh">Offer <span>3</span></div>
+                <div class="kc"><div class="nm"><span class="av" style="background:#0c7c6b"></span><b>Kiran S.</b></div><span class="lab" style="background:var(--teal-50);color:var(--teal-deep)">Verified</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sys-stage sys-pane" data-sys="admin">
+      <div class="sys-panel">
+        <div class="lab">Super Admin Platform</div>
+        <h3>Trust, enforced at the source</h3>
+        <p>Admins verify companies and offer letters, investigate flagged postings, and resolve disputes, keeping fraudulent opportunities off the platform.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Company and offer-letter verification queue</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Fraud flagging, investigation, and removal</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Candidate support and dispute resolution</li>
+        </ul>
+      </div>
+      <div class="sys-visual">
+        <div class="bwin">
+          <div class="tbar"><i></i><i></i><i></i><span class="url">admin.manpower.app/verification</span></div>
+          <div class="inner">
+            <div class="ihead"><b>Verification queue</b><span class="pill">7 pending</span></div>
+            <div class="vtable">
+              <div class="vrow"><span class="co">AC</span><div class="tx"><b>Al Faisal Contracting</b><small>Company · Doha · 3 docs</small></div><span class="vbadge ok"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 4v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg> Verified</span></div>
+              <div class="vrow"><span class="co">GO</span><div class="tx"><b>Offer letter · Gulf Ops</b><small>Welder · QAR 2,800</small></div><span class="vbadge pend">Pending</span></div>
+              <div class="vrow"><span class="co">QR</span><div class="tx"><b>Quick Recruit Intl.</b><small>Company · 0 docs · 4 reports</small></div><span class="vbadge flag"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 8v5M12 16h.01"/></svg> Flagged</span></div>
+              <div class="vrow"><span class="co">BM</span><div class="tx"><b>Offer letter · BuildMax</b><small>Operator · AED 3,500</small></div><span class="vbadge ok"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 4v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg> Verified</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- JOURNEY TIMELINE (interactive) -->
+<section class="journey" id="journey"><div class="wrap">
+  <div class="shead reveal"><span class="eyebrow">The Recruitment Journey</span><h2 class="h-lg">One transparent path, start to offer</h2><p class="lede">Every step is visible to the candidate, and the trust loop sits right in the middle.</p></div>
+  <div class="tl" id="tl">
+    <div class="fill" id="tlfill"></div>
+    <div class="tstep"><span class="dot"></span><div class="n">Step 01</div><h4>A company publishes a role</h4><p>An employer posts a vacancy through the company portal.</p></div>
+    <div class="tstep"><span class="dot"></span><div class="n">Step 02</div><h4>Candidates discover and apply</h4><p>Job seekers find relevant, matched positions in the mobile app and apply in a tap.</p></div>
+    <div class="tstep"><span class="dot"></span><div class="n">Step 03</div><h4>Recruiters screen applicants</h4><p>The hiring team reviews applications and starts the screening process.</p></div>
+    <div class="tstep"><span class="dot"></span><div class="n">Step 04</div><h4>Candidates get real-time updates</h4><p>Status, interviews, onboarding, acceptance, or rejection, all surfaced live.</p></div>
+    <div class="tstep trust"><span class="dot"></span><span class="badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 4v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg> Trust loop</span><div class="n">Step 05</div><h4>Candidate requests verification</h4><p>When an offer letter arrives, the candidate asks the platform to verify it before committing.</p></div>
+    <div class="tstep trust"><span class="dot"></span><span class="badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 4v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg> Trust loop</span><div class="n">Step 06</div><h4>Super admin verifies the employer</h4><p>Admins check the company and the offer documentation against their records.</p></div>
+    <div class="tstep"><span class="dot"></span><div class="n">Step 07</div><h4>Verified opportunities onboard</h4><p>Genuine roles move forward into onboarding with confidence on both sides.</p></div>
+    <div class="tstep"><span class="dot"></span><div class="n">Step 08</div><h4>Fraud is flagged and removed</h4><p>Suspicious postings are investigated and pulled from the platform to protect users.</p></div>
+  </div>
+</div></section>
+
+<!-- FEATURES BENTO -->
+<section id="features"><div class="wrap">
+  <div class="shead reveal"><span class="eyebrow">What We Designed</span><h2 class="h-lg">A platform that does the whole job</h2><p class="lede">Five feature areas across three systems. Hover any tile.</p></div>
+  <div class="bento">
+    <div class="box sp c8 reveal">
+      <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+      <h3>Candidate Application</h3>
+      <ul class="fl two">
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Secure registration &amp; onboarding</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Comprehensive profile creation</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Passport &amp; document management</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Education &amp; work history</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Skills, certifications &amp; training</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Job discovery &amp; one-click apply</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Application tracking &amp; interviews</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> CV generator from profile data</li>
+      </ul>
+    </div>
+    <div class="box dark sp c4 reveal d1">
+      <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3>Super Admin</h3>
+      <ul class="fl">
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Company verification</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Offer-letter verification</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Fraud prevention &amp; monitoring</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Support &amp; dispute resolution</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Platform-wide analytics</li>
+      </ul>
+    </div>
+    <div class="box accent sp c4 reveal">
+      <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
+      <h3>Operations &amp; Productivity</h3>
+      <ul class="fl">
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Income &amp; expense dashboard</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Cash flow monitoring &amp; reports</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Kanban task management</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Team collaboration tools</li>
+      </ul>
+    </div>
+    <div class="box sp c8 reveal d1">
+      <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h4"/></svg></div>
+      <h3>Employer &amp; Recruitment Portal</h3>
+      <ul class="fl two">
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Company registration &amp; verification</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Job posting &amp; vacancy management</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Recruitment pipeline management</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Role-based multi-user accounts</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Shortlisting &amp; interview management</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Messaging, labels &amp; team notes</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Lead discovery &amp; segmentation</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Tasks, reminders &amp; activity tracking</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- TRUST SPOTLIGHT -->
+<section class="spot" id="trust"><div class="wrap">
+  <div class="shead reveal"><span class="eyebrow">The Differentiator</span><h2 class="h-lg">Verification, not just listings</h2></div>
+  <div class="grid">
+    <div class="reveal">
+      <p class="lede" style="color:rgba(255,255,255,.7)">Most overseas-recruitment fraud happens in the gap between an offer and a flight. Manpower closes it: candidates can request verification of both the employer and the offer letter before they commit to anything.</p>
+      <div class="ticks">
+        <div class="tick"><span class="t"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> Employers verified before roles go live</div>
+        <div class="tick"><span class="t"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> Offer letters checked on request</div>
+        <div class="tick"><span class="t"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> Flagged postings investigated and removed</div>
+      </div>
+    </div>
+    <div class="shield reveal d2"><div class="ring"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5.5-4 8.5-8 9.5C8 20.5 4 17.5 4 12V6z"/><path d="M9 12l2 2 4-4" stroke-width="2"/></svg></div></div></div>
+  </div>
+</div></section>
+
+<!-- PROCESS / ROLE -->
+<section class="process" id="role"><div class="wrap">
+  <div class="shead reveal"><span class="eyebrow">My Role &amp; Process</span><h2 class="h-lg">Turning complexity into clarity</h2><p class="lede">As Product Manager and UX Designer, I owned the vision and mapped a famously messy process into something multiple user groups could actually use.</p></div>
+  <div class="role-grid">
+    <div class="role reveal"><span class="n">01</span><div><h4>Product vision &amp; architecture</h4><p>Defined the platform structure across three connected systems.</p></div></div>
+    <div class="role reveal d1"><span class="n">02</span><div><h4>Workflow mapping</h4><p>Translated complex recruitment operations into clear user journeys.</p></div></div>
+    <div class="role reveal"><span class="n">03</span><div><h4>Discovery &amp; requirements</h4><p>Ran sessions with the client to gather and prioritize needs.</p></div></div>
+    <div class="role reveal d1"><span class="n">04</span><div><h4>Wireframes to hi-fi</h4><p>Designed end-to-end flows and high-fidelity interfaces.</p></div></div>
+    <div class="role reveal"><span class="n">05</span><div><h4>Stakeholder reviews</h4><p>Facilitated reviews and validated assumptions against goals.</p></div></div>
+    <div class="role reveal d1"><span class="n">06</span><div><h4>Design iterations</h4><p>Refined through continuous feedback across the lifecycle.</p></div></div>
+  </div>
+  <div class="proc-steps">
+    <div class="ps reveal"><div class="n">Phase 01</div><h4>Understand</h4><p>Recruitment operations, candidate challenges, employer needs.</p></div>
+    <div class="ps reveal d1"><div class="n">Phase 02</div><h4>Map &amp; prioritize</h4><p>Workshops, process mapping, feature prioritization.</p></div>
+    <div class="ps reveal d2"><div class="n">Phase 03</div><h4>Design &amp; validate</h4><p>Iterations reviewed with stakeholders against objectives.</p></div>
+    <div class="ps reveal d3"><div class="n">Phase 04</div><h4>Refine</h4><p>Feedback loops tightened flows and usability before finalizing.</p></div>
+  </div>
+</div></section>
+
+<!-- OUTCOME -->
+<section class="outcome" id="outcome"><div class="wrap">
+  <div class="shead reveal"><span class="eyebrow">Outcome</span><h2 class="h-lg">A foundation the client believes in</h2></div>
+  <div class="card reveal d1">
+    <p class="big">The final design consolidated recruitment, workforce management, communication, verification, and financial tracking into one ecosystem. The client approved the complete solution and backed its ability to modernize international recruitment.</p>
+    <div class="row">
+      <div class="s"><b>Approved</b><span>Full design solution signed off</span></div>
+      <div class="s"><b>3 systems</b><span>Unified into one ecosystem</span></div>
+      <div class="s"><b>Ready</b><span>A strong base for development</span></div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <div class="top">
+    <div>
+      <a href="#top" class="brand"><span class="mk"><svg><use href="#mk"/></svg></span> Manpower</a>
+      <p>A unified international-recruitment platform connecting candidates, employers, and recruiters with verification built in.</p>
+    </div>
+    <div style="font-size:.85rem;line-height:2;text-align:right">Product Management &amp; UX Case Study<br>Recruitment &amp; Workforce SaaS · Nepal</div>
+  </div>
+  <div class="bottom"><span>© 2026 Manpower SAAS</span><span>Designs approved · awaiting development</span></div>
+</div></footer>
+</main>
+
+<button class="dl-pdf" id="dlpdf" title="Save as PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Download PDF</button>
+
+<script>
+  if(new URLSearchParams(location.search).has('print')){document.documentElement.classList.add('printmode');document.body&&document.body.classList.add('printmode');}
+  document.getElementById('dlpdf').addEventListener('click',function(){document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')});setTimeout(function(){window.print()},150);});
+
+  var nav=document.getElementById('nav'),prog=document.getElementById('progress');
+  function onScroll(){var h=document.documentElement;nav.classList.toggle('scrolled',h.scrollTop>30);var p=h.scrollTop/(h.scrollHeight-h.clientHeight);prog.style.width=(p*100)+'%';}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.14,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+  // system switcher
+  var tabs=document.querySelectorAll('#tabs .tab'), panes=document.querySelectorAll('.sys-pane');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    var s=t.getAttribute('data-sys');
+    tabs.forEach(function(x){x.classList.toggle('on',x===t)});
+    panes.forEach(function(p){p.classList.toggle('on',p.getAttribute('data-sys')===s)});
+  })});
+
+  // active nav
+  var links=[].slice.call(document.querySelectorAll('#navlinks a'));
+  var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id='#'+e.target.id;links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')===id)})}})},{threshold:.3,rootMargin:'-20% 0px -60% 0px'});
+  links.forEach(function(l){var el=document.querySelector(l.getAttribute('href'));if(el)spy.observe(el)});
+
+  // journey timeline scroll-sync
+  var fill=document.getElementById('tlfill');
+  var tio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('act');var d=e.target.querySelector('.dot');var top=d.offsetTop+d.offsetHeight/2;if(top>(parseFloat(fill.style.height)||0))fill.style.height=top+'px';}})},{threshold:.6,rootMargin:'0px 0px -30% 0px'});
+  document.querySelectorAll('#tl .tstep').forEach(function(s){tio.observe(s)});
+
+  // INTERACTIVE: cursor spotlight on bento tiles
+  document.querySelectorAll('.box.sp').forEach(function(b){
+    b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)+'px');b.style.setProperty('--my',(e.clientY-r.top)+'px');});
+  });
+
+  // INTERACTIVE: count-up stats
+  var cup=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+    var el=e.target,target=parseInt(el.getAttribute('data-count'),10),start=null,dur=1000;
+    function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/dur,1);var v=Math.round((1-Math.pow(1-p,3))*target);el.textContent=v;if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);cup.unobserve(el);
+  }})},{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){cup.observe(el)});
+</script>
+</body>
+</html>

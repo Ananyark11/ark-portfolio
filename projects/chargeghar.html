@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChargeGhar — Power Bank Rental Platform · Product Case Study</title>
+<meta name="description" content="A product & UX case study for ChargeGhar, an on-demand power bank rental platform for Nepal — locate stations, scan to rent, return anywhere, earn rewards.">
+<style>
+/* ============================================================
+   ChargeGhar — Case Study  (dark / neon-green)
+   Brand tokens recovered from Charge Ghar.fig
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800;900&family=Golos+Text:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Brand green (recovered) */
+  --green:        #5BC42C;
+  --green-bright: #8BE844;
+  --green-deep:   #3E9A12;
+  --green-glow:   rgba(91,196,44,.45);
+  --green-dim:    rgba(91,196,44,.12);
+  --green-line:   rgba(91,196,44,.30);
+
+  /* Dark surfaces */
+  --bg:        #0B0C0F;
+  --bg-2:      #0F1115;
+  --surface:   #15171C;
+  --surface-2: #1C1F25;
+  --surface-3: #23262E;
+  --line:      rgba(255,255,255,.08);
+  --line-2:    rgba(255,255,255,.05);
+
+  /* Text */
+  --white:  #FFFFFF;
+  --text:   #DDE0E5;
+  --muted:  #9498A1;
+  --faint:  #686C75;
+
+  --maxw: 1180px;
+  --radius: 22px;
+  --radius-sm: 14px;
+  --shadow:    0 24px 60px -22px rgba(0,0,0,.7);
+  --shadow-lg: 0 50px 100px -30px rgba(0,0,0,.8);
+  --glow:      0 0 0 1px var(--green-line), 0 18px 50px -16px var(--green-glow);
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --fd: 'Urbanist', system-ui, -apple-system, Segoe UI, sans-serif;
+  --fb: 'Golos Text', system-ui, -apple-system, Segoe UI, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--fb);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+.wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+
+/* ---------- Typography ---------- */
+h1,h2,h3,h4 { font-family: var(--fd); font-weight: 800; color: var(--white); line-height: 1.08; letter-spacing: -.02em; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: var(--fd); font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--green);
+}
+.eyebrow::before { content:""; width: 26px; height: 2px; background: var(--green); border-radius: 2px; box-shadow: 0 0 10px var(--green-glow); }
+.section-title { font-size: clamp(1.9rem, 4vw, 3rem); margin: 18px 0 0; }
+.lede { font-family: var(--fb); font-size: clamp(1.05rem, 2vw, 1.28rem); color: var(--muted); max-width: 64ch; margin-top: 20px; line-height: 1.55; }
+
+/* ---------- Logo mark ---------- */
+.cg-mark { width: 36px; height: 36px; border-radius: 11px; flex: none; display: grid; place-items: center;
+  background: radial-gradient(120% 120% at 30% 20%, var(--green-bright), var(--green) 55%, var(--green-deep));
+  box-shadow: 0 6px 18px -4px var(--green-glow), inset 0 1px 1px rgba(255,255,255,.4); }
+.cg-mark svg { width: 22px; height: 22px; }
+
+/* ---------- Nav ---------- */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between; padding: 16px 28px;
+  transition: background .4s var(--ease), box-shadow .4s var(--ease), padding .4s var(--ease); }
+.nav.scrolled { background: rgba(11,12,15,.78); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px);
+  box-shadow: 0 1px 0 var(--line); padding: 12px 28px; }
+.nav .brand { display: flex; align-items: center; gap: 11px; font-family: var(--fd); font-weight: 800; font-size: 1.15rem; color: #fff; letter-spacing: -.02em; }
+.nav .brand b { color: var(--green); }
+.nav-links { display: flex; gap: 4px; align-items: center; }
+.nav-links a { font-family: var(--fd); font-size: .9rem; font-weight: 600; color: var(--muted); padding: 8px 14px; border-radius: 99px; transition: all .25s var(--ease); }
+.nav-links a:hover { color: #fff; background: rgba(255,255,255,.06); }
+.nav-links a.active { color: var(--green); background: var(--green-dim); }
+@media (max-width: 900px){ .nav-links{ display:none; } }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; }
+.hero::before { content:""; position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(60% 50% at 78% 30%, rgba(91,196,44,.22), transparent 60%),
+    radial-gradient(50% 60% at 10% 90%, rgba(91,196,44,.10), transparent 60%),
+    linear-gradient(180deg, var(--bg), var(--bg-2)); }
+.hero::after { content:""; position:absolute; inset:0; z-index:0; opacity:.5;
+  background-image: linear-gradient(var(--line-2) 1px, transparent 1px), linear-gradient(90deg, var(--line-2) 1px, transparent 1px);
+  background-size: 54px 54px; mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent 80%); -webkit-mask-image: radial-gradient(70% 70% at 50% 40%, #000, transparent 80%); }
+.hero__inner { position: relative; z-index: 2; width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 120px 28px 80px;
+  display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+@media (max-width: 920px){ .hero__inner{ grid-template-columns: 1fr; } .hero__phone{ display:none; } }
+.hero .kicker { display: inline-flex; gap: 10px; align-items: center; font-family: var(--fd); font-size: .82rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--green); margin-bottom: 22px; }
+.hero .kicker .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px var(--green-dim), 0 0 12px var(--green); }
+.hero h1 { font-size: clamp(2.6rem, 6.5vw, 5rem); font-weight: 900; letter-spacing: -.035em; line-height: 1.02; }
+.hero h1 .accent { color: var(--green); }
+.hero p.sub { font-size: clamp(1.05rem, 2vw, 1.4rem); color: var(--muted); max-width: 52ch; margin-top: 22px; }
+.hero .meta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 99px; font-family: var(--fd); font-size: .85rem; font-weight: 600;
+  background: rgba(255,255,255,.04); border: 1px solid var(--line); color: var(--text); }
+.chip svg { width: 15px; height: 15px; color: var(--green); }
+.scroll-cue { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 3; color: var(--faint); font-family: var(--fd); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.scroll-cue .line { width: 1px; height: 38px; background: linear-gradient(var(--green), transparent); animation: cue 2s var(--ease) infinite; transform-origin: top; }
+@keyframes cue { 0%,100%{ transform: scaleY(.4); opacity:.4 } 50%{ transform: scaleY(1); opacity:1 } }
+
+/* ---------- Sections ---------- */
+section { padding: 110px 0; position: relative; }
+.section-head { max-width: 760px; }
+
+/* ---------- Stat band ---------- */
+.stats { background: linear-gradient(120deg, var(--green-deep), var(--green)); color: #07210a; padding: 64px 0; position: relative; overflow: hidden; }
+.stats::after{ content:""; position:absolute; inset:0; background-image: linear-gradient(rgba(0,0,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.05) 1px,transparent 1px); background-size:40px 40px; opacity:.4; }
+.stats .grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 30px; position: relative; z-index: 2; }
+.stat .num { font-family: var(--fd); font-size: clamp(2rem,4vw,3rem); font-weight: 900; letter-spacing: -.03em; line-height: 1; color: #08260c; }
+.stat .lab { margin-top: 12px; font-size: .92rem; color: rgba(8,38,12,.78); font-weight: 600; }
+@media (max-width: 800px){ .stats .grid{ grid-template-columns: repeat(2,1fr); gap: 36px 20px; } }
+
+/* ---------- Two column ---------- */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+.split.reverse .col-media { order: 2; }
+@media (max-width: 880px){ .split{ grid-template-columns: 1fr; gap: 40px; } .split.reverse .col-media{ order: 0; } }
+.glass { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 34px; }
+
+/* media tile (no photos — designed panels) */
+.tile { position: relative; border-radius: var(--radius); padding: 40px; min-height: 320px; overflow: hidden;
+  background: radial-gradient(120% 100% at 80% 0%, rgba(91,196,44,.14), transparent 60%), var(--surface); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
+.tile .glyph { width: 130px; height: 130px; color: var(--green); filter: drop-shadow(0 0 30px var(--green-glow)); }
+.tile .badge { position: absolute; bottom: 22px; left: 22px; padding: 13px 16px; border-radius: 14px; background: rgba(11,12,15,.7); border: 1px solid var(--line); backdrop-filter: blur(8px); display: flex; align-items: center; gap: 12px; }
+.tile .badge .ic { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--green-dim); color: var(--green); flex: none; }
+.tile .badge b { color: #fff; font-family: var(--fd); font-size: .92rem; display: block; }
+.tile .badge small { color: var(--muted); font-size: .72rem; }
+
+/* ---------- Problem callout ---------- */
+.callout { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 46px; position: relative; overflow: hidden; }
+.callout::before { content:"⚡"; position: absolute; top: 20px; right: 26px; font-size: 6rem; line-height: 1; opacity: .08; }
+.callout .q { font-family: var(--fd); font-size: clamp(1.3rem, 2.6vw, 1.9rem); font-weight: 700; color: #fff; line-height: 1.4; position: relative; letter-spacing: -.01em; }
+.pain-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 32px; }
+.pain { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 26px; transition: transform .3s var(--ease), border-color .3s; }
+.pain:hover { transform: translateY(-4px); border-color: var(--green-line); }
+.pain .ic { width: 46px; height: 46px; border-radius: 13px; background: var(--green-dim); color: var(--green); display: grid; place-items: center; margin-bottom: 16px; }
+.pain h4 { font-size: 1.05rem; margin-bottom: 6px; }
+.pain p { font-size: .92rem; color: var(--muted); }
+@media (max-width: 760px){ .pain-grid{ grid-template-columns: 1fr; } }
+
+/* ---------- Feature grid ---------- */
+.feat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 54px; }
+.feat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; transition: transform .3s var(--ease), border-color .3s, box-shadow .3s; position: relative; overflow: hidden; }
+.feat:hover { transform: translateY(-6px); border-color: var(--green-line); box-shadow: var(--shadow); }
+.feat .ic { width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; margin-bottom: 20px; background: var(--green-dim); color: var(--green); }
+.feat h3 { font-size: 1.16rem; margin-bottom: 10px; }
+.feat p { font-size: .95rem; color: var(--muted); }
+@media (max-width: 880px){ .feat-grid{ grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px){ .feat-grid{ grid-template-columns: 1fr; } }
+
+/* ---------- Key features list ---------- */
+.kf-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin-top: 50px; }
+.kf { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; transition: border-color .3s, transform .3s var(--ease); }
+.kf:hover { border-color: var(--green-line); transform: translateX(4px); }
+.kf .t { width: 26px; height: 26px; border-radius: 8px; background: var(--green-dim); color: var(--green); display: grid; place-items: center; flex: none; margin-top: 1px; }
+.kf span { font-size: .96rem; color: var(--text); }
+@media (max-width: 760px){ .kf-grid{ grid-template-columns: 1fr; } }
+
+/* ---------- Responsibilities ---------- */
+.resp-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 0 40px; margin-top: 40px; }
+.resp { display: flex; gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.resp .n { font-family: var(--fd); font-size: 1rem; font-weight: 800; color: var(--green); flex: none; width: 38px; }
+.resp h4 { font-size: 1.05rem; margin-bottom: 4px; }
+.resp p { font-size: .92rem; color: var(--muted); }
+@media (max-width: 760px){ .resp-grid{ grid-template-columns: 1fr; } }
+
+/* ---------- Process: Lean UX loop + Design Thinking ---------- */
+.process { background: var(--bg-2); }
+.loop-wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: center; margin-top: 54px; }
+@media (max-width: 880px){ .loop-wrap{ grid-template-columns: 1fr; gap: 36px; } }
+.loop-svg { width: 100%; max-width: 360px; margin: 0 auto; display: block; }
+.dt-steps { display: flex; flex-direction: column; gap: 14px; }
+.dt { display: flex; gap: 16px; align-items: flex-start; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.dt .num { width: 34px; height: 34px; border-radius: 10px; background: var(--green-dim); color: var(--green); font-family: var(--fd); font-weight: 800; display: grid; place-items: center; flex: none; }
+.dt h4 { font-size: 1.02rem; margin-bottom: 3px; }
+.dt p { font-size: .88rem; color: var(--muted); }
+
+/* ---------- Design System ---------- */
+.ds-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 30px; margin-top: 50px; }
+@media (max-width: 880px){ .ds-grid{ grid-template-columns: 1fr; } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; }
+.panel h3 { font-size: 1.15rem; margin-bottom: 4px; }
+.panel .hint { font-size: .85rem; color: var(--faint); margin-bottom: 24px; }
+.swatches { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+.sw { border-radius: 13px; overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); }
+.sw .chiprow { height: 70px; }
+.sw .meta { padding: 10px 12px; }
+.sw .meta b { font-family: var(--fd); font-size: .8rem; display: block; color: #fff; }
+.sw .meta span { font-size: .72rem; color: var(--faint); font-variant-numeric: tabular-nums; }
+@media (max-width: 520px){ .swatches{ grid-template-columns: repeat(2,1fr);} }
+.type-spec { border-top: 1px solid var(--line); margin-top: 8px; }
+.type-row { padding: 18px 0; border-bottom: 1px solid var(--line-2); display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
+.type-row .lab { font-family: var(--fd); font-size: .74rem; color: var(--faint); text-transform: uppercase; letter-spacing: .08em; flex: none; }
+.font-disp { font-family: var(--fd); font-size: 2.6rem; font-weight: 900; letter-spacing: -.03em; line-height: 1; color: #fff; }
+.font-h { font-family: var(--fd); font-size: 1.5rem; font-weight: 700; color: #fff; }
+.font-body { font-family: var(--fb); font-size: 1rem; font-weight: 500; color: var(--text); }
+.font-cap { font-family: var(--fd); font-size: .85rem; font-weight: 600; color: var(--muted); }
+.fontname { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 10px 16px; background: var(--green-dim); color: var(--green); border-radius: 12px; font-family: var(--fd); font-weight: 700; font-size: .9rem; }
+
+/* ============================================================
+   PHONE MOCKUPS
+   ============================================================ */
+.screens { background: var(--bg); position: relative; overflow: hidden; }
+.screens::before { content:""; position:absolute; inset:0; background: radial-gradient(50% 40% at 50% 20%, rgba(91,196,44,.10), transparent 70%); }
+.phones { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; margin-top: 64px; position: relative; z-index: 2; }
+.phone-col { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.phone-cap { font-family: var(--fb); font-size: .9rem; color: var(--muted); max-width: 230px; text-align: center; }
+.phone-cap b { font-family: var(--fd); color: #fff; display: block; font-size: 1rem; margin-bottom: 2px; }
+
+.phone { width: 266px; height: 558px; border-radius: 42px; flex: none; background: #060708; padding: 10px;
+  box-shadow: 0 50px 90px -34px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.06), 0 0 60px -20px var(--green-glow); position: relative; }
+.phone .screen { width: 100%; height: 100%; border-radius: 33px; overflow: hidden; background: var(--bg-2); position: relative; display: flex; flex-direction: column; }
+.phone .notch { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 104px; height: 24px; background: #060708; border-radius: 0 0 15px 15px; z-index: 20; }
+.statusbar { display: flex; justify-content: space-between; align-items: center; padding: 13px 18px 6px; font-family: var(--fd); font-size: .7rem; font-weight: 700; color: #fff; }
+.app { flex: 1; overflow: hidden; display: flex; flex-direction: column; text-align: left; color: var(--text); }
+.app-pad { padding: 0 16px; }
+
+/* generic in-screen header */
+.scr-top { display: flex; align-items: center; gap: 10px; padding: 6px 16px 12px; }
+.scr-top .nav-back { width: 30px; height: 30px; border-radius: 9px; background: var(--surface-2); display: grid; place-items: center; color: #fff; flex: none; }
+.scr-top b { font-family: var(--fd); font-size: .98rem; color: #fff; }
+.scr-top .sp { margin-left: auto; font-size: .66rem; font-weight: 700; color: var(--green); }
+
+.btn-green { font-family: var(--fd); background: var(--green); color: #07230a; font-weight: 800; font-size: .82rem; padding: 13px 22px; border-radius: 13px; border: none; box-shadow: 0 10px 22px -8px var(--green-glow); }
+
+/* Onboarding */
+.onb { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 30px 22px 22px; position: relative;
+  background: radial-gradient(80% 50% at 50% 20%, rgba(91,196,44,.16), transparent 70%); }
+.onb .biglogo { width: 92px; height: 92px; border-radius: 26px; display: grid; place-items: center; margin: 24px 0 6px;
+  background: radial-gradient(120% 120% at 30% 20%, var(--green-bright), var(--green) 55%, var(--green-deep)); box-shadow: 0 16px 40px -10px var(--green-glow); }
+.onb .biglogo svg { width: 54px; height: 54px; }
+.onb .wm { font-family: var(--fd); font-weight: 900; font-size: 1.5rem; letter-spacing: -.02em; color: #fff; margin-top: 14px; }
+.onb .wm b { color: var(--green); }
+.onb h3 { font-family: var(--fd); font-size: 1.35rem; color: #fff; margin-top: auto; line-height: 1.2; }
+.onb p { font-size: .76rem; color: var(--muted); margin-top: 10px; max-width: 28ch; }
+.onb .dots { display: flex; gap: 6px; margin: 18px 0; }
+.onb .dots i { width: 6px; height: 6px; border-radius: 99px; background: var(--surface-3); }
+.onb .dots i.on { width: 18px; background: var(--green); }
+.onb .cta { width: 100%; }
+
+/* Map / Home */
+.map { flex: 1; position: relative; display: flex; flex-direction: column; }
+.map-canvas { position: relative; height: 244px; background:
+  linear-gradient(180deg, #12161a, #0e1114);
+  overflow: hidden; }
+.map-canvas::before { content:""; position:absolute; inset:0; opacity:.5;
+  background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 30px 30px; }
+.map-canvas .road { position:absolute; background: rgba(255,255,255,.05); }
+.map-canvas .r1 { top: 60px; left:-10px; right:-10px; height: 14px; transform: rotate(-8deg); }
+.map-canvas .r2 { top: 0; bottom:0; left: 120px; width: 13px; transform: rotate(6deg); }
+.map-canvas .r3 { bottom: 50px; left:-10px; right:-10px; height: 12px; transform: rotate(5deg); }
+.pin { position: absolute; width: 30px; height: 30px; border-radius: 50% 50% 50% 0; background: var(--green); transform: rotate(-45deg); display: grid; place-items: center; box-shadow: 0 6px 14px -4px var(--green-glow); }
+.pin svg { transform: rotate(45deg); width: 15px; height: 15px; color: #07230a; }
+.pin.me { background: #fff; width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--green); box-shadow: 0 0 0 6px var(--green-dim); }
+.map .topbar { position: absolute; top: 0; left: 0; right: 0; display: flex; gap: 10px; padding: 14px 16px; z-index: 5; }
+.map .topbar .search { flex: 1; background: rgba(11,12,15,.85); border: 1px solid var(--line); border-radius: 12px; padding: 10px 13px; font-size: .76rem; color: var(--faint); display: flex; align-items: center; gap: 8px; backdrop-filter: blur(6px); }
+.station-card { margin: -26px 14px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px; position: relative; z-index: 6; box-shadow: var(--shadow); }
+.station-card .row1 { display: flex; align-items: center; gap: 11px; }
+.station-card .ic { width: 42px; height: 42px; border-radius: 12px; background: var(--green-dim); color: var(--green); display: grid; place-items: center; flex: none; }
+.station-card b { font-family: var(--fd); font-size: .88rem; color: #fff; display: block; }
+.station-card .meta { font-size: .64rem; color: var(--faint); display: flex; gap: 8px; margin-top: 2px; }
+.station-card .avail { margin-left: auto; text-align: center; }
+.station-card .avail .big { font-family: var(--fd); font-size: 1.2rem; font-weight: 900; color: var(--green); line-height: 1; }
+.station-card .avail small { font-size: .54rem; color: var(--faint); }
+.station-card .rentbtn { margin-top: 12px; width: 100%; text-align: center; }
+.bottom-list { padding: 16px 14px; }
+.bl-row { display: flex; align-items: center; gap: 11px; padding: 10px 0; border-bottom: 1px solid var(--line-2); }
+.bl-row .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); flex: none; box-shadow: 0 0 8px var(--green); }
+.bl-row b { font-family: var(--fd); font-size: .74rem; color: #fff; }
+.bl-row small { font-size: .6rem; color: var(--faint); display: block; }
+.bl-row .d { margin-left: auto; font-size: .64rem; color: var(--muted); }
+
+/* QR scan */
+.qr { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 18px; background: #08090b; }
+.qr h5 { font-family: var(--fd); color: #fff; font-size: 1rem; margin: 8px 0 4px; }
+.qr p { font-size: .72rem; color: var(--muted); margin-bottom: 22px; }
+.qr-frame { width: 196px; height: 196px; position: relative; border-radius: 22px; margin: 6px 0 26px;
+  background: repeating-linear-gradient(45deg, #0e1013, #0e1013 8px, #111417 8px, #111417 16px); }
+.qr-frame .corner { position: absolute; width: 30px; height: 30px; border: 3px solid var(--green); }
+.qr-frame .c1 { top:-2px; left:-2px; border-right:none; border-bottom:none; border-radius: 12px 0 0 0; }
+.qr-frame .c2 { top:-2px; right:-2px; border-left:none; border-bottom:none; border-radius: 0 12px 0 0; }
+.qr-frame .c3 { bottom:-2px; left:-2px; border-right:none; border-top:none; border-radius: 0 0 0 12px; }
+.qr-frame .c4 { bottom:-2px; right:-2px; border-left:none; border-top:none; border-radius: 0 0 12px 0; }
+.qr-frame .laser { position: absolute; left: 8px; right: 8px; top: 50%; height: 2px; background: var(--green); box-shadow: 0 0 12px var(--green); border-radius: 2px; }
+.qr-frame .glyph { position:absolute; inset:34px; color: rgba(255,255,255,.12); }
+.qr-info { width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 13px; display: flex; align-items: center; gap: 11px; margin-top: auto; }
+.qr-info .ic { width: 38px; height: 38px; border-radius: 11px; background: var(--green-dim); color: var(--green); display: grid; place-items: center; flex: none; }
+.qr-info b { font-family: var(--fd); font-size: .78rem; color: #fff; display: block; }
+.qr-info small { font-size: .62rem; color: var(--faint); }
+
+/* Active rental */
+.rent { flex: 1; display: flex; flex-direction: column; padding: 6px 16px 0; }
+.rent .status { font-size: .62rem; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: .1em; }
+.batt-card { margin-top: 12px; border-radius: 18px; padding: 20px; text-align: center; position: relative; overflow: hidden;
+  background: radial-gradient(100% 80% at 50% 0%, rgba(91,196,44,.18), transparent), var(--surface); border: 1px solid var(--green-line); }
+.batt-ring { width: 120px; height: 120px; margin: 4px auto 8px; position: relative; }
+.batt-ring .pct { position: absolute; inset: 0; display: grid; place-items: center; }
+.batt-ring .pct b { font-family: var(--fd); font-size: 1.7rem; font-weight: 900; color: #fff; }
+.batt-ring .pct small { font-size: .54rem; color: var(--green); display:block; font-weight:700; letter-spacing:.1em; }
+.batt-card .pbid { font-family: var(--fd); font-size: .82rem; color: #fff; margin-top: 4px; }
+.batt-card .pbid small { color: var(--faint); font-weight: 500; display:block; font-size:.6rem; }
+.rent-stats { display: flex; gap: 10px; margin-top: 14px; }
+.rs { flex: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 12px; text-align: center; }
+.rs small { font-size: .56rem; color: var(--faint); display: block; }
+.rs b { font-family: var(--fd); font-size: .92rem; color: #fff; }
+.rs b.g { color: var(--green); }
+.rent-foot { margin-top: auto; display: flex; gap: 10px; padding: 14px 0; }
+.rent-foot .ghost { flex: 1; text-align: center; padding: 13px; border-radius: 13px; border: 1px solid var(--line); font-family: var(--fd); font-weight: 700; font-size: .8rem; color: #fff; }
+.rent-foot .btn-green { flex: 1; }
+
+/* Wallet */
+.wal { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.wal-bal { margin: 4px 16px 16px; border-radius: 18px; padding: 18px; color: #07230a; background: linear-gradient(125deg, var(--green-bright), var(--green) 60%, var(--green-deep)); position: relative; overflow: hidden; }
+.wal-bal::after { content:""; position:absolute; right:-30px; bottom:-40px; width:130px; height:130px; border-radius:50%; background: rgba(255,255,255,.18); }
+.wal-bal .lab { font-family: var(--fd); font-size: .62rem; font-weight: 700; letter-spacing: .06em; opacity:.8; }
+.wal-bal .amt { font-family: var(--fd); font-size: 2rem; font-weight: 900; letter-spacing: -.03em; line-height: 1.1; margin-top: 2px; }
+.wal-bal .topup { margin-top: 12px; display: inline-block; font-family: var(--fd); font-size: .64rem; font-weight: 800; background: #07230a; color: var(--green-bright); padding: 7px 16px; border-radius: 99px; position: relative; z-index: 2; }
+.pm-row { display: flex; gap: 8px; padding: 0 16px 14px; }
+.pm-row .m { flex: 1; border: 1px solid var(--line); border-radius: 11px; padding: 9px; text-align: center; font-size: .58rem; font-weight: 700; color: #fff; background: var(--surface); }
+.pm-row .m .lg { font-size: 1rem; margin-bottom: 3px; }
+.txn { padding: 0 16px; }
+.txn .hd { font-family: var(--fd); font-size: .68rem; font-weight: 800; color: #fff; padding: 6px 0 8px; }
+.txn-row { display: flex; align-items: center; gap: 11px; padding: 9px 0; border-bottom: 1px solid var(--line-2); }
+.txn-row .ic { width: 32px; height: 32px; border-radius: 10px; flex: none; display: grid; place-items: center; }
+.txn-row .ic.up { background: var(--green-dim); color: var(--green); }
+.txn-row .ic.dn { background: rgba(255,255,255,.06); color: var(--muted); }
+.txn-row .tx { flex: 1; }
+.txn-row .tx b { font-family: var(--fd); font-size: .72rem; color: #fff; display: block; }
+.txn-row .tx small { font-size: .56rem; color: var(--faint); }
+.txn-row .v { font-family: var(--fd); font-size: .78rem; font-weight: 800; }
+.txn-row .v.pos { color: var(--green); }
+.txn-row .v.neg { color: var(--muted); }
+
+/* Rewards */
+.rew { flex: 1; display: flex; flex-direction: column; padding: 0 16px; overflow: hidden; }
+.rew-hero { border-radius: 18px; padding: 20px; text-align: center; margin-bottom: 14px; position: relative; overflow: hidden;
+  background: radial-gradient(100% 90% at 50% 0%, rgba(91,196,44,.2), transparent), var(--surface); border: 1px solid var(--green-line); }
+.rew-hero .star { width: 50px; height: 50px; border-radius: 14px; background: var(--green-dim); color: var(--green); display: grid; place-items: center; margin: 0 auto 10px; }
+.rew-hero .pts { font-family: var(--fd); font-size: 2.1rem; font-weight: 900; color: #fff; line-height: 1; }
+.rew-hero small { font-size: .64rem; color: var(--muted); }
+.rew-prog { margin-top: 12px; }
+.rew-prog .bar { height: 7px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+.rew-prog .bar i { display: block; height: 100%; width: 70%; background: linear-gradient(90deg, var(--green-deep), var(--green-bright)); border-radius: 99px; }
+.rew-prog .lg { display: flex; justify-content: space-between; font-size: .56rem; color: var(--faint); margin-top: 5px; }
+.rew-list .hd { font-family: var(--fd); font-size: .68rem; font-weight: 800; color: #fff; padding: 4px 0 8px; }
+.reward-item { display: flex; align-items: center; gap: 11px; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; margin-bottom: 9px; }
+.reward-item .ic { width: 36px; height: 36px; border-radius: 11px; background: var(--green-dim); color: var(--green); display: grid; place-items: center; flex: none; }
+.reward-item b { font-family: var(--fd); font-size: .74rem; color: #fff; display: block; }
+.reward-item small { font-size: .58rem; color: var(--faint); }
+.reward-item .cost { margin-left: auto; font-family: var(--fd); font-size: .68rem; font-weight: 800; color: var(--green); }
+
+/* bottom nav */
+.botnav { margin-top: auto; display: flex; justify-content: space-around; padding: 10px 8px 14px; border-top: 1px solid var(--line); background: var(--bg-2); }
+.botnav .it { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--faint); font-size: .54rem; font-weight: 600; font-family: var(--fd); }
+.botnav .it.on { color: var(--green); }
+
+/* ---------- Feature spotlight ---------- */
+.spot { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 56px; }
+.spot.rev .spot-media { order: 2; }
+@media (max-width: 880px){ .spot{ grid-template-columns: 1fr; gap: 36px; } .spot.rev .spot-media{ order:0; } }
+.spot-media { border-radius: var(--radius); padding: 50px; display: grid; place-items: center; min-height: 300px; position: relative; overflow: hidden;
+  background: radial-gradient(100% 100% at 50% 0%, rgba(91,196,44,.14), transparent 65%), var(--surface); border: 1px solid var(--line); }
+.spot-media .big-glyph { width: 150px; height: 150px; color: var(--green); filter: drop-shadow(0 0 34px var(--green-glow)); }
+.spot h3 { font-size: clamp(1.4rem,2.6vw,2rem); margin-bottom: 14px; }
+.spot p { color: var(--muted); font-size: 1rem; }
+.ticks { margin-top: 22px; display: flex; flex-direction: column; gap: 12px; }
+.tick { display: flex; gap: 12px; align-items: flex-start; font-size: .95rem; color: var(--text); }
+.tick .t { width: 24px; height: 24px; border-radius: 8px; background: var(--green-dim); color: var(--green); display: grid; place-items: center; flex: none; margin-top: 1px; }
+
+/* ---------- Roadmap ---------- */
+.road2 { display: flex; gap: 0; margin-top: 54px; position: relative; }
+.road2::before { content:""; position: absolute; top: 27px; left: 8%; right: 8%; height: 2px; background: linear-gradient(90deg, var(--green-deep), var(--green-bright)); opacity: .4; }
+.rstep { flex: 1; text-align: center; padding: 0 14px; position: relative; }
+.rstep .num { width: 56px; height: 56px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; margin: 0 auto 20px; font-family: var(--fd); font-weight: 800; color: var(--green); position: relative; z-index: 2; }
+.rstep.on .num { background: var(--green); color: #07230a; border-color: var(--green); box-shadow: 0 0 26px -4px var(--green-glow); }
+.rstep h4 { font-size: 1rem; margin-bottom: 6px; }
+.rstep p { font-size: .82rem; color: var(--muted); }
+.rstep .when { font-family: var(--fd); font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-bottom: 4px; display: block; }
+@media (max-width: 760px){ .road2{ flex-direction: column; gap: 24px; } .road2::before{ display:none; } .rstep{ text-align:left; display:flex; gap:18px; padding:0;} .rstep .num{ margin:0; flex:none;} }
+
+/* ---------- Outcome ---------- */
+.outcome { background: var(--bg-2); }
+.outcome-card { background: radial-gradient(120% 100% at 80% 0%, rgba(91,196,44,.12), transparent 60%), var(--surface); border: 1px solid var(--green-line); border-radius: var(--radius); padding: 48px; text-align: center; }
+.outcome-card .big { font-family: var(--fd); font-size: clamp(1.5rem,3vw,2.2rem); font-weight: 800; color: #fff; max-width: 24ch; margin: 0 auto; line-height: 1.25; }
+.outcome-card .big em { color: var(--green); font-style: normal; }
+
+/* ---------- Footer ---------- */
+.foot { background: linear-gradient(135deg, var(--green-deep), var(--green)); color: #07230a; padding: 90px 0 50px; text-align: center; position: relative; overflow: hidden; }
+.foot::after{ content:""; position:absolute; inset:0; background-image: linear-gradient(rgba(0,0,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.05) 1px,transparent 1px); background-size:42px 42px; opacity:.4; }
+.foot > .wrap { position: relative; z-index: 2; }
+.foot h2 { color: #07230a; font-size: clamp(1.8rem, 4vw, 2.8rem); }
+.foot p { color: rgba(7,35,10,.8); max-width: 50ch; margin: 18px auto 0; font-weight: 500; }
+.foot .credit { margin-top: 54px; padding-top: 28px; border-top: 1px solid rgba(7,35,10,.2); display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; font-size: .85rem; color: rgba(7,35,10,.75); font-weight: 600; }
+.foot .credit b { color: #07230a; }
+
+/* ---------- Download PDF button ---------- */
+.dl-pdf { position: fixed; bottom: 26px; right: 26px; z-index: 200; display: inline-flex; align-items: center; gap: 9px;
+  background: var(--green); color: #07230a; font-family: var(--fd); font-weight: 800; font-size: .9rem; padding: 13px 20px; border-radius: 99px; border: none; cursor: pointer;
+  box-shadow: 0 16px 34px -10px var(--green-glow), 0 0 0 1px rgba(255,255,255,.1); transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.dl-pdf:hover { transform: translateY(-2px); box-shadow: 0 22px 44px -12px var(--green-glow); }
+.dl-pdf svg { width: 17px; height: 17px; }
+@media (max-width: 560px){ .dl-pdf{ bottom: 16px; right: 16px; padding: 12px 16px; font-size: .82rem; } }
+
+/* ============================================================
+   PRINT / PDF
+   ============================================================ */
+@media print {
+  @page { size: A4; margin: 11mm 9mm; }
+  html { scroll-behavior: auto; }
+  body { background: #0B0C0F; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .nav, .scroll-cue, .dl-pdf { display: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  section { padding: 26px 0 !important; }
+  .hero { min-height: 0 !important; height: 470px; page-break-after: always; }
+  .feat, .pain, .kf, .panel, .resp, .rstep, .spot, .callout, .stat, .dt, .phone-col, .outcome-card { page-break-inside: avoid; }
+  .phones { gap: 16px !important; margin-top: 26px !important; }
+  .section-title { page-break-after: avoid; }
+  .foot { page-break-inside: avoid; }
+}
+body.printmode .nav, body.printmode .scroll-cue, body.printmode .dl-pdf { display: none !important; }
+body.printmode .reveal { opacity: 1 !important; transform: none !important; }
+
+/* ---------- reveal animation ---------- */
+.reveal { opacity: 0; transform: translateY(34px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+.reveal.d1 { transition-delay: .08s; } .reveal.d2 { transition-delay: .16s; } .reveal.d3 { transition-delay: .24s; } .reveal.d4 { transition-delay: .32s; }
+@media (prefers-reduced-motion: reduce){ .reveal{ opacity:1; transform:none; transition:none;} html{scroll-behavior:auto;} }
+
+</style>
+</head>
+<body>
+
+<!-- logo glyph -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cgGlyph" viewBox="0 0 32 32">
+    <path d="M16 4.2 L27 13 V26.4 a1.2 1.2 0 0 1-1.2 1.2 H6.2 A1.2 1.2 0 0 1 5 26.4 V13 Z" fill="#fff"/>
+    <path d="M17.6 11.5 L11.6 19.6 H15.3 L14.2 24.5 L20.8 15.8 H16.7 Z" fill="#3E9A12"/>
+  </symbol>
+</svg>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#top" class="brand"><span class="cg-mark"><svg><use href="#cgGlyph"/></svg></span> Charge<b>Ghar</b></a>
+  <div class="nav-links" id="navlinks">
+    <a href="#overview">Overview</a>
+    <a href="#problem">Problem</a>
+    <a href="#solution">Solution</a>
+    <a href="#process">Process</a>
+    <a href="#system">Design</a>
+    <a href="#screens">Screens</a>
+    <a href="#roadmap">Roadmap</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero__inner">
+    <div>
+      <div class="kicker"><span class="dot"></span> Product · UX Case Study</div>
+      <h1>Never run out of <span class="accent">power</span> again.</h1>
+      <p class="sub">ChargeGhar is Nepal's on-demand power bank rental network. Find a station, scan, rent, and return anywhere — your phone stays alive wherever the day takes you.</p>
+      <div class="meta-row">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg> Kathmandu, Nepal</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg> Power Bank Rental</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> 2024</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> Product Manager</span>
+      </div>
+    </div>
+    <div class="hero__phone">
+      <div class="tile" style="min-height:420px;">
+        <div style="text-align:center;">
+          <div class="onb" style="background:none; padding:0;">
+            <div class="biglogo" style="margin:0 auto;"><svg><use href="#cgGlyph"/></svg></div>
+            <div class="wm">Charge<b>Ghar</b></div>
+            <p style="margin-top:14px;">Nepal's Smart Way to Stay Charged</p>
+          </div>
+        </div>
+        <div class="badge" style="right:22px; left:auto;">
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg></span>
+          <div><b>Charged in seconds</b><small>Scan · Rent · Go</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll<div class="line"></div></div>
+</header>
+
+<!-- STATS -->
+<section class="stats" style="padding:64px 0;">
+  <div class="wrap">
+    <div class="grid">
+      <div class="stat reveal"><div class="num">Kathmandu</div><div class="lab">Phase 1 launch city, built to scale nationwide</div></div>
+      <div class="stat reveal d1"><div class="num">QR</div><div class="lab">Scan to rent, return at any partner station</div></div>
+      <div class="stat reveal d2"><div class="num">24/7</div><div class="lab">On-demand charging, real-time availability</div></div>
+      <div class="stat reveal d3"><div class="num">Rewards</div><div class="lab">Loyalty points redeemable for free rentals</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="wrap">
+    <div class="split">
+      <div class="section-head reveal">
+        <span class="eyebrow">The Project</span>
+        <h2 class="section-title">Portable power, on demand</h2>
+        <p class="lede">ChargeGhar gives people convenient access to portable charging whenever they need it — locate a nearby station, rent a power bank through the app, and return it at any participating location.</p>
+        <p style="margin-top:22px; color:var(--text);">Built for commuters, travelers, students, and professionals, it removes the stress of a dying battery with an affordable, accessible, on-demand service. We launched focused on Kathmandu, with a long-term vision of expanding across Nepal's major cities.</p>
+      </div>
+      <div class="col-media reveal d2">
+        <div class="tile">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 2V1h4v1"/><path d="M13 7l-3 5h3l-1 4 4-6h-3z" fill="currentColor" stroke="none"/></svg>
+          <div class="badge">
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <div><b>Rent in one tap</b><small>From low battery to charged, fast</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHERE WE STARTED -->
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div class="split reverse">
+      <div class="col-media reveal">
+        <div class="tile">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 000 18M3 12h18"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>
+          <div class="badge">
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><b>Starting in Kathmandu</b><small>A network built to grow</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="section-head reveal d2">
+        <span class="eyebrow">Where We Started</span>
+        <h2 class="section-title">A dead phone is a real problem</h2>
+        <p class="lede">The client approached us to solve something everyone has felt: running out of battery while traveling, commuting, or out at an event.</p>
+        <p style="margin-top:22px; color:var(--text);">Phones now handle communication, navigation, and payments, so a dead battery is a genuine disruption. The client saw the opportunity for a shared power bank ecosystem in Nepal, starting in Kathmandu. We partnered with another IT firm building the web platform, while our team designed and delivered the mobile app experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin-bottom:36px;">
+      <span class="eyebrow">Problem Statement</span>
+      <h2 class="section-title">No charge, no infrastructure</h2>
+    </div>
+    <div class="callout reveal d1">
+      <p class="q">Smartphone users hit low-battery emergencies while traveling or away from a charger, leaving them disconnected exactly when they need their phone most. Nepal has no convenient, on-demand charging infrastructure to fall back on.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain reveal">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M18 7l-3 5h3l-3 5" stroke-width="1.6"/></svg></div>
+        <h4>Battery anxiety</h4>
+        <p>A dying phone mid-commute means no maps, no calls, no digital payments.</p>
+      </div>
+      <div class="pain reveal d1">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><line x1="4" y1="4" x2="20" y2="20"/></svg></div>
+        <h4>Nowhere to charge</h4>
+        <p>Public charging is scarce and unreliable when you're away from home or office.</p>
+      </div>
+      <div class="pain reveal d2">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></div>
+        <h4>No shared option</h4>
+        <p>Carrying your own power bank is the only choice — until now.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution" style="background:var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Solution &amp; Opportunities</span>
+      <h2 class="section-title">A charging network in your pocket</h2>
+      <p class="lede">A network of rental stations lets users grab portable charging whenever they need it — locate a station, rent instantly, return anywhere — wrapped in a frictionless, rewarding experience.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3>Nearby stations</h3>
+        <p>A live map shows the closest stations and how many power banks are available right now.</p>
+      </div>
+      <div class="feat reveal d1">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7"/></svg></div>
+        <h3>QR rent &amp; return</h3>
+        <p>Scan the station code to release a power bank, return it at any station when you're done.</p>
+      </div>
+      <div class="feat reveal d2">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.5L5.7 21l2.3-7-6-4.6h7.6z"/></svg></div>
+        <h3>Loyalty rewards</h3>
+        <p>Earn points for every rental, redeemable for free rentals and member perks.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
+        <h3>Digital payments</h3>
+        <p>Pay in-app with the wallet or local methods — flexible plans for every kind of user.</p>
+      </div>
+      <div class="feat reveal d1">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg></div>
+        <h3>Smart notifications</h3>
+        <p>Rental reminders, return deadlines, and offers keep users on track and engaged.</p>
+      </div>
+      <div class="feat reveal d2">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
+        <h3>Real-time tracking</h3>
+        <p>Live rental status, battery level, and station availability at a glance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESPONSIBILITIES -->
+<section id="role">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">My Responsibilities</span>
+      <h2 class="section-title">Owning the product as PM</h2>
+      <p class="lede">As Product Manager, I defined the vision, prioritized the roadmap, and kept business goals and user needs aligned across internal teams and an external web partner.</p>
+    </div>
+    <div class="resp-grid">
+      <div class="resp reveal"><span class="n">01</span><div><h4>Product vision</h4><p>Defined what ChargeGhar should be and the problem it had to win.</p></div></div>
+      <div class="resp reveal d1"><span class="n">02</span><div><h4>Feature prioritization</h4><p>Decided what shipped first and why, balancing impact against effort.</p></div></div>
+      <div class="resp reveal"><span class="n">03</span><div><h4>Stakeholder coordination</h4><p>Ran discussions and kept the client, our team, and the web partner in sync.</p></div></div>
+      <div class="resp reveal d1"><span class="n">04</span><div><h4>Requirements &amp; feedback</h4><p>Managed requirements and folded continuous feedback into the build.</p></div></div>
+      <div class="resp reveal"><span class="n">05</span><div><h4>Cross-team collaboration</h4><p>Worked hand in hand with designers and developers through the lifecycle.</p></div></div>
+      <div class="resp reveal d1"><span class="n">06</span><div><h4>Experience oversight</h4><p>Made sure the final product felt seamless and intuitive end to end.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY FEATURES -->
+<section id="features" style="background:var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Key Features</span>
+      <h2 class="section-title">What shipped in the app</h2>
+    </div>
+    <div class="kf-grid">
+      <div class="kf reveal"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><span>Quick sign-up with Google, Apple, or mobile number</span></div>
+      <div class="kf reveal d1"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><span>Streamlined onboarding with profile completion</span></div>
+      <div class="kf reveal"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><span>Loyalty points that reward rentals and engagement</span></div>
+      <div class="kf reveal d1"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><span>Nearby station discovery and live availability</span></div>
+      <div class="kf reveal"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><span>QR-based power bank rental and return</span></div>
+      <div class="kf reveal d1"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><span>Rental history and usage tracking</span></div>
+      <div class="kf reveal"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><span>Digital payments and flexible rental plans</span></div>
+      <div class="kf reveal d1"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><span>Push notifications for reminders and offers</span></div>
+      <div class="kf reveal"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><span>User profile and rewards management</span></div>
+      <div class="kf reveal d1"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><span>Scalable infrastructure for multi-city expansion</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Design Process</span>
+      <h2 class="section-title">Design Thinking, meet Lean UX</h2>
+      <p class="lede">We combined Design Thinking to understand the problem with Lean UX to move fast — building, measuring, and learning our way to a simple, low-friction rental journey.</p>
+    </div>
+    <div class="loop-wrap">
+      <div class="reveal d1">
+        <svg class="loop-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="120" cy="120" r="86" stroke="#23262E" stroke-width="2"/>
+          <path d="M120 34 A86 86 0 0 1 194 162" stroke="#5BC42C" stroke-width="4" stroke-linecap="round"/>
+          <path d="M194 162 A86 86 0 0 1 46 162" stroke="#8BE844" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+          <path d="M46 162 A86 86 0 0 1 120 34" stroke="#3E9A12" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+          <circle cx="120" cy="34" r="7" fill="#5BC42C"/>
+          <circle cx="194" cy="162" r="7" fill="#8BE844"/>
+          <circle cx="46" cy="162" r="7" fill="#3E9A12"/>
+          <text x="120" y="22" fill="#fff" font-family="Urbanist" font-weight="800" font-size="13" text-anchor="middle">Build</text>
+          <text x="214" y="170" fill="#fff" font-family="Urbanist" font-weight="800" font-size="13" text-anchor="middle">Measure</text>
+          <text x="26" y="170" fill="#fff" font-family="Urbanist" font-weight="800" font-size="13" text-anchor="middle">Learn</text>
+          <text x="120" y="116" fill="#5BC42C" font-family="Urbanist" font-weight="800" font-size="15" text-anchor="middle">LEAN UX</text>
+          <text x="120" y="136" fill="#9498A1" font-family="Golos Text" font-size="10" text-anchor="middle">rapid iteration</text>
+        </svg>
+      </div>
+      <div class="dt-steps">
+        <div class="dt reveal"><span class="num">1</span><div><h4>Empathize &amp; research</h4><p>Studied battery pain points and validated the market with users and stakeholders.</p></div></div>
+        <div class="dt reveal d1"><span class="num">2</span><div><h4>Define</h4><p>Translated user needs and business goals into clear product requirements.</p></div></div>
+        <div class="dt reveal d2"><span class="num">3</span><div><h4>Ideate &amp; iterate</h4><p>Explored multiple concepts and refined them rapidly with Lean UX, minimizing friction.</p></div></div>
+        <div class="dt reveal d3"><span class="num">4</span><div><h4>Deliver</h4><p>Collaborated with dev teams to ship an intuitive, scalable rental experience.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN SYSTEM -->
+<section id="system">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Design System</span>
+      <h2 class="section-title">A bold, energetic dark UI</h2>
+      <p class="lede">A high-energy green signals power and go, set against deep dark surfaces that make availability, battery, and rewards pop. Urbanist gives the interface a confident, modern voice.</p>
+    </div>
+    <div class="ds-grid">
+      <div class="panel reveal">
+        <h3>Color</h3>
+        <p class="hint">Core palette recovered from the design file</p>
+        <div class="swatches">
+          <div class="sw"><div class="chiprow" style="background:#5BC42C"></div><div class="meta"><b>Primary Green</b><span>#5BC42C</span></div></div>
+          <div class="sw"><div class="chiprow" style="background:#8BE844"></div><div class="meta"><b>Bright</b><span>#8BE844</span></div></div>
+          <div class="sw"><div class="chiprow" style="background:#3E9A12"></div><div class="meta"><b>Deep</b><span>#3E9A12</span></div></div>
+          <div class="sw"><div class="chiprow" style="background:#0B0C0F"></div><div class="meta"><b>Background</b><span>#0B0C0F</span></div></div>
+          <div class="sw"><div class="chiprow" style="background:#15171C"></div><div class="meta"><b>Surface</b><span>#15171C</span></div></div>
+          <div class="sw"><div class="chiprow" style="background:#23262E"></div><div class="meta"><b>Elevated</b><span>#23262E</span></div></div>
+          <div class="sw"><div class="chiprow" style="background:#DDE0E5"></div><div class="meta"><b>Text</b><span>#DDE0E5</span></div></div>
+          <div class="sw"><div class="chiprow" style="background:#9498A1"></div><div class="meta"><b>Muted</b><span>#9498A1</span></div></div>
+        </div>
+        <p style="font-size:.82rem; color:var(--muted); margin-top:18px;">Dark-first by design: the neon green reads instantly as "available" and "charged" against the near-black canvas.</p>
+      </div>
+      <div class="panel reveal d2">
+        <h3>Typography</h3>
+        <p class="hint">Urbanist for UI, Golos Text for body</p>
+        <div class="type-spec">
+          <div class="type-row"><div class="font-disp">Aa</div><span class="lab">Display / 900</span></div>
+          <div class="type-row"><div class="font-h">Find a station nearby</div><span class="lab">Heading / 700</span></div>
+          <div class="type-row"><div class="font-body">Scan the code to release your power bank instantly.</div><span class="lab">Body / 500</span></div>
+          <div class="type-row" style="border-bottom:none;"><div class="font-cap">STATION ID · BATTERY · RETURN BY</div><span class="lab">Caption / 600</span></div>
+        </div>
+        <span class="fontname"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg> Urbanist</span>
+        <span class="fontname" style="background:rgba(255,255,255,.05); color:var(--muted);">+ Golos Text (body)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENS -->
+<section id="screens" class="screens">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Product</span>
+      <h2 class="section-title">Scan. Rent. Return. Repeat.</h2>
+      <p class="lede">Key flows recreated from the design — onboarding, the live station map, QR rental, active rental tracking, the wallet, and rewards.</p>
+    </div>
+    <div class="phones">
+
+      <!-- ONBOARDING -->
+      <div class="phone-col reveal">
+        <div class="phone"><div class="notch"></div><div class="screen">
+          <div class="statusbar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="app"><div class="onb">
+            <div class="biglogo"><svg><use href="#cgGlyph"/></svg></div>
+            <div class="wm">Charge<b>Ghar</b></div>
+            <h3>Stay charged,<br>wherever you go</h3>
+            <p>Nepal's smart way to rent a power bank in seconds and return it anywhere.</p>
+            <div class="dots"><i class="on"></i><i></i><i></i></div>
+            <button class="btn-green cta">Get Started</button>
+          </div></div>
+        </div></div>
+        <div class="phone-cap"><b>Onboarding</b>A confident first impression and one-tap start.</div>
+      </div>
+
+      <!-- MAP -->
+      <div class="phone-col reveal d1">
+        <div class="phone"><div class="notch"></div><div class="screen">
+          <div class="app"><div class="map">
+            <div class="topbar"><div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg> Find a station near you</div></div>
+            <div class="map-canvas">
+              <span class="road r1"></span><span class="road r2"></span><span class="road r3"></span>
+              <span class="pin" style="top:70px; left:70px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg></span>
+              <span class="pin" style="top:130px; left:180px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg></span>
+              <span class="pin" style="top:40px; left:160px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg></span>
+              <span class="pin me" style="top:165px; left:110px;"></span>
+            </div>
+            <div class="station-card">
+              <div class="row1">
+                <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 6h2"/></svg></span>
+                <div><b>Civil Mall Station</b><div class="meta"><span>240m away</span><span>·</span><span>Open now</span></div></div>
+                <div class="avail"><div class="big">6</div><small>AVAILABLE</small></div>
+              </div>
+              <button class="btn-green rentbtn">Rent a Power Bank</button>
+            </div>
+            <div class="bottom-list">
+              <div class="bl-row"><span class="dot"></span><div><b>Durbar Marg Hub</b><small>Station #KTM-014</small></div><span class="d">0.6 km</span></div>
+              <div class="bl-row"><span class="dot"></span><div><b>Labim Mall</b><small>Station #KTM-022</small></div><span class="d">1.1 km</span></div>
+            </div>
+          </div></div>
+        </div></div>
+        <div class="phone-cap"><b>Station map</b>Live availability and distance to the nearest stations.</div>
+      </div>
+
+      <!-- QR -->
+      <div class="phone-col reveal d2">
+        <div class="phone"><div class="notch"></div><div class="screen">
+          <div class="statusbar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="app"><div class="qr">
+            <h5>Scan to Rent</h5>
+            <p>Point at the QR code on the station</p>
+            <div class="qr-frame">
+              <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+              <span class="laser"></span>
+              <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7"/></svg>
+            </div>
+            <div class="qr-info">
+              <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <div><b>Civil Mall Station</b><small>Station ID · KTM-008 · 6 available</small></div>
+            </div>
+          </div></div>
+        </div></div>
+        <div class="phone-cap"><b>QR rental</b>Scan the station code to release a power bank.</div>
+      </div>
+
+      <!-- ACTIVE RENTAL -->
+      <div class="phone-col reveal">
+        <div class="phone"><div class="notch"></div><div class="screen">
+          <div class="statusbar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="app"><div class="rent">
+            <div class="scr-top" style="padding-left:0;"><span class="status">● Active rental</span></div>
+            <div class="batt-card">
+              <div class="batt-ring">
+                <svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="52" stroke="#23262E" stroke-width="9"/><circle cx="60" cy="60" r="52" stroke="#5BC42C" stroke-width="9" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="62" transform="rotate(-90 60 60)"/></svg>
+                <div class="pct"><div><b>82%</b><small>CHARGED</small></div></div>
+              </div>
+              <div class="pbid">Power Bank #PB-3391<small>Rented from Civil Mall Station</small></div>
+            </div>
+            <div class="rent-stats">
+              <div class="rs"><small>Elapsed</small><b>00:48</b></div>
+              <div class="rs"><small>Rate</small><b class="g">Rs 20/hr</b></div>
+              <div class="rs"><small>Due</small><b>Rs 20</b></div>
+            </div>
+            <div class="rent-foot">
+              <div class="ghost">Find Station</div>
+              <button class="btn-green">Return</button>
+            </div>
+          </div></div>
+        </div></div>
+        <div class="phone-cap"><b>Active rental</b>Live battery, timer, and one-tap return.</div>
+      </div>
+
+      <!-- WALLET -->
+      <div class="phone-col reveal d1">
+        <div class="phone"><div class="notch"></div><div class="screen">
+          <div class="statusbar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="app"><div class="wal">
+            <div class="scr-top"><span class="nav-back"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg></span><b>My Wallet</b></div>
+            <div class="wal-bal">
+              <div class="lab">WALLET BALANCE</div>
+              <div class="amt">Rs 350</div>
+              <span class="topup">+ Top up</span>
+            </div>
+            <div class="pm-row">
+              <div class="m"><div class="lg">💚</div>eSewa</div>
+              <div class="m"><div class="lg">🟣</div>Khalti</div>
+              <div class="m"><div class="lg">🔵</div>Fonepay</div>
+            </div>
+            <div class="txn">
+              <div class="hd">Recent Activity</div>
+              <div class="txn-row"><span class="ic dn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg></span><div class="tx"><b>Rental · PB-3391</b><small>Civil Mall · Today</small></div><span class="v neg">-Rs 20</span></div>
+              <div class="txn-row"><span class="ic up"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><div class="tx"><b>Wallet top-up</b><small>via eSewa · Yesterday</small></div><span class="v pos">+Rs 200</span></div>
+              <div class="txn-row"><span class="ic dn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg></span><div class="tx"><b>Rental · PB-2210</b><small>Durbar Marg · Jun 16</small></div><span class="v neg">-Rs 40</span></div>
+            </div>
+          </div></div>
+        </div></div>
+        <div class="phone-cap"><b>Wallet</b>Top up once, rent in a tap with local payments.</div>
+      </div>
+
+      <!-- REWARDS -->
+      <div class="phone-col reveal d2">
+        <div class="phone"><div class="notch"></div><div class="screen">
+          <div class="statusbar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="app"><div class="rew">
+            <div class="scr-top"><span class="nav-back"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg></span><b>Rewards</b></div>
+            <div class="rew-hero">
+              <div class="star"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.5L5.7 21l2.3-7-6-4.6h7.6z"/></svg></div>
+              <div class="pts">1,250</div>
+              <small>reward points</small>
+              <div class="rew-prog"><div class="bar"><i></i></div><div class="lg"><span>1,250 pts</span><span>1,500 = free rental</span></div></div>
+            </div>
+            <div class="rew-list">
+              <div class="hd">Redeem points</div>
+              <div class="reward-item"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg></span><div><b>Free 1-hour rental</b><small>Use anytime, any station</small></div><span class="cost">500 pts</span></div>
+              <div class="reward-item"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><div><b>Rs 50 wallet credit</b><small>Added instantly</small></div><span class="cost">1,000 pts</span></div>
+            </div>
+          </div></div>
+        </div></div>
+        <div class="phone-cap"><b>Rewards</b>Points on every rental, redeemable for free charges.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE SPOTLIGHT -->
+<section id="spotlight">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Feature Deep-Dive</span>
+      <h2 class="section-title">A loop that keeps people charged</h2>
+    </div>
+
+    <div class="spot">
+      <div class="spot-media reveal">
+        <svg class="big-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7M17 17h.01M21 21h.01"/></svg>
+      </div>
+      <div class="reveal d1">
+        <h3>Scan, rent, return — anywhere</h3>
+        <p>The whole rental is built around one frictionless gesture. Scan a station code, a power bank releases, and you drop it at any station across the network when you're done.</p>
+        <div class="ticks">
+          <div class="tick"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> One QR scan to release a power bank</div>
+          <div class="tick"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> Return at any partner station, not just the source</div>
+          <div class="tick"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> Live tracking of battery, time, and cost</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot rev">
+      <div class="spot-media reveal">
+        <svg class="big-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.5L5.7 21l2.3-7-6-4.6h7.6z"/></svg>
+      </div>
+      <div class="reveal d1">
+        <h3>Rewards that bring people back</h3>
+        <p>Every rental earns points, and points turn into free rentals and perks. It turns an occasional rescue into a habit people are happy to keep.</p>
+        <div class="ticks">
+          <div class="tick"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> Points earned on every rental</div>
+          <div class="tick"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> Redeem for free rentals and wallet credit</div>
+          <div class="tick"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> A points history that tracks every reward</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" style="background:var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What's Next</span>
+      <h2 class="section-title">From Kathmandu, outward</h2>
+      <p class="lede">The app and infrastructure were built to scale far beyond a single city.</p>
+    </div>
+    <div class="road2">
+      <div class="rstep on reveal"><div class="num">1</div><span class="when">Phase 1 · Live</span><h4>Kathmandu launch</h4><p>Partner stations, QR rentals, wallet, and rewards in market.</p></div>
+      <div class="rstep reveal d1"><div class="num">2</div><span class="when">Phase 2</span><h4>More cities</h4><p>Expand the station network across Nepal's major urban centers.</p></div>
+      <div class="rstep reveal d2"><div class="num">3</div><span class="when">Phase 3</span><h4>Denser network</h4><p>More stations per city — a power bank always within reach.</p></div>
+      <div class="rstep reveal d3"><div class="num">4</div><span class="when">Vision</span><h4>Charging infrastructure</h4><p>A nationwide layer of accessible, on-demand portable power.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOME -->
+<section class="outcome">
+  <div class="wrap">
+    <div class="section-head reveal" style="text-align:center; margin:0 auto 36px;">
+      <span class="eyebrow" style="justify-content:center;">Outcome</span>
+      <h2 class="section-title">An everyday problem, solved simply</h2>
+    </div>
+    <div class="outcome-card reveal d1">
+      <p class="big">ChargeGhar turned a universal frustration into a practical service — combining convenient access to portable charging, a straightforward rental flow, and a rewards-driven experience into a <em>strong foundation for growth across Nepal</em>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <h2>Stay charged. Everywhere.</h2>
+    <p>An on-demand power bank network that keeps Nepal connected — scan, rent, return, repeat.</p>
+    <div class="credit">
+      <span>Product Management &amp; UX Case Study</span>
+      <span>ChargeGhar · Power Bank Rental Platform · Nepal</span>
+    </div>
+  </div>
+</footer>
+
+<!-- DOWNLOAD PDF -->
+<button class="dl-pdf" id="dlpdf" title="Save this case study as a PDF">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+  Download PDF
+</button>
+
+<script>
+  if (new URLSearchParams(location.search).has('print')) {
+    document.documentElement.classList.add('printmode');
+    document.body && document.body.classList.add('printmode');
+  }
+  document.getElementById('dlpdf').addEventListener('click', () => {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+    setTimeout(() => window.print(), 120);
+  });
+
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const links = [...document.querySelectorAll('#navlinks a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) {
+      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    }});
+  }, { threshold: 0.5 });
+  secs.forEach(s => spy.observe(s));
+</script>
+</body>
+</html>

@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CallExa — Smart Calling & Business Communication · UX Case Study</title>
+<meta name="description" content="A product & UX case study for CallExa, a smart calling platform with Call Intent — context before you connect, trusted caller ID, and verified business communication.">
+<style>
+/* ============================================================
+   CallExa — Case Study
+   Brand tokens recovered from CallExa.fig
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  /* Brand (recovered) */
+  --blue:      #004AAD;
+  --blue-600:  #0575E6;
+  --blue-700:  #004D9B;
+  --blue-900:  #00306B;
+  --blue-50:   #E6EDF7;
+  --blue-100:  #E5EDFF;
+  --slate:     #3C507D;
+  --green:     #1EA750;
+  --green-50:  #E4F6EB;
+  --red:       #D61313;
+  --red-50:    #FCE7E7;
+  --gold:      #AC8807;
+  --gold-50:   #FFF1BC;
+
+  /* Neutrals */
+  --ink:    #112250;
+  --body:   #2A2A2A;
+  --muted:  #757575;
+  --faint:  #9AA1AC;
+  --line:   #E9E9E9;
+  --line-2: #F1F3F6;
+  --bg:     #FDFDFD;
+  --surface:#FFFFFF;
+  --cream:  #F4F7FC;
+
+  --maxw: 1180px;
+  --radius: 22px;
+  --radius-sm: 14px;
+  --shadow-sm: 0 2px 10px rgba(17,34,80,.05);
+  --shadow:    0 18px 50px -20px rgba(17,34,80,.22);
+  --shadow-lg: 0 40px 90px -30px rgba(0,48,107,.42);
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --font: 'Nunito', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --fd: 'Manrope', 'Nunito', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); color: var(--body); background: var(--bg); line-height: 1.62; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+.wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+
+/* ---------- Typography ---------- */
+h1,h2,h3,h4 { font-family: var(--fd); font-weight: 800; color: var(--ink); line-height: 1.08; letter-spacing: -.02em; }
+.eyebrow { display: inline-flex; align-items: center; gap: 9px; font-family: var(--fd); font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+.eyebrow::before { content:""; width: 26px; height: 2px; background: var(--blue); border-radius: 2px; }
+.section-title { font-size: clamp(1.9rem, 4vw, 3rem); margin: 18px 0 0; }
+.lede { font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--muted); max-width: 64ch; margin-top: 20px; line-height: 1.55; }
+
+/* ---------- Logo mark ---------- */
+.cg-mark { width: 36px; height: 36px; border-radius: 11px; flex: none; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--blue), var(--blue-600)); box-shadow: 0 6px 16px -4px rgba(0,74,173,.55); }
+.cg-mark svg { width: 20px; height: 20px; color: #fff; }
+
+/* ---------- Nav ---------- */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 16px 28px; transition: background .4s var(--ease), box-shadow .4s var(--ease), padding .4s var(--ease); }
+.nav.scrolled { background: rgba(253,253,253,.82); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); box-shadow: 0 1px 0 var(--line); padding: 12px 28px; }
+.nav .brand { display: flex; align-items: center; gap: 11px; font-family: var(--fd); font-weight: 800; font-size: 1.15rem; color: #fff; letter-spacing: -.02em; transition: color .4s var(--ease); }
+.nav.scrolled .brand { color: var(--ink); }
+.nav .brand b { color: #fff; } .nav.scrolled .brand b { color: var(--blue); }
+.nav-links { display: flex; gap: 4px; align-items: center; }
+.nav-links a { font-family: var(--fd); font-size: .9rem; font-weight: 600; color: rgba(255,255,255,.82); padding: 8px 14px; border-radius: 99px; transition: all .25s var(--ease); }
+.nav.scrolled .nav-links a { color: var(--muted); }
+.nav-links a:hover { color: #fff; background: rgba(255,255,255,.14); }
+.nav.scrolled .nav-links a:hover { color: var(--blue); background: var(--blue-50); }
+.nav-links a.active { color: #fff; background: rgba(255,255,255,.18); }
+.nav.scrolled .nav-links a.active { color: var(--blue); background: var(--blue-50); }
+@media (max-width: 900px){ .nav-links{ display:none; } }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; color: #fff;
+  background: radial-gradient(70% 90% at 80% 10%, #0a63d6 0%, transparent 55%), linear-gradient(135deg, var(--blue-900), var(--blue) 55%, var(--blue-600)); }
+.hero::after { content:""; position:absolute; inset:0; opacity:.5; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 54px 54px; mask-image: radial-gradient(70% 70% at 60% 40%, #000, transparent 80%); -webkit-mask-image: radial-gradient(70% 70% at 60% 40%, #000, transparent 80%); }
+.hero__inner { position: relative; z-index: 2; width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 120px 28px 80px; display: grid; grid-template-columns: 1.12fr .88fr; gap: 40px; align-items: center; }
+@media (max-width: 920px){ .hero__inner{ grid-template-columns: 1fr; } .hero__phone{ display:none; } }
+.hero .kicker { display: inline-flex; gap: 10px; align-items: center; font-family: var(--fd); font-size: .82rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #cfe0ff; margin-bottom: 22px; }
+.hero .kicker .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(30,167,80,.25); }
+.hero h1 { color: #fff; font-size: clamp(2.6rem, 6.5vw, 5rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.03; }
+.hero h1 .accent { background: linear-gradient(100deg,#9fc4ff,#e9f1ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p.sub { font-size: clamp(1.05rem, 2vw, 1.4rem); color: rgba(255,255,255,.9); max-width: 52ch; margin-top: 22px; font-weight: 500; }
+.hero .meta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 99px; font-family: var(--fd); font-size: .85rem; font-weight: 600; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(6px); color: #fff; }
+.chip svg { width: 15px; height: 15px; }
+.scroll-cue { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 3; color: rgba(255,255,255,.7); font-family: var(--fd); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.scroll-cue .line { width: 1px; height: 38px; background: linear-gradient(rgba(255,255,255,.7), transparent); animation: cue 2s var(--ease) infinite; transform-origin: top; }
+@keyframes cue { 0%,100%{ transform: scaleY(.4); opacity:.4 } 50%{ transform: scaleY(1); opacity:1 } }
+
+/* ---------- Sections ---------- */
+section { padding: 110px 0; position: relative; }
+.section-head { max-width: 760px; }
+
+/* ---------- Stat band ---------- */
+.stats { background: linear-gradient(135deg, var(--blue-900), var(--blue)); color: #fff; padding: 66px 0; }
+.stats .grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 30px; }
+.stat .num { font-family: var(--fd); font-size: clamp(1.9rem,4vw,2.9rem); font-weight: 800; letter-spacing: -.03em; line-height: 1; background: linear-gradient(120deg,#fff,#bcd4ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat .lab { margin-top: 12px; font-size: .92rem; color: rgba(255,255,255,.78); font-weight: 600; }
+@media (max-width: 800px){ .stats .grid{ grid-template-columns: repeat(2,1fr); gap: 36px 20px; } }
+
+/* ---------- Two column ---------- */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+.split.reverse .col-media { order: 2; }
+@media (max-width: 880px){ .split{ grid-template-columns: 1fr; gap: 40px; } .split.reverse .col-media{ order: 0; } }
+
+/* media tile (designed, no photo dependency) */
+.tile { position: relative; border-radius: var(--radius); padding: 40px; min-height: 330px; overflow: hidden; background: radial-gradient(120% 100% at 80% 0%, var(--blue-50), transparent 60%), var(--cream); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
+.tile .glyph { width: 120px; height: 120px; color: var(--blue); }
+.tile .badge { position: absolute; bottom: 22px; left: 22px; padding: 13px 16px; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); display: flex; align-items: center; gap: 12px; }
+.tile .badge .ic { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; flex: none; }
+.tile .badge b { font-family: var(--fd); color: var(--ink); font-size: .92rem; display: block; }
+.tile .badge small { color: var(--muted); font-size: .72rem; }
+
+/* image slot for user screenshots */
+.shot { border-radius: var(--radius); box-shadow: var(--shadow); width: 100%; border: 1px solid var(--line); }
+
+/* ---------- Problem callout ---------- */
+.callout { background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: 46px; position: relative; overflow: hidden; }
+.callout::before { content:"”"; position: absolute; top: -30px; right: 18px; font-size: 11rem; font-weight: 900; color: var(--blue-50); font-family: Georgia, serif; line-height: 1; }
+.callout .q { font-family: var(--fd); font-size: clamp(1.3rem, 2.6vw, 1.9rem); font-weight: 700; color: var(--ink); line-height: 1.4; position: relative; letter-spacing: -.01em; }
+.pain-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 32px; }
+.pain { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 26px; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.pain:hover { transform: translateY(-4px); box-shadow: var(--shadow-sm); }
+.pain .ic { width: 46px; height: 46px; border-radius: 13px; background: var(--red-50); color: var(--red); display: grid; place-items: center; margin-bottom: 16px; }
+.pain h4 { font-family: var(--fd); font-size: 1.05rem; margin-bottom: 6px; }
+.pain p { font-size: .92rem; color: var(--muted); }
+@media (max-width: 760px){ .pain-grid{ grid-template-columns: 1fr; } }
+
+/* ---------- Feature grid ---------- */
+.feat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 54px; }
+.feat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s; position: relative; overflow: hidden; }
+.feat:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: transparent; }
+.feat .ic { width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; margin-bottom: 20px; background: var(--blue-50); color: var(--blue); }
+.feat h3 { font-family: var(--fd); font-size: 1.16rem; margin-bottom: 10px; }
+.feat p { font-size: .95rem; color: var(--muted); }
+.feat.hl { background: linear-gradient(135deg, var(--blue), var(--blue-600)); border-color: transparent; }
+.feat.hl .ic { background: rgba(255,255,255,.18); color: #fff; }
+.feat.hl h3 { color: #fff; } .feat.hl p { color: rgba(255,255,255,.85); }
+.feat.hl .tagpill { display:inline-block; margin-bottom:14px; font-family:var(--fd); font-size:.64rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; background:rgba(255,255,255,.2); color:#fff; padding:5px 11px; border-radius:99px; }
+@media (max-width: 880px){ .feat-grid{ grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px){ .feat-grid{ grid-template-columns: 1fr; } }
+
+/* ---------- Key features list ---------- */
+.kf-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin-top: 50px; }
+.kf { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; transition: border-color .3s, transform .3s var(--ease); }
+.kf:hover { border-color: var(--blue); transform: translateX(4px); }
+.kf .t { width: 26px; height: 26px; border-radius: 8px; background: var(--blue-50); color: var(--blue); display: grid; place-items: center; flex: none; margin-top: 1px; }
+.kf span { font-size: .96rem; color: var(--body); }
+@media (max-width: 760px){ .kf-grid{ grid-template-columns: 1fr; } }
+
+/* ---------- Responsibilities ---------- */
+.resp-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 0 40px; margin-top: 40px; }
+.resp { display: flex; gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.resp .n { font-family: var(--fd); font-size: 1rem; font-weight: 800; color: var(--blue); flex: none; width: 38px; }
+.resp h4 { font-family: var(--fd); font-size: 1.05rem; margin-bottom: 4px; }
+.resp p { font-size: .92rem; color: var(--muted); }
+@media (max-width: 760px){ .resp-grid{ grid-template-columns: 1fr; } }
+.note { margin-top: 30px; padding: 18px 22px; background: var(--gold-50); border: 1px solid #EAD79A; border-radius: 14px; font-size: .92rem; color: #6b5500; display:flex; gap:12px; align-items:flex-start; }
+.note svg { flex:none; margin-top:2px; color: var(--gold); }
+
+/* ---------- Process ---------- */
+.process { background: var(--cream); }
+.loop-wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: center; margin-top: 54px; }
+@media (max-width: 880px){ .loop-wrap{ grid-template-columns: 1fr; gap: 36px; } }
+.loop-svg { width: 100%; max-width: 350px; margin: 0 auto; display: block; }
+.dt-steps { display: flex; flex-direction: column; gap: 14px; }
+.dt { display: flex; gap: 16px; align-items: flex-start; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.dt .num { width: 34px; height: 34px; border-radius: 10px; background: var(--blue-50); color: var(--blue); font-family: var(--fd); font-weight: 800; display: grid; place-items: center; flex: none; }
+.dt h4 { font-family: var(--fd); font-size: 1.02rem; margin-bottom: 3px; }
+.dt p { font-size: .88rem; color: var(--muted); }
+
+/* ---------- Design System ---------- */
+.ds-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 30px; margin-top: 50px; }
+@media (max-width: 880px){ .ds-grid{ grid-template-columns: 1fr; } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; }
+.panel h3 { font-family: var(--fd); font-size: 1.15rem; margin-bottom: 4px; }
+.panel .hint { font-size: .85rem; color: var(--faint); margin-bottom: 24px; }
+.swatches { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+.sw { border-radius: 13px; overflow: hidden; border: 1px solid var(--line); }
+.sw .chiprow { height: 70px; }
+.sw .meta { padding: 10px 12px; }
+.sw .meta b { font-family: var(--fd); font-size: .8rem; display: block; color: var(--ink); }
+.sw .meta span { font-size: .72rem; color: var(--faint); font-variant-numeric: tabular-nums; }
+@media (max-width: 520px){ .swatches{ grid-template-columns: repeat(2,1fr);} }
+.type-spec { border-top: 1px solid var(--line); margin-top: 8px; }
+.type-row { padding: 18px 0; border-bottom: 1px solid var(--line-2); display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
+.type-row .lab { font-family: var(--fd); font-size: .74rem; color: var(--faint); text-transform: uppercase; letter-spacing: .08em; flex: none; }
+.font-disp { font-family: var(--font); font-size: 2.6rem; font-weight: 900; letter-spacing: -.03em; line-height: 1; color: var(--ink); }
+.font-h { font-family: var(--font); font-size: 1.5rem; font-weight: 800; color: var(--ink); }
+.font-body { font-family: var(--font); font-size: 1rem; font-weight: 500; color: var(--body); }
+.font-cap { font-family: var(--font); font-size: .85rem; font-weight: 700; color: var(--muted); }
+.fontname { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 10px 16px; background: var(--blue-50); color: var(--blue); border-radius: 12px; font-family: var(--fd); font-weight: 700; font-size: .9rem; }
+
+/* ============================================================
+   PHONE MOCKUPS
+   ============================================================ */
+.screens { background: linear-gradient(180deg, #071233, #0a1838); color: #fff; overflow: hidden; }
+.screens .eyebrow { color: #8fb6ff; } .screens .eyebrow::before { background: #8fb6ff; }
+.screens .section-title { color: #fff; } .screens .lede { color: rgba(255,255,255,.62); }
+.phones { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; margin-top: 60px; }
+.phone-col { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.phone-cap { font-size: .9rem; color: rgba(255,255,255,.55); max-width: 230px; text-align: center; }
+.phone-cap b { font-family: var(--fd); color: #fff; display: block; font-size: 1rem; margin-bottom: 2px; }
+
+.phone { width: 266px; height: 558px; border-radius: 42px; flex: none; background: #0b0d12; padding: 10px; box-shadow: 0 50px 90px -30px rgba(0,0,0,.7), 0 0 0 2px rgba(255,255,255,.06); position: relative; }
+.phone .screen { width: 100%; height: 100%; border-radius: 33px; overflow: hidden; background: var(--bg); position: relative; display: flex; flex-direction: column; }
+.phone .notch { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 104px; height: 24px; background: #0b0d12; border-radius: 0 0 15px 15px; z-index: 20; }
+/* full-bleed screenshot inside frame */
+.phone .shot-fill { width: 100%; height: 100%; object-fit: cover; }
+.statusbar { display: flex; justify-content: space-between; align-items: center; padding: 13px 18px 6px; font-family: var(--fd); font-size: .7rem; font-weight: 700; color: var(--ink); }
+.statusbar.light { color: #fff; }
+.app { flex: 1; overflow: hidden; display: flex; flex-direction: column; text-align: left; color: var(--body); }
+.scr-top { display: flex; align-items: center; gap: 10px; padding: 6px 16px 12px; }
+.scr-top .nav-back { width: 30px; height: 30px; border-radius: 9px; background: var(--cream); display: grid; place-items: center; color: var(--ink); flex: none; }
+.scr-top b { font-family: var(--fd); font-size: .98rem; color: var(--ink); }
+.scr-top .sp { margin-left: auto; font-size: .66rem; font-weight: 700; color: var(--blue); }
+.btn-blue { font-family: var(--fd); background: var(--blue); color: #fff; font-weight: 700; font-size: .82rem; padding: 13px 22px; border-radius: 13px; border: none; box-shadow: 0 10px 22px -8px rgba(0,74,173,.6); }
+
+/* Onboarding */
+.onb { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 30px 22px 22px; background: radial-gradient(80% 50% at 50% 18%, var(--blue-50), transparent 70%); }
+.onb .biglogo { width: 86px; height: 86px; border-radius: 24px; display: grid; place-items: center; margin: 20px 0 6px; background: linear-gradient(135deg, var(--blue), var(--blue-600)); box-shadow: 0 16px 36px -10px rgba(0,74,173,.6); }
+.onb .biglogo svg { width: 46px; height: 46px; color: #fff; }
+.onb .wm { font-family: var(--fd); font-weight: 800; font-size: 1.4rem; letter-spacing: -.02em; color: var(--ink); margin-top: 12px; }
+.onb h3 { font-family: var(--fd); font-size: 1.25rem; color: var(--ink); margin-top: auto; line-height: 1.2; }
+.onb p { font-size: .76rem; color: var(--muted); margin-top: 10px; max-width: 30ch; }
+.onb .field { width: 100%; margin-top: 18px; display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 12px 14px; box-shadow: var(--shadow-sm); }
+.onb .field .cc { font-family: var(--fd); font-weight: 700; font-size: .8rem; color: var(--ink); padding-right: 8px; border-right: 1px solid var(--line); }
+.onb .field .ph { font-size: .8rem; color: var(--faint); }
+.onb .cta { width: 100%; margin-top: 12px; }
+.onb .terms { font-size: .58rem; color: var(--faint); margin-top: 12px; line-height: 1.5; }
+
+/* Incoming call (Call Intent hero) */
+.call { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 18px 20px 18px; color: #fff; text-align: center; position: relative;
+  background: radial-gradient(90% 60% at 50% 12%, #0a63d6, transparent 60%), linear-gradient(180deg, var(--blue-900), #061026); }
+.call .tagline { font-family: var(--fd); font-size: .6rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #9fc4ff; }
+.call .avatar { width: 86px; height: 86px; border-radius: 50%; margin: 12px 0 10px; background: linear-gradient(135deg,#3c507d,#0a63d6); display: grid; place-items: center; font-family: var(--fd); font-weight: 800; font-size: 2rem; color: #fff; box-shadow: 0 0 0 6px rgba(255,255,255,.08), 0 0 0 14px rgba(255,255,255,.04); }
+.call .who { font-family: var(--fd); font-size: 1.3rem; font-weight: 800; }
+.call .num { font-size: .72rem; color: rgba(255,255,255,.6); margin-top: 2px; }
+.call .verified { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; font-size: .58rem; font-weight: 700; color: #9fe6b6; background: rgba(30,167,80,.18); padding: 4px 10px; border-radius: 99px; }
+.call .intent { margin-top: 18px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); border-radius: 16px; padding: 14px 16px; backdrop-filter: blur(6px); width: 100%; }
+.call .intent .lab { font-size: .55rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #9fc4ff; display: flex; align-items: center; gap: 6px; }
+.call .intent .msg { font-size: .82rem; color: #fff; margin-top: 6px; line-height: 1.45; text-align: left; }
+.call .slide { margin-top: auto; width: 100%; }
+.call .slide .hint { font-size: .58rem; color: rgba(255,255,255,.55); margin-bottom: 10px; }
+.call .actions { display: flex; justify-content: space-between; align-items: center; }
+.call .actbtn { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+.call .actbtn.dec { background: var(--red); box-shadow: 0 10px 24px -6px rgba(214,19,19,.6); }
+.call .actbtn.acc { background: var(--green); box-shadow: 0 10px 24px -6px rgba(30,167,80,.6); }
+.call .actbtn small { position: absolute; }
+.call .actwrap { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.call .actwrap span { font-size: .58rem; color: rgba(255,255,255,.7); font-weight: 600; }
+
+/* Set Call Intent (compose) */
+.intent-c { flex: 1; display: flex; flex-direction: column; padding: 4px 16px 0; }
+.intent-c h5 { font-family: var(--fd); font-size: 1.05rem; color: var(--ink); margin: 8px 0 4px; }
+.intent-c .sub { font-size: .72rem; color: var(--muted); margin-bottom: 16px; }
+.reason { display: flex; align-items: center; gap: 10px; padding: 13px; border: 1px solid var(--line); border-radius: 13px; margin-bottom: 9px; font-size: .78rem; color: var(--ink); font-weight: 600; }
+.reason .rd { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line); flex: none; }
+.reason.sel { border-color: var(--blue); background: var(--blue-50); }
+.reason.sel .rd { border-color: var(--blue); background: var(--blue); box-shadow: inset 0 0 0 3px #fff; }
+.reason .ic { width: 30px; height: 30px; border-radius: 9px; background: var(--blue-50); color: var(--blue); display: grid; place-items: center; flex: none; }
+.intent-c .custom { margin-top: 4px; border: 1px dashed var(--line); border-radius: 13px; padding: 12px; font-size: .72rem; color: var(--faint); }
+.intent-c .cta { margin-top: auto; margin-bottom: 4px; }
+
+/* Caller ID */
+.cid { flex: 1; display: flex; flex-direction: column; }
+.cid .head { padding: 28px 18px 22px; text-align: center; background: linear-gradient(135deg, var(--blue), var(--blue-600)); color: #fff; border-radius: 0 0 24px 24px; }
+.cid .head .av { width: 70px; height: 70px; border-radius: 50%; margin: 0 auto 10px; background: rgba(255,255,255,.18); display: grid; place-items: center; font-family: var(--fd); font-weight: 800; font-size: 1.5rem; }
+.cid .head b { font-family: var(--fd); font-size: 1.1rem; display: block; }
+.cid .head .num { font-size: .72rem; opacity: .8; margin-top: 2px; }
+.cid .head .idby { display: inline-flex; align-items:center; gap:5px; margin-top: 8px; font-size: .58rem; font-weight: 700; background: rgba(255,255,255,.18); padding: 4px 10px; border-radius: 99px; }
+.cid .quick { display: flex; justify-content: space-around; padding: 16px; }
+.cid .quick .q { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: .58rem; color: var(--muted); font-weight: 600; }
+.cid .quick .q .b { width: 42px; height: 42px; border-radius: 13px; background: var(--blue-50); color: var(--blue); display: grid; place-items: center; }
+.cid .quick .q.danger .b { background: var(--red-50); color: var(--red); }
+.cid .info { padding: 0 16px; }
+.cid .info .row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line-2); }
+.cid .info .row .ic { width: 34px; height: 34px; border-radius: 10px; background: var(--cream); color: var(--muted); display: grid; place-items: center; flex: none; }
+.cid .info .row small { font-size: .58rem; color: var(--faint); display: block; }
+.cid .info .row b { font-family: var(--fd); font-size: .76rem; color: var(--ink); }
+
+/* Business profile */
+.biz { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.biz .cover { height: 92px; background: linear-gradient(120deg, var(--slate), var(--blue)); position: relative; }
+.biz .logo { width: 60px; height: 60px; border-radius: 16px; background: #fff; border: 3px solid #fff; position: absolute; left: 16px; bottom: -28px; display: grid; place-items: center; box-shadow: var(--shadow-sm); }
+.biz .logo .cg-mark { width: 100%; height: 100%; border-radius: 13px; }
+.biz .body { padding: 36px 16px 0; }
+.biz .body .nm { display: flex; align-items: center; gap: 6px; }
+.biz .body .nm b { font-family: var(--fd); font-size: 1.05rem; color: var(--ink); }
+.biz .body .nm .vf { color: var(--blue); display: inline-grid; place-items: center; }
+.biz .body .cat { font-size: .66rem; color: var(--muted); margin-top: 2px; }
+.biz .body .desc { font-size: .7rem; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+.biz .cta-row { display: flex; gap: 8px; margin-top: 14px; }
+.biz .cta-row .c { flex: 1; text-align: center; padding: 10px; border-radius: 11px; font-family: var(--fd); font-size: .72rem; font-weight: 700; }
+.biz .cta-row .c.primary { background: var(--blue); color: #fff; }
+.biz .cta-row .c.ghost { border: 1px solid var(--line); color: var(--ink); }
+.biz .listings { padding: 16px; }
+.biz .listings .hd { font-family: var(--fd); font-size: .68rem; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
+.biz .prod { display: flex; gap: 10px; }
+.biz .prod .p { flex: 1; border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+.biz .prod .p .thumb { height: 46px; border-radius: 8px; background: var(--blue-50); margin-bottom: 6px; display:grid; place-items:center; color:var(--blue); }
+.biz .prod .p b { font-family: var(--fd); font-size: .64rem; color: var(--ink); display: block; }
+.biz .prod .p small { font-size: .6rem; color: var(--blue); font-weight: 700; }
+
+/* Chat / messaging */
+.chat { flex: 1; display: flex; flex-direction: column; background: var(--cream); }
+.chat .bar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #fff; border-bottom: 1px solid var(--line); }
+.chat .bar .av { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg,#3c507d,#0a63d6); color: #fff; display: grid; place-items: center; font-family: var(--fd); font-weight: 800; font-size: .8rem; flex: none; }
+.chat .bar b { font-family: var(--fd); font-size: .82rem; color: var(--ink); display: block; }
+.chat .bar small { font-size: .56rem; color: var(--green); font-weight: 700; }
+.chat .thread { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+.bubble { max-width: 78%; padding: 9px 13px; border-radius: 16px; font-size: .74rem; line-height: 1.4; }
+.bubble.them { align-self: flex-start; background: #fff; border: 1px solid var(--line); color: var(--body); border-bottom-left-radius: 5px; }
+.bubble.me { align-self: flex-end; background: var(--blue); color: #fff; border-bottom-right-radius: 5px; }
+.bubble small { display:block; font-size:.52rem; opacity:.6; margin-top:3px; }
+.chat .compose { display: flex; gap: 8px; padding: 10px 14px; background: #fff; border-top: 1px solid var(--line); align-items: center; }
+.chat .compose .inp { flex: 1; background: var(--cream); border-radius: 99px; padding: 9px 14px; font-size: .72rem; color: var(--faint); }
+.chat .compose .send { width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; flex: none; }
+
+/* Call history */
+.hist { flex: 1; display: flex; flex-direction: column; }
+.hist .hrow { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-bottom: 1px solid var(--line-2); }
+.hist .hrow .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-family: var(--fd); font-weight: 800; font-size: .8rem; color: #fff; flex: none; }
+.hist .hrow .tx { flex: 1; }
+.hist .hrow .tx b { font-family: var(--fd); font-size: .78rem; color: var(--ink); display: block; }
+.hist .hrow .tx .dir { font-size: .58rem; display: flex; align-items: center; gap: 4px; margin-top: 1px; }
+.hist .hrow .tx .dir.in { color: var(--green); } .hist .hrow .tx .dir.out { color: var(--muted); } .hist .hrow .tx .dir.miss { color: var(--red); }
+.hist .hrow .t { font-size: .58rem; color: var(--faint); }
+
+/* bottom nav */
+.botnav { margin-top: auto; display: flex; justify-content: space-around; padding: 10px 8px 14px; border-top: 1px solid var(--line); background: #fff; }
+.botnav .it { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--faint); font-size: .54rem; font-weight: 600; font-family: var(--fd); }
+.botnav .it.on { color: var(--blue); }
+
+/* ---------- Feature spotlight ---------- */
+.spot { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 56px; }
+.spot.rev .spot-media { order: 2; }
+@media (max-width: 880px){ .spot{ grid-template-columns: 1fr; gap: 36px; } .spot.rev .spot-media{ order:0; } }
+.spot-media { border-radius: var(--radius); padding: 50px; display: grid; place-items: center; min-height: 300px; background: radial-gradient(100% 100% at 50% 0%, var(--blue-50), transparent 65%), var(--cream); border: 1px solid var(--line); }
+.spot-media .big-glyph { width: 140px; height: 140px; color: var(--blue); }
+.spot h3 { font-family: var(--fd); font-size: clamp(1.4rem,2.6vw,2rem); margin-bottom: 14px; }
+.spot p { color: var(--muted); font-size: 1rem; }
+.ticks { margin-top: 22px; display: flex; flex-direction: column; gap: 12px; }
+.tick { display: flex; gap: 12px; align-items: flex-start; font-size: .95rem; color: var(--body); }
+.tick .t { width: 24px; height: 24px; border-radius: 8px; background: var(--green-50); color: var(--green); display: grid; place-items: center; flex: none; margin-top: 1px; }
+
+/* ---------- Roadmap ---------- */
+.road2 { display: flex; gap: 0; margin-top: 54px; position: relative; }
+.road2::before { content:""; position: absolute; top: 27px; left: 8%; right: 8%; height: 2px; background: linear-gradient(90deg, var(--blue), var(--green)); opacity: .3; }
+.rstep { flex: 1; text-align: center; padding: 0 14px; position: relative; }
+.rstep .num { width: 56px; height: 56px; border-radius: 50%; background: #fff; border: 2px solid var(--line); display: grid; place-items: center; margin: 0 auto 20px; font-family: var(--fd); font-weight: 800; color: var(--blue); position: relative; z-index: 2; box-shadow: var(--shadow-sm); }
+.rstep.on .num { background: var(--blue); color: #fff; border-color: var(--blue); }
+.rstep h4 { font-family: var(--fd); font-size: 1rem; margin-bottom: 6px; }
+.rstep p { font-size: .82rem; color: var(--muted); }
+.rstep .when { font-family: var(--fd); font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-bottom: 4px; display: block; }
+@media (max-width: 760px){ .road2{ flex-direction: column; gap: 24px; } .road2::before{ display:none; } .rstep{ text-align:left; display:flex; gap:18px; padding:0;} .rstep .num{ margin:0; flex:none;} }
+
+/* ---------- Outcome ---------- */
+.outcome { background: var(--cream); }
+.outcome-card { background: radial-gradient(120% 100% at 80% 0%, var(--blue-50), transparent 60%), var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 48px; text-align: center; }
+.outcome-card .big { font-family: var(--fd); font-size: clamp(1.5rem,3vw,2.2rem); font-weight: 800; color: var(--ink); max-width: 26ch; margin: 0 auto; line-height: 1.25; }
+.outcome-card .big em { color: var(--blue); font-style: normal; }
+
+/* ---------- Footer ---------- */
+.foot { background: linear-gradient(135deg, var(--blue-900), var(--blue)); color: #fff; padding: 90px 0 50px; text-align: center; }
+.foot h2 { color: #fff; font-size: clamp(1.8rem, 4vw, 2.8rem); }
+.foot p { color: rgba(255,255,255,.78); max-width: 50ch; margin: 18px auto 0; }
+.foot .credit { margin-top: 54px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.16); display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; font-size: .85rem; color: rgba(255,255,255,.7); }
+.foot .credit b { color: #fff; }
+
+/* ---------- Download PDF ---------- */
+.dl-pdf { position: fixed; bottom: 26px; right: 26px; z-index: 200; display: inline-flex; align-items: center; gap: 9px; background: var(--blue); color: #fff; font-family: var(--fd); font-weight: 700; font-size: .9rem; padding: 13px 20px; border-radius: 99px; border: none; cursor: pointer; box-shadow: 0 16px 34px -10px rgba(0,48,107,.65); transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.dl-pdf:hover { transform: translateY(-2px); box-shadow: 0 22px 44px -12px rgba(0,48,107,.7); }
+.dl-pdf svg { width: 17px; height: 17px; }
+@media (max-width: 560px){ .dl-pdf{ bottom: 16px; right: 16px; padding: 12px 16px; font-size: .82rem; } }
+
+/* ============================================================ PRINT ============================================================ */
+@media print {
+  @page { size: A4; margin: 11mm 9mm; }
+  html { scroll-behavior: auto; } body { background: #fff; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .nav, .scroll-cue, .dl-pdf { display: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  section { padding: 26px 0 !important; }
+  .hero { min-height: 0 !important; height: 480px; page-break-after: always; }
+  .feat, .pain, .kf, .panel, .resp, .rstep, .spot, .callout, .stat, .dt, .phone-col, .outcome-card { page-break-inside: avoid; }
+  .phones { gap: 16px !important; margin-top: 26px !important; }
+  .section-title { page-break-after: avoid; } .foot { page-break-inside: avoid; }
+}
+body.printmode .nav, body.printmode .scroll-cue, body.printmode .dl-pdf { display: none !important; }
+body.printmode .reveal { opacity: 1 !important; transform: none !important; }
+
+/* ---------- reveal ---------- */
+.reveal { opacity: 0; transform: translateY(34px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+.reveal.d1 { transition-delay: .08s; } .reveal.d2 { transition-delay: .16s; } .reveal.d3 { transition-delay: .24s; } .reveal.d4 { transition-delay: .32s; }
+@media (prefers-reduced-motion: reduce){ .reveal{ opacity:1; transform:none; transition:none;} html{scroll-behavior:auto;} }
+
+</style>
+</head>
+<body>
+
+<!-- logo glyph -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cgGlyph" viewBox="0 0 24 24">
+    <path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1 .33 2.06.5 3.1.5a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.6a1 1 0 0 1 1 1c0 1.05.17 2.1.5 3.1a1 1 0 0 1-.24 1z" fill="currentColor"/>
+    <circle cx="18.5" cy="5.5" r="3" fill="#1EA750"/>
+  </symbol>
+</svg>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#top" class="brand"><span class="cg-mark"><svg><use href="#cgGlyph"/></svg></span> Call<b>Exa</b></a>
+  <div class="nav-links" id="navlinks">
+    <a href="#overview">Overview</a>
+    <a href="#problem">Problem</a>
+    <a href="#solution">Solution</a>
+    <a href="#process">Process</a>
+    <a href="#system">Design</a>
+    <a href="#screens">Screens</a>
+    <a href="#roadmap">Vision</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero__inner">
+    <div>
+      <div class="kicker"><span class="dot"></span> Product · UX Case Study</div>
+      <h1>Know <span class="accent">why</span> before you answer.</h1>
+      <p class="sub">CallExa is a smart calling platform that shows the reason for a call before you pick up — turning unknown numbers into trusted, context-rich conversations.</p>
+      <div class="meta-row">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.08 4.18 2 2 0 015 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg> Smart Calling</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8z"/></svg> Business Comms</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> 2024</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> PM &amp; UX Designer</span>
+      </div>
+    </div>
+    <div class="hero__phone">
+      <div class="tile" style="min-height:380px; background:radial-gradient(120% 100% at 80% 0%, rgba(255,255,255,.14), transparent 60%), rgba(255,255,255,.06); border-color:rgba(255,255,255,.16);">
+        <div style="width:100%; max-width:280px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#3c507d,#0a63d6);display:grid;place-items:center;font-family:var(--fd);font-weight:800;color:#fff;font-size:1.3rem;">M</div>
+            <div><div style="font-family:var(--fd);font-weight:800;color:#fff;font-size:1.1rem;">Maya Sharma</div><div style="font-size:.72rem;color:rgba(255,255,255,.6);">Incoming call · CallExa</div></div>
+          </div>
+          <div style="margin-top:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:13px 15px;backdrop-filter:blur(6px);">
+            <div style="font-size:.56rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9fc4ff;display:flex;align-items:center;gap:6px;">⚡ Call intent</div>
+            <div style="font-size:.85rem;color:#fff;margin-top:6px;line-height:1.45;">"Hi! Calling about your order — it's ready for pickup."</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:18px;padding:0 18px;">
+            <div style="width:50px;height:50px;border-radius:50%;background:#D61313;display:grid;place-items:center;box-shadow:0 10px 24px -6px rgba(214,19,19,.6);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M16 8l-8 8M8 8l8 8"/></svg></div>
+            <div style="width:50px;height:50px;border-radius:50%;background:#1EA750;display:grid;place-items:center;box-shadow:0 10px 24px -6px rgba(30,167,80,.6);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.08 4.18 2 2 0 015 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll<div class="line"></div></div>
+</header>
+
+<!-- STATS -->
+<section class="stats" style="padding:66px 0;">
+  <div class="wrap">
+    <div class="grid">
+      <div class="stat reveal"><div class="num">Call Intent</div><div class="lab">Context delivered before the call connects</div></div>
+      <div class="stat reveal d1"><div class="num">SMS</div><div class="lab">Fallback reaches non-CallExa users too</div></div>
+      <div class="stat reveal d2"><div class="num">Verified</div><div class="lab">Business profiles that customers can trust</div></div>
+      <div class="stat reveal d3"><div class="num">1 platform</div><div class="lab">Calling, messaging &amp; commerce, together</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="wrap">
+    <div class="split">
+      <div class="section-head reveal">
+        <span class="eyebrow">The Project</span>
+        <h2 class="section-title">Context before connection</h2>
+        <p class="lede">CallExa pairs trusted caller identification with modern messaging, and adds one defining idea: a short note that explains why you're calling before the recipient answers.</p>
+        <p style="margin-top:22px; color:var(--body);">By giving context upfront, CallExa lifts pickup rates, makes communication more efficient, and builds better connections between businesses and customers. The long-term vision grows it into a full communication and commerce ecosystem with marketplace and business discovery built in.</p>
+      </div>
+      <div class="col-media reveal d2">
+        <div class="tile">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 5h16a2 2 0 012 2v8a2 2 0 01-2 2H9l-5 4V7a2 2 0 012-2z"/><path d="M8 10h8M8 13h5"/></svg>
+          <div class="badge">
+            <span class="ic" style="background:var(--green-50); color:var(--green);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <div><b>Higher pickup rates</b><small>People answer when they know why</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHERE WE STARTED -->
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div class="split reverse">
+      <div class="col-media reveal">
+        <div class="tile">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.08 4.18 2 2 0 015 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/><line x1="2" y1="2" x2="22" y2="22" stroke-width="1.3"/></svg>
+          <div class="badge">
+            <span class="ic" style="background:var(--red-50); color:var(--red);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></span>
+            <div><b>Unknown = ignored</b><small>Spam killed trust in phone calls</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="section-head reveal d2">
+        <span class="eyebrow">Where We Started</span>
+        <h2 class="section-title">Nobody answers unknown numbers</h2>
+        <p class="lede">The client saw a growing problem: people increasingly ignore calls from unknown numbers because of spam, scams, and unsolicited marketing.</p>
+        <p style="margin-top:22px; color:var(--body);">That hurts businesses most — they rely on outbound calls to reach customers, generate leads, and provide support. The vision was to combine trusted caller ID, messaging, and business communication into one ecosystem, eventually a one-stop platform with marketplace capabilities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin-bottom:36px;">
+      <span class="eyebrow">Problem Statement</span>
+      <h2 class="section-title">Lost before "hello"</h2>
+    </div>
+    <div class="callout reveal d1">
+      <p class="q">Businesses and professionals struggle with low pickup rates because people hesitate to answer unfamiliar numbers. Valuable opportunities, customer interactions, and conversions are lost before the conversation even begins.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain reveal">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/><line x1="2" y1="2" x2="22" y2="22"/></svg></div>
+        <h4>Unanswered calls</h4>
+        <p>An unknown number rings out — the default assumption is spam.</p>
+      </div>
+      <div class="pain reveal d1">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 5v6c0 5-4 8-9 9-5-1-9-4-9-9V7z"/><line x1="9" y1="12" x2="15" y2="12"/></svg></div>
+        <h4>Eroded trust</h4>
+        <p>Years of scam and marketing calls trained people to ignore the phone.</p>
+      </div>
+      <div class="pain reveal d2">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M19 9l-5 5-4-4-3 3"/></svg></div>
+        <h4>Missed conversions</h4>
+        <p>Every ignored call is a lead, sale, or support moment quietly lost.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution" style="background:var(--cream);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Solution &amp; Opportunities</span>
+      <h2 class="section-title">Tell them why you're calling</h2>
+      <p class="lede">CallExa's Call Intent feature lets callers add context before the call connects — building transparency and trust, and lifting pickup rates.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat hl reveal">
+        <span class="tagpill">Signature feature</span>
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg></div>
+        <h3>Call Intent</h3>
+        <p>Pick a predefined reason or write a custom note that appears on the recipient's screen before they answer.</p>
+      </div>
+      <div class="feat reveal d1">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+        <h3>SMS fallback</h3>
+        <p>If the recipient isn't on CallExa, the intent is delivered as an SMS just before the call.</p>
+      </div>
+      <div class="feat reveal d2">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></div>
+        <h3>Smart caller ID</h3>
+        <p>Identify who's calling, flag spam, and manage contacts with confidence.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M12 2l8 4v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg></div>
+        <h3>Verified businesses</h3>
+        <p>Authenticated business profiles customers can recognize and trust at a glance.</p>
+      </div>
+      <div class="feat reveal d1">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8z"/></svg></div>
+        <h3>In-app messaging</h3>
+        <p>Keep the conversation going with built-in chat between people and businesses.</p>
+      </div>
+      <div class="feat reveal d2">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l2 12h11l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg></div>
+        <h3>Built for commerce</h3>
+        <p>Product listings and a scalable base ready for future marketplace integration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESPONSIBILITIES -->
+<section id="role">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">My Responsibilities</span>
+      <h2 class="section-title">Product Manager &amp; UX Designer</h2>
+      <p class="lede">I owned both the product direction and the experience — turning business goals into user flows, high-fidelity designs, and interactive prototypes.</p>
+    </div>
+    <div class="resp-grid">
+      <div class="resp reveal"><span class="n">01</span><div><h4>Product vision &amp; requirements</h4><p>Defined what CallExa should be and the requirements to get there.</p></div></div>
+      <div class="resp reveal d1"><span class="n">02</span><div><h4>Stakeholder discussions</h4><p>Worked closely with the client to align on goals and direction.</p></div></div>
+      <div class="resp reveal"><span class="n">03</span><div><h4>Feature prioritization</h4><p>Sequenced the roadmap around the core Call Intent value.</p></div></div>
+      <div class="resp reveal d1"><span class="n">04</span><div><h4>User flows</h4><p>Designed the end-to-end journeys across calling, messaging, and business.</p></div></div>
+      <div class="resp reveal"><span class="n">05</span><div><h4>Interface design</h4><p>Created user-centered, high-fidelity UI with usability and scale in mind.</p></div></div>
+      <div class="resp reveal d1"><span class="n">06</span><div><h4>Prototyping</h4><p>Built interactive prototypes that validated the concept with stakeholders.</p></div></div>
+    </div>
+    <div class="note reveal">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16h.01"/></svg>
+      <span>I exited the project at roughly 70% completion, having delivered the product strategy, UX framework, high-fidelity designs, and interactive prototypes. The client responded positively and highly appreciated the design direction and overall experience.</span>
+    </div>
+  </div>
+</section>
+
+<!-- KEY FEATURES -->
+<section id="features" style="background:var(--cream);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Key Features</span>
+      <h2 class="section-title">What the product delivers</h2>
+    </div>
+    <div class="kf-grid">
+      <div class="kf reveal"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><span>Smart caller identification and contact management</span></div>
+      <div class="kf reveal d1"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><span>Call Intent with predefined and custom call-purpose messages</span></div>
+      <div class="kf reveal"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><span>SMS fallback for recipients without the app</span></div>
+      <div class="kf reveal d1"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><span>In-app messaging and communication</span></div>
+      <div class="kf reveal"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><span>Verified business profiles and authentication</span></div>
+      <div class="kf reveal d1"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><span>Product and service listings for businesses</span></div>
+      <div class="kf reveal"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><span>Business-to-customer communication tools</span></div>
+      <div class="kf reveal d1"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><span>Call history and interaction tracking</span></div>
+      <div class="kf reveal"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><span>Contact discovery and caller information</span></div>
+      <div class="kf reveal d1"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><span>Scalable architecture ready for marketplace functionality</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Design Process</span>
+      <h2 class="section-title">Design Thinking, meet Lean UX</h2>
+      <p class="lede">We researched why people avoid unknown calls, mapped empathy and stakeholder needs, then used Lean UX to validate and refine fast — until Call Intent emerged as the core idea.</p>
+    </div>
+    <div class="loop-wrap">
+      <div class="reveal d1">
+        <svg class="loop-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="120" cy="120" r="86" stroke="#E9E9E9" stroke-width="2"/>
+          <path d="M120 34 A86 86 0 0 1 194 162" stroke="#004AAD" stroke-width="4" stroke-linecap="round"/>
+          <path d="M194 162 A86 86 0 0 1 46 162" stroke="#0575E6" stroke-width="4" stroke-linecap="round"/>
+          <path d="M46 162 A86 86 0 0 1 120 34" stroke="#3C507D" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="120" cy="34" r="7" fill="#004AAD"/>
+          <circle cx="194" cy="162" r="7" fill="#0575E6"/>
+          <circle cx="46" cy="162" r="7" fill="#3C507D"/>
+          <text x="120" y="22" fill="#112250" font-family="Manrope" font-weight="800" font-size="13" text-anchor="middle">Build</text>
+          <text x="206" y="170" fill="#112250" font-family="Manrope" font-weight="800" font-size="13" text-anchor="middle">Measure</text>
+          <text x="34" y="170" fill="#112250" font-family="Manrope" font-weight="800" font-size="13" text-anchor="middle">Learn</text>
+          <text x="120" y="116" fill="#004AAD" font-family="Manrope" font-weight="800" font-size="15" text-anchor="middle">LEAN UX</text>
+          <text x="120" y="136" fill="#757575" font-family="Nunito" font-size="10" text-anchor="middle">validate fast</text>
+        </svg>
+      </div>
+      <div class="dt-steps">
+        <div class="dt reveal"><span class="num">1</span><div><h4>Empathize &amp; research</h4><p>Studied communication behavior and why users avoid unknown calls.</p></div></div>
+        <div class="dt reveal d1"><span class="num">2</span><div><h4>Define</h4><p>Empathy maps and stakeholder workshops framed the trust problem.</p></div></div>
+        <div class="dt reveal d2"><span class="num">3</span><div><h4>Ideate &amp; validate</h4><p>Rapid ideation and Lean UX validation surfaced Call Intent as the core idea.</p></div></div>
+        <div class="dt reveal d3"><span class="num">4</span><div><h4>Refine</h4><p>Continuous feedback sharpened the flows into a unique value proposition.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN SYSTEM -->
+<section id="system">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Design System</span>
+      <h2 class="section-title">Trustworthy, friendly, clear</h2>
+      <p class="lede">A confident blue signals trust and security; green and red carry the universal language of answer and decline. Nunito keeps the interface warm and easy to read.</p>
+    </div>
+    <div class="ds-grid">
+      <div class="panel reveal">
+        <h3>Color</h3>
+        <p class="hint">Core palette recovered from the design file</p>
+        <div class="swatches">
+          <div class="sw"><div class="chiprow" style="background:#004AAD"></div><div class="meta"><b>Primary</b><span>#004AAD</span></div></div>
+          <div class="sw"><div class="chiprow" style="background:#0575E6"></div><div class="meta"><b>Primary Bright</b><span>#0575E6</span></div></div>
+          <div class="sw"><div class="chiprow" style="background:#3C507D"></div><div class="meta"><b>Secondary</b><span>#3C507D</span></div></div>
+          <div class="sw"><div class="chiprow" style="background:#1EA750"></div><div class="meta"><b>Answer</b><span>#1EA750</span></div></div>
+          <div class="sw"><div class="chiprow" style="background:#D61313"></div><div class="meta"><b>Decline</b><span>#D61313</span></div></div>
+          <div class="sw"><div class="chiprow" style="background:#112250"></div><div class="meta"><b>Text</b><span>#112250</span></div></div>
+          <div class="sw"><div class="chiprow" style="background:#FDFDFD; box-shadow:inset 0 0 0 1px #E9E9E9"></div><div class="meta"><b>Background</b><span>#FDFDFD</span></div></div>
+          <div class="sw"><div class="chiprow" style="background:#E9E9E9"></div><div class="meta"><b>Stroke</b><span>#E9E9E9</span></div></div>
+        </div>
+        <p style="font-size:.82rem; color:var(--muted); margin-top:18px;">Green and red aren't decoration here — they're the muscle memory of every phone call, used precisely for answer and decline.</p>
+      </div>
+      <div class="panel reveal d2">
+        <h3>Typography</h3>
+        <p class="hint">Nunito for UI, Manrope for headings</p>
+        <div class="type-spec">
+          <div class="type-row"><div class="font-disp">Aa</div><span class="lab">Display / 900</span></div>
+          <div class="type-row"><div class="font-h">Why are you calling?</div><span class="lab">Heading / 800</span></div>
+          <div class="type-row"><div class="font-body">Add a reason so they know it's worth answering.</div><span class="lab">Body / 500</span></div>
+          <div class="type-row" style="border-bottom:none;"><div class="font-cap">CALL INTENT · VERIFIED · CONTACTS</div><span class="lab">Caption / 700</span></div>
+        </div>
+        <span class="fontname"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg> Nunito</span>
+        <span class="fontname" style="background:var(--cream); color:var(--muted);">+ Manrope (headings)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENS -->
+<section id="screens" class="screens">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Product</span>
+      <h2 class="section-title">The experience, screen by screen</h2>
+      <p class="lede">Key flows from the design — onboarding, the signature Call Intent incoming-call screen, setting your reason, caller ID, verified business profiles, and messaging.</p>
+    </div>
+    <div class="phones">
+
+      <!-- ONBOARDING -->
+      <div class="phone-col reveal">
+        <div class="phone"><div class="notch"></div><div class="screen">
+          <div class="statusbar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="app"><div class="onb">
+            <div class="biglogo"><svg><use href="#cgGlyph"/></svg></div>
+            <div class="wm">Call<span style="color:var(--blue)">Exa</span></div>
+            <h3>Get started<br>with CallExa</h3>
+            <p>Enter your mobile number to create your account.</p>
+            <div class="field"><span class="cc">🇳🇵 +977</span><span class="ph">98XXXXXXXX</span></div>
+            <button class="btn-blue cta">Continue</button>
+            <p class="terms">By continuing, you agree to our Terms of Service. Your number is only used for secure login.</p>
+          </div></div>
+        </div></div>
+        <div class="phone-cap"><b>Onboarding</b>Fast, phone-number sign-up with a clear promise.</div>
+      </div>
+
+      <!-- INCOMING CALL (Call Intent) -->
+      <div class="phone-col reveal d1">
+        <div class="phone"><div class="notch"></div><div class="screen">
+          <div class="statusbar light"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="app"><div class="call">
+            <div class="tagline">Incoming call · Identified by CallExa</div>
+            <div class="avatar">M</div>
+            <div class="who">Maya Sharma</div>
+            <div class="num">+977 98XX-XXX210</div>
+            <div class="verified"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 4v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg> Verified contact</div>
+            <div class="intent">
+              <div class="lab"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg> Call intent</div>
+              <div class="msg">"Hi! Calling about your order — it's ready for pickup whenever you're free."</div>
+            </div>
+            <div class="slide">
+              <div class="hint">Slide left to decline &middot; right to answer</div>
+              <div class="actions">
+                <div class="actwrap"><div class="actbtn dec"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M16 8l-8 8M8 8l8 8"/></svg></div><span>Decline</span></div>
+                <div class="actwrap"><div class="actbtn acc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.08 4.18 2 2 0 015 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></div><span>Answer</span></div>
+              </div>
+            </div>
+          </div></div>
+        </div></div>
+        <div class="phone-cap"><b>Call Intent · the signature</b>The reason shows before you decide to answer.</div>
+      </div>
+
+      <!-- SET CALL INTENT -->
+      <div class="phone-col reveal d2">
+        <div class="phone"><div class="notch"></div><div class="screen">
+          <div class="statusbar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="app"><div class="intent-c">
+            <div class="scr-top" style="padding-left:0;"><b>Why are you calling?</b></div>
+            <div class="sub">Add context so they know it's worth answering.</div>
+            <div class="reason sel"><span class="rd"></span><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></span> Following up on our chat</div>
+            <div class="reason"><span class="rd"></span><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span> Quick question</div>
+            <div class="reason"><span class="rd"></span><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v14H7l-4 4z"/></svg></span> About your order</div>
+            <div class="reason"><span class="rd"></span><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6m0 8v6M2 12h6m8 0h6"/></svg></span> Urgent matter</div>
+            <div class="custom">＋ Enter a custom reason…</div>
+            <button class="btn-blue cta">Call with intent</button>
+          </div></div>
+        </div></div>
+        <div class="phone-cap"><b>Set your intent</b>Pick a preset reason or write your own.</div>
+      </div>
+
+      <!-- CALLER ID -->
+      <div class="phone-col reveal">
+        <div class="phone"><div class="notch"></div><div class="screen">
+          <div class="app"><div class="cid">
+            <div class="head">
+              <div class="av">R</div>
+              <b>Ramesh Traders</b>
+              <div class="num">+977 01-555-0192</div>
+              <div class="idby"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 4v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg> Identified by CallExa</div>
+            </div>
+            <div class="quick">
+              <div class="q"><span class="b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.08 4.18 2 2 0 015 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></span>Call</div>
+              <div class="q"><span class="b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16a2 2 0 012 2v8a2 2 0 01-2 2H9l-5 4V7a2 2 0 012-2z"/></svg></span>Message</div>
+              <div class="q"><span class="b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>Save</div>
+              <div class="q danger"><span class="b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M5 5l14 14"/></svg></span>Block</div>
+            </div>
+            <div class="info">
+              <div class="row"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/></svg></span><div><small>Category</small><b>Retail &amp; Trading</b></div></div>
+              <div class="row"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><small>Location</small><b>Gwarko, Lalitpur</b></div></div>
+              <div class="row"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.5L5.7 21l2.3-7-6-4.6h7.6z"/></svg></span><div><small>Trust</small><b>Verified business</b></div></div>
+            </div>
+          </div></div>
+        </div></div>
+        <div class="phone-cap"><b>Caller ID</b>Know who's calling, save or block in a tap.</div>
+      </div>
+
+      <!-- BUSINESS PROFILE -->
+      <div class="phone-col reveal d1">
+        <div class="phone"><div class="notch"></div><div class="screen">
+          <div class="app"><div class="biz">
+            <div class="cover"><div class="logo"><span class="cg-mark"><svg><use href="#cgGlyph"/></svg></span></div></div>
+            <div class="body">
+              <div class="nm"><b>Ramesh Traders</b><span class="vf"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 4v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg></span></div>
+              <div class="cat">Retail &amp; Trading · Gwarko, Lalitpur</div>
+              <div class="desc">Wholesale and retail electronics. Call ahead to check stock — we'll tell you why we're ringing.</div>
+              <div class="cta-row">
+                <div class="c primary">Call</div>
+                <div class="c ghost">Message</div>
+              </div>
+            </div>
+            <div class="listings">
+              <div class="hd">Products &amp; Services</div>
+              <div class="prod">
+                <div class="p"><div class="thumb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 18h6"/></svg></div><b>Smartphones</b><small>From Rs 18,000</small></div>
+                <div class="p"><div class="thumb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v12H4z"/><path d="M2 20h20"/></svg></div><b>Laptops</b><small>From Rs 55,000</small></div>
+              </div>
+            </div>
+          </div></div>
+        </div></div>
+        <div class="phone-cap"><b>Verified business</b>A trusted profile with listings and direct contact.</div>
+      </div>
+
+      <!-- MESSAGING -->
+      <div class="phone-col reveal d2">
+        <div class="phone"><div class="notch"></div><div class="screen">
+          <div class="statusbar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="app"><div class="chat">
+            <div class="bar"><span class="av">M</span><div><b>Maya Sharma</b><small>● Active now</small></div></div>
+            <div class="thread">
+              <div class="bubble them">Hi! Your order is ready for pickup. <small>10:02</small></div>
+              <div class="bubble me">Great, thanks for the heads up! <small>10:03</small></div>
+              <div class="bubble them">No rush — we're open till 7pm today. <small>10:03</small></div>
+              <div class="bubble me">I'll swing by around 5. <small>10:04</small></div>
+            </div>
+            <div class="compose"><span class="inp">Type a message…</span><span class="send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></span></div>
+          </div></div>
+        </div></div>
+        <div class="phone-cap"><b>Messaging</b>Keep talking after the call, in one place.</div>
+      </div>
+
+    </div>
+    <p style="text-align:center; color:rgba(255,255,255,.4); font-size:.82rem; margin-top:40px;">Screens recreated from the design system · ready to swap with final UI exports</p>
+  </div>
+</section>
+
+<!-- FEATURE SPOTLIGHT -->
+<section id="spotlight">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Feature Deep-Dive</span>
+      <h2 class="section-title">The idea that changes the call</h2>
+    </div>
+
+    <div class="spot">
+      <div class="spot-media reveal">
+        <svg class="big-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg>
+      </div>
+      <div class="reveal d1">
+        <h3>Call Intent, for everyone</h3>
+        <p>When you call another CallExa user, your reason appears on their screen before they answer. When they're not on CallExa yet, the same context arrives as an SMS just before the call — so no one is left guessing.</p>
+        <div class="ticks">
+          <div class="tick"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> Predefined reasons or a custom note</div>
+          <div class="tick"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> Shown in-app, or sent as SMS fallback</div>
+          <div class="tick"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> Transparency that lifts pickup rates</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot rev">
+      <div class="spot-media reveal">
+        <svg class="big-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2l8 4v6c0 5.5-4 8.5-8 9.5C8 20.5 4 17.5 4 12V6z"/><path d="M9 12l2 2 4-4" stroke-width="1.6"/></svg>
+      </div>
+      <div class="reveal d1">
+        <h3>Business, verified</h3>
+        <p>Companies create authenticated profiles, show products and services, and talk to customers directly — with the architecture in place to grow into a marketplace.</p>
+        <div class="ticks">
+          <div class="tick"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> Verified, recognizable business identity</div>
+          <div class="tick"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> Product listings and direct customer chat</div>
+          <div class="tick"><span class="t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> Built to scale toward commerce</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION / ROADMAP -->
+<section id="roadmap" style="background:var(--cream);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Vision</span>
+      <h2 class="section-title">From calls to a commerce ecosystem</h2>
+      <p class="lede">CallExa was designed as the first step toward a one-stop communication and commerce platform.</p>
+    </div>
+    <div class="road2">
+      <div class="rstep on reveal"><div class="num">1</div><span class="when">Foundation</span><h4>Trusted calling</h4><p>Caller ID and Call Intent rebuild trust in the phone call.</p></div>
+      <div class="rstep reveal d1"><div class="num">2</div><span class="when">Next</span><h4>Business comms</h4><p>Verified profiles, messaging, and customer tools for businesses.</p></div>
+      <div class="rstep reveal d2"><div class="num">3</div><span class="when">Then</span><h4>Discovery</h4><p>Business discovery so customers find and reach the right people.</p></div>
+      <div class="rstep reveal d3"><div class="num">4</div><span class="when">Vision</span><h4>Marketplace</h4><p>A full communication and commerce ecosystem in one app.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOME -->
+<section class="outcome">
+  <div class="wrap">
+    <div class="section-head reveal" style="text-align:center; margin:0 auto 36px;">
+      <span class="eyebrow" style="justify-content:center;">Outcome</span>
+      <h2 class="section-title">A validated concept, strong approval</h2>
+    </div>
+    <div class="outcome-card reveal d1">
+      <p class="big">CallExa turned a everyday communication frustration into an opportunity for transparent, effective interactions. Though development was still in progress at my exit, the designs and prototypes <em>validated the concept and earned strong stakeholder approval</em>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <h2>Context before connection.</h2>
+    <p>A smarter way to call — where people know why you're reaching out, and businesses earn back trust on every ring.</p>
+    <div class="credit">
+      <span>Product Management &amp; UX Case Study</span>
+      <span>CallExa · Smart Calling &amp; Business Communication</span>
+    </div>
+  </div>
+</footer>
+
+<!-- DOWNLOAD PDF -->
+<button class="dl-pdf" id="dlpdf" title="Save this case study as a PDF">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+  Download PDF
+</button>
+
+<script>
+  if (new URLSearchParams(location.search).has('print')) {
+    document.documentElement.classList.add('printmode');
+    document.body && document.body.classList.add('printmode');
+  }
+  document.getElementById('dlpdf').addEventListener('click', () => {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+    setTimeout(() => window.print(), 120);
+  });
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  const links = [...document.querySelectorAll('#navlinks a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id)); } });
+  }, { threshold: 0.5 });
+  secs.forEach(s => spy.observe(s));
+</script>
+</body>
+</html>
