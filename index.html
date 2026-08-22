@@ -1,867 +1,367 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ananya Raj Khatiwada — Product Designer</title>
-<meta name="description" content="Ananya Raj Khatiwada — Product Designer, UI/UX Designer & Product Manager based in Kathmandu. ~3 years, 50+ digital products across healthcare, gaming, logistics, and AI Fluent Design.">
-<meta name="author" content="Ananya Raj Khatiwada">
-<meta property="og:title" content="Ananya Raj Khatiwada — Product Designer">
-<meta property="og:description" content="Product Designer & Manager. 50+ products. Research to design systems to delivery.">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308060F'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='16' font-weight='700' fill='%23A78BFA' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#08060F; --bg-2:#0B0818; --bg-3:#0E0A1C;
-  --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.07);
-  --glass:rgba(20,15,38,.55); --glass-brd:rgba(255,255,255,.10); --glass-brd-2:rgba(255,255,255,.06);
-  --violet:#8B5CF6; --violet-bright:#A78BFA; --violet-deep:#6D28D9; --lilac:#C4B5FD;
-  --glow:rgba(139,92,246,.55); --glow-soft:rgba(139,92,246,.22);
-  --ink:#ECE9F7; --muted:#A6A1C6; --faint:#6E698D;
-  --ok:#5BE9B0;
-  --display:"Space Grotesk",system-ui,sans-serif;
-  --serif:"Instrument Serif",Georgia,serif;
-  --body:"Inter",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,monospace;
-  --ease:cubic-bezier(.16,1,.3,1); --ease-io:cubic-bezier(.65,.05,.36,1);
-  --max:1280px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
-body.lenis-on{height:auto}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
-::selection{background:var(--violet);color:#fff}
-:focus-visible{outline:2px solid var(--violet-bright);outline-offset:3px;border-radius:6px}
-h1,h2,h3,h4,.display{font-family:var(--display);font-weight:600;letter-spacing:-.02em;line-height:1.02}
-em,.serif{font-family:var(--serif);font-style:italic;letter-spacing:0}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.wrap{max-width:var(--max);margin-inline:auto;padding-inline:clamp(22px,5vw,64px)}
-.vio{color:var(--violet-bright)}
+<meta name="description" content="UI/UX and Product Designer, Product Manager and AI-fluent designer in Kathmandu. Around three years, 50+ products shipped.">
+<link rel="stylesheet" href="css/app.css">
 
-/* ====== AMBIENT BACKDROP ====== */
-.bgfx{position:fixed;inset:0;z-index:-3;overflow:hidden;pointer-events:none;background:
-  radial-gradient(120% 90% at 50% -20%,#160F33 0%,transparent 55%),
-  radial-gradient(80% 60% at 88% 8%,rgba(139,92,246,.16) 0%,transparent 55%),
-  radial-gradient(70% 60% at 6% 78%,rgba(109,40,217,.18) 0%,transparent 55%),
-  linear-gradient(180deg,#08060F 0%,#070510 100%)}
-.blob{position:fixed;border-radius:50%;filter:blur(70px);z-index:-2;pointer-events:none;opacity:.5;will-change:transform}
-.blob.b1{width:520px;height:520px;top:-130px;right:-90px;background:radial-gradient(circle,rgba(139,92,246,.5),transparent 65%)}
-.blob.b2{width:460px;height:460px;bottom:-160px;left:-120px;background:radial-gradient(circle,rgba(109,40,217,.42),transparent 65%)}
-.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-
-/* ====== CUSTOM CURSOR ====== */
-.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;border-radius:50%;mix-blend-mode:difference;will-change:transform}
-.cursor-dot{width:7px;height:7px;background:#fff;margin:-3.5px 0 0 -3.5px}
-.cursor-ring{width:42px;height:42px;border:1.5px solid rgba(255,255,255,.8);margin:-21px 0 0 -21px;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s var(--ease),border-color .3s}
-.cursor-ring.hover{width:74px;height:74px;margin:-37px 0 0 -37px;background:rgba(255,255,255,.08);border-color:transparent}
-.cursor-ring .clabel{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .25s;white-space:nowrap}
-.cursor-ring.hover .clabel{opacity:1}
-@media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
-
-/* ====== LOADER ====== */
-.loader{position:fixed;inset:0;z-index:9000;background:var(--bg);display:grid;place-items:center}
-.loader .l-in{text-align:center}
-.loader .l-name{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.02em;overflow:hidden}
-.loader .l-name span{display:inline-block;transform:translateY(110%)}
-.loader .l-num{font-family:var(--mono);font-size:13px;letter-spacing:.2em;color:var(--faint);margin-top:14px}
-.loader .l-bar{width:min(60vw,320px);height:2px;background:rgba(255,255,255,.1);margin:18px auto 0;overflow:hidden;border-radius:2px}
-.loader .l-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet-deep),var(--violet-bright))}
-
-/* ====== SCROLL PROGRESS ====== */
-.progress{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--violet-deep),var(--violet-bright),var(--lilac));z-index:200;box-shadow:0 0 18px var(--glow)}
-
-/* ====== NAV ====== */
-header.nav{position:fixed;inset:0 0 auto 0;z-index:150;height:72px;display:flex;align-items:center;transition:background .45s var(--ease),backdrop-filter .45s,border-color .45s,height .45s}
-header.nav.scrolled{height:62px;background:rgba(10,8,20,.6);backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid var(--glass-brd-2)}
-.nav-in{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:clamp(22px,5vw,64px);display:flex;align-items:center;justify-content:space-between;gap:24px}
-.logo{display:inline-flex;align-items:center;gap:11px;font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:-.01em}
-.logo .mark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(150deg,var(--violet),var(--violet-deep));font-weight:700;font-size:15px;color:#fff;box-shadow:0 6px 20px var(--glow-soft)}
-.logo .stat{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-left:6px}
-.logo .stat .d{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:blip 2.4s var(--ease) infinite}
-@keyframes blip{0%,100%{opacity:1}50%{opacity:.4}}
-.nav-links{display:flex;align-items:center;gap:30px}
-.nav-links a{font-size:14px;color:var(--muted);font-weight:500;position:relative;transition:color .25s}
-.nav-links a::after{content:"";position:absolute;left:0;bottom:-5px;height:1px;width:0;background:var(--violet-bright);transition:width .3s var(--ease)}
-.nav-links a:hover{color:var(--ink)}.nav-links a:hover::after{width:100%}
-.nav-cta{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--violet),var(--violet-deep));padding:11px 20px;border-radius:999px;box-shadow:0 8px 24px var(--glow-soft);will-change:transform}
-@media (max-width:760px){.nav-links a:not(.nav-cta){display:none}.logo .stat{display:none}}
-
-/* ====== HERO (kinetic editorial — asymmetric, rotating word, tall portrait) ====== */
-.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.16fr .84fr;align-items:center;gap:clamp(28px,4vw,72px);padding:120px clamp(22px,5vw,64px) 96px;max-width:var(--max);margin-inline:auto}
-.hero-aurora{position:absolute;inset:-25% -15% 0 -15%;z-index:0;pointer-events:none;filter:blur(70px);opacity:.5;
-  background:conic-gradient(from 0deg at 62% 42%,rgba(139,92,246,0),rgba(139,92,246,.5),rgba(109,40,217,.18),rgba(196,181,253,.34),rgba(139,92,246,0));
-  animation:aurora 26s linear infinite}
-@keyframes aurora{to{transform:rotate(360deg)}}
-.hero-l{position:relative;z-index:3}
-.eyebrow{display:inline-flex;align-items:center;gap:11px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--lilac);padding:9px 16px;border:1px solid var(--glass-brd);border-radius:999px;background:var(--surface);backdrop-filter:blur(8px)}
-.hero-h1{font-family:var(--display);font-weight:600;font-size:clamp(2.5rem,6vw,5.4rem);line-height:.95;letter-spacing:-.03em;margin:26px 0 0}
-.hl-line{display:block;overflow:hidden;padding:0 .04em}
-.hl-line > span{display:block}
-.js .hl-line > span{transform:translateY(112%)}
-.flip{display:inline-block;position:relative;overflow:hidden;height:1.04em;vertical-align:bottom;line-height:1}
-.flip .flip-w{display:inline-block;font-family:var(--serif);font-style:italic;color:var(--violet-bright);will-change:transform;line-height:1.04}
-.hero .sub{font-family:var(--body);font-size:clamp(1rem,1.3vw,1.18rem);color:var(--muted);max-width:48ch;margin:30px 0 0;line-height:1.65}
-.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;border-radius:999px;padding:15px 26px;will-change:transform;transition:background .3s,border-color .3s}
-.btn .ar{transition:transform .3s var(--ease)}
-.btn:hover .ar{transform:translateX(4px)}
-.btn-p{background:linear-gradient(135deg,var(--violet),var(--violet-deep));color:#fff;box-shadow:0 12px 34px var(--glow-soft)}
-.btn-g{border:1px solid var(--glass-brd);color:var(--ink);background:var(--surface)}
-.btn-g:hover{border-color:var(--violet-bright)}
-.hero-status{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:28px}
-.hero-status .d{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
-/* tall portrait — clip-path reveal + mouse tilt */
-.hero-r{position:relative;z-index:2;display:grid;place-items:center;perspective:1200px}
-.hero-r::before{content:"";position:absolute;width:84%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--glow-soft),transparent 66%);filter:blur(40px);z-index:-1}
-.hero-portrait{position:relative;width:min(100%,360px);aspect-ratio:3/4;border-radius:26px;overflow:hidden;border:1px solid var(--glass-brd);background:linear-gradient(160deg,#1b1338,#0c0918);box-shadow:0 44px 100px rgba(0,0,0,.55),0 0 90px var(--glow-soft);will-change:transform;transform-style:preserve-3d}
-.js .hero-portrait{clip-path:inset(0 0 100% 0)}
-.hero-portrait img{width:100%;height:100%;object-fit:cover}
-.hero-portrait .hp-fallback{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:5rem;color:rgba(196,181,253,.38)}
-.hero-portrait .hp-badge{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(10,8,20,.55);backdrop-filter:blur(10px);border:1px solid var(--glass-brd-2);border-radius:11px;padding:9px 12px}
-.hero-portrait .hp-badge .d{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
-.scrollcue{position:absolute;left:clamp(22px,5vw,64px);bottom:28px;z-index:3;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
-.scrollcue .ln{width:46px;height:1px;background:linear-gradient(90deg,var(--violet-bright),transparent);position:relative;overflow:hidden}
-.scrollcue .ln::after{content:"";position:absolute;left:-46px;top:0;width:46px;height:100%;background:var(--lilac);animation:slide 1.8s var(--ease) infinite}
-@keyframes slide{to{left:46px}}
-
-/* ====== MARQUEE — two slanted bands crossing in one zone ====== */
-.mzone{position:relative;padding:clamp(48px,7vw,98px) 0;overflow:hidden}
-.mband{position:relative;width:118%;margin-left:-9%;white-space:nowrap;overflow:hidden;transform:rotate(-3.6deg)}
-.mband + .mband{margin-top:14px}
-.mband.solid{background:linear-gradient(90deg,var(--violet-deep),var(--violet));border-block:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px var(--glow-soft)}
-.mtrack{display:inline-flex;align-items:center;will-change:transform;animation:marq var(--dur,32s) linear infinite}
-.mband.rev .mtrack{animation-direction:reverse}
-.mzone:hover .mtrack{animation-play-state:paused}
-.mitem{display:inline-flex;align-items:center;gap:24px;padding:13px 24px;font-family:var(--display);font-weight:600;font-size:clamp(1.35rem,3vw,2.4rem);letter-spacing:-.01em;color:var(--ink)}
-.mband.solid .mitem{color:#fff}
-.mband.ghost .mitem{color:transparent;-webkit-text-stroke:1px rgba(196,181,253,.55);text-stroke:1px rgba(196,181,253,.55)}
-.mstar{font-size:.6em}
-.mband.solid .mstar{color:rgba(255,255,255,.7)}
-.mband.ghost .mstar{color:var(--violet-bright)}
-@keyframes marq{to{transform:translateX(-50%)}}
-
-/* ====== SECTION SHELL ====== */
-.section{position:relative;padding-block:clamp(80px,11vw,150px)}
-.kick{display:inline-flex;align-items:center;gap:11px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--violet-bright)}
-.kick::before{content:"";width:26px;height:1px;background:var(--violet-bright)}
-.h2{font-size:clamp(2rem,4.6vw,3.5rem);font-weight:600;margin-top:18px;max-width:18ch;letter-spacing:-.02em}
-.lead{color:var(--muted);font-size:1.12rem;max-width:56ch;margin-top:20px;line-height:1.7}
-.reveal{will-change:transform,opacity}
-.js .reveal{opacity:0;transform:translateY(28px)}
-
-/* ====== ABOUT + STATS ====== */
-.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(34px,5vw,72px);align-items:start;margin-top:50px}
-.about-body p{color:var(--muted);margin-top:18px;max-width:54ch}
-.about-body p strong{color:var(--ink);font-weight:600}
-.about-body .big{font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,3vw,2.2rem);color:var(--ink);line-height:1.25;max-width:20ch;margin-top:0}
-.fact-card{border:1px solid var(--glass-brd);border-radius:20px;padding:28px;background:var(--glass);backdrop-filter:blur(16px);position:sticky;top:96px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.fact{display:flex;justify-content:space-between;gap:18px;padding:15px 0;border-top:1px solid var(--glass-brd-2);font-size:14px}
-.fact:first-child{border-top:0;padding-top:0}
-.fact .k{color:var(--faint);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
-.fact .v{color:var(--ink);text-align:right;font-weight:500}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:64px}
-.stat{border:1px solid var(--glass-brd-2);border-radius:18px;padding:26px 22px;background:var(--surface);transition:transform .4s var(--ease),border-color .4s}
-.stat:hover{transform:translateY(-6px);border-color:rgba(139,92,246,.5)}
-.stat .n{font-family:var(--display);font-weight:600;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1;letter-spacing:-.02em}
-.stat .n .s{color:var(--violet-bright)}
-.stat .l{color:var(--muted);font-size:13.5px;margin-top:12px;max-width:20ch}
-
-/* ====== FEATURED WORK — pinned deck (title left, cards shuffle right) ====== */
-.deck{position:relative;max-width:var(--max);margin-inline:auto;padding-inline:clamp(22px,5vw,64px)}
-.deck-pin{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(250px,.78fr) minmax(0,1.45fr);align-items:center;gap:clamp(28px,4vw,68px);overflow:hidden}
-.deck-head{display:flex;flex-direction:column;gap:14px;align-self:center}
-.deck-head .deck-count{font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--violet-bright);margin-top:8px}
-.deck-stage{position:relative;width:100%;height:min(72vh,540px)}
-/* default (no-JS / flat): simple vertical stacked cards */
-.panel{position:relative;display:block;border-radius:20px;overflow:hidden;border:1px solid var(--glass-brd);min-height:300px;margin-bottom:22px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
-/* deck-on (JS): absolutely placed cards that the timeline shuffles to the right */
-.deck-on .panel{position:absolute;top:0;bottom:0;left:0;right:0;margin:auto;width:min(540px,100%);height:100%;min-height:0;transform-origin:center center;will-change:transform,opacity}
-.panel .p-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
-.panel .p-wm{position:absolute;inset:0;display:grid;place-items:center;z-index:2;font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,6vw,5rem);letter-spacing:-.03em;color:#fff;opacity:.16;text-align:center;padding:0 8%}
-.panel .p-glyph{position:absolute;top:18px;right:20px;z-index:4;width:30px;height:30px;opacity:.9}
-.panel .p-idx{position:absolute;top:18px;left:22px;z-index:4;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.9)}
-.panel .p-info{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:clamp(22px,3vw,40px);background:linear-gradient(0deg,rgba(8,6,15,.9),rgba(8,6,15,.4) 55%,transparent)}
-.panel .p-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.panel .p-tags span{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);border-radius:7px;padding:6px 10px;backdrop-filter:blur(4px)}
-.panel h3{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:-.02em;color:#fff}
-.panel .p-desc{color:rgba(255,255,255,.82);margin-top:12px;max-width:52ch;font-size:1rem}
-.panel .p-cta{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-weight:600;font-size:15px;color:#fff}
-.panel .p-cta svg{width:16px;height:16px;transition:transform .3s var(--ease)}
-.panel:hover .p-cta svg{transform:translateX(4px)}
-/* cover gradients (matched to each case study) */
-.cv-tournaop{background:linear-gradient(135deg,#080B12 0%,#004AAD 50%,#E11D48 100%)}
-.cv-supchar{background:linear-gradient(135deg,#0D1230 0%,#0E7490 46%,#2CB7DF 100%)}
-.cv-specsy{background:linear-gradient(135deg,#1A1340 0%,#0E8C7E 58%,#46DBC8 100%)}
-.cv-quickzy{background:linear-gradient(135deg,#0A1730 0%,#0575E6 56%,#7FB9F5 100%)}
-.cv-chargeghar{background:linear-gradient(135deg,#13112A 0%,#143E22 50%,#2FD37E 100%)}
-.cv-gistfeed{background:linear-gradient(135deg,#1F1330 0%,#7F1D1D 56%,#EBB23F 100%)}
-.cv-manpower{background:linear-gradient(135deg,#1E1B4B 0%,#4338CA 54%,#8B5CF6 100%)}
-.cv-meroseat{background:linear-gradient(135deg,#171A4A 0%,#2563EB 52%,#A78BFA 100%)}
-.cv-callexa{background:linear-gradient(135deg,#161A4B 0%,#2563EB 56%,#6FA8FF 100%)}
-.cv-bookezzy{background:linear-gradient(135deg,#13112A 0%,#0F766E 54%,#37D399 100%)}
-.cv-zedfo{background:linear-gradient(135deg,#1C0A08 0%,#CB0000 52%,#F56900 100%)}
-.cv-astro{background:linear-gradient(135deg,#0C0920 0%,#241C5C 50%,#8B5CF6 100%)}
-
-/* ====== EXPERIENCE TIMELINE ====== */
-.timeline{margin-top:54px;position:relative}
-.timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,var(--violet-bright),var(--glass-brd-2));opacity:.5}
-.tl{position:relative;padding:0 0 44px 44px}
-.tl:last-child{padding-bottom:0}
-.tl .node{position:absolute;left:0;top:6px;width:19px;height:19px;border-radius:50%;background:var(--bg);border:1px solid var(--violet-bright);display:grid;place-items:center}
-.tl .node::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--violet-bright);box-shadow:0 0 12px var(--glow)}
-.tl .when{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--violet-bright)}
-.tl h3{font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:600;margin-top:6px}
-.tl .org{font-size:14px;color:var(--lilac);margin-top:3px;font-family:var(--mono);letter-spacing:.04em}
-.tl p{color:var(--muted);margin-top:12px;max-width:60ch;font-size:.98rem}
-
-/* ====== SKILLS ====== */
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:54px}
-.skill{position:relative;border:1px solid var(--glass-brd-2);border-radius:20px;padding:30px 26px;background:var(--surface);overflow:hidden;transition:transform .45s var(--ease),border-color .45s;will-change:transform}
-.skill::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 100% at var(--mx,50%) var(--my,0%),rgba(139,92,246,.18),transparent 60%);opacity:0;transition:opacity .4s}
-.skill:hover{transform:translateY(-7px);border-color:rgba(139,92,246,.5)}
-.skill:hover::before{opacity:1}
-.skill .sn{font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.1em}
-.skill h3{font-size:1.4rem;font-weight:600;margin-top:14px;position:relative;z-index:2}
-.skill p{color:var(--muted);font-size:.95rem;margin-top:10px;position:relative;z-index:2}
-.skill .ic{position:absolute;top:24px;right:24px;width:26px;height:26px;color:var(--violet-bright);opacity:.7}
-
-/* ====== CONTACT ====== */
-.contact{position:relative}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,5vw,72px);margin-top:50px;align-items:start}
-.contact .big{font-family:var(--display);font-weight:600;font-size:clamp(2rem,4.4vw,3.4rem);letter-spacing:-.02em;line-height:1.05;max-width:14ch}
-.contact .big em{color:var(--violet-bright)}
-.contact-sub{color:var(--muted);margin-top:22px;max-width:42ch}
-.contact-links{margin-top:34px;display:flex;flex-direction:column;gap:2px}
-.clink{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0;border-top:1px solid var(--glass-brd-2);transition:padding .3s var(--ease)}
-.clink:hover{padding-inline:8px}
-.clink .lab{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
-.clink .val{font-size:1.05rem;font-weight:500;transition:color .25s}
-.clink:hover .val{color:var(--violet-bright)}
-form.glassform{border:1px solid var(--glass-brd);border-radius:22px;padding:clamp(24px,3vw,38px);background:var(--glass);backdrop-filter:blur(16px);box-shadow:0 30px 70px rgba(0,0,0,.4)}
-.field{position:relative;margin-bottom:26px}
-.field input,.field textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--glass-brd);padding:14px 2px 10px;color:var(--ink);font-family:var(--body);font-size:1rem;resize:none}
-.field textarea{min-height:90px}
-.field label{position:absolute;left:2px;top:14px;color:var(--faint);font-size:1rem;pointer-events:none;transition:.3s var(--ease)}
-.field input:focus+label,.field input:not(:placeholder-shown)+label,
-.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{top:-12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--violet-bright);font-family:var(--mono)}
-.field .bar{position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--violet-bright);transition:width .35s var(--ease)}
-.field input:focus~.bar,.field textarea:focus~.bar{width:100%}
-.submit{width:100%;justify-content:center;margin-top:6px}
-.form-note{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:16px;text-align:center;letter-spacing:.04em}
-
-/* ====== FOOTER ====== */
-.footer{position:relative;padding:clamp(70px,9vw,120px) clamp(28px,5vw,76px) 0;overflow:hidden;border-top:1px solid var(--glass-brd-2);background:linear-gradient(180deg,#0A0714 0%,#070510 100%)}
-.f-photo{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.f-photo img{width:100%;height:100%;object-fit:cover;object-position:72% 26%;opacity:.65;filter:grayscale(.3) contrast(1.04) brightness(.92);
-  -webkit-mask-image:radial-gradient(130% 120% at 78% 18%,#000 0%,rgba(0,0,0,.5) 44%,transparent 76%);
-  mask-image:radial-gradient(130% 120% at 78% 18%,#000 0%,rgba(0,0,0,.5) 44%,transparent 76%)}
-.f-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 4%,transparent 50%),linear-gradient(180deg,transparent 42%,var(--bg) 98%)}
-.footer-top,.f-word,.f-bottom{position:relative;z-index:2}
-.footer-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
-.f-avail{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);border:1px solid var(--glass-brd);background:var(--surface);border-radius:999px;padding:11px 18px}
-.f-avail .d{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok);animation:blip 2.4s var(--ease) infinite}
-.f-cols{display:flex;gap:clamp(40px,7vw,90px);flex-wrap:wrap}
-.f-col h5{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
-.f-col a{display:block;font-size:15px;color:var(--muted);padding:5px 0;position:relative;width:fit-content;transition:color .25s,padding-left .25s var(--ease)}
-.f-col a::before{content:"→";position:absolute;left:-18px;opacity:0;transition:opacity .25s,left .25s var(--ease);color:var(--violet-bright)}
-.f-col a:hover{color:var(--ink);padding-left:6px}
-.f-col a:hover::before{opacity:1;left:-14px}
-.f-word{margin-top:clamp(40px,6vw,70px);line-height:.82}
-.f-word .w{font-family:var(--display);font-weight:700;font-size:clamp(3.4rem,15vw,13rem);letter-spacing:-.04em;background:linear-gradient(180deg,var(--ink) 0%,rgba(196,181,253,.25) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;transform:translateY(14%)}
-.f-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px 0 34px;border-top:1px solid var(--glass-brd-2);margin-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--faint)}
-
-/* ====== RESPONSIVE ====== */
-@media (max-width:980px){
-  .hero{grid-template-columns:1fr;gap:36px;padding-top:124px;text-align:left}
-  .hero-r{order:-1;justify-self:start}
-  .hero-portrait{width:min(64vw,260px)}
-  .about-grid{grid-template-columns:1fr;gap:40px}
-  .fact-card{position:relative;top:0}
-  .stats{grid-template-columns:1fr 1fr}
-  .deck-pin{grid-template-columns:1fr;min-height:auto;padding:80px 0 30px;gap:24px}
-  .deck-stage{height:auto}
-  .deck-on .panel{position:relative;width:100%;height:auto;min-height:300px;margin-bottom:18px;transform:none!important;opacity:1!important}
-  .skills{grid-template-columns:1fr 1fr}
-  .contact-grid{grid-template-columns:1fr;gap:40px}
-}
-@media (max-width:560px){
-  .stats,.skills{grid-template-columns:1fr}
-}
-
-/* flat capture mode + reduced motion */
-html.flat .loader{display:none}
-html.flat .reveal,html.flat .hl-line>span{opacity:1 !important;transform:none !important}
-html.flat .hero{min-height:auto;padding-top:130px}
-html.flat .hero-portrait{clip-path:none !important}
-html.flat .deck-pin{min-height:auto;display:block;padding:40px 0}
-html.flat .deck-stage{height:auto}
-html.flat .panel{transform:none !important;opacity:1 !important}
-html.flat *{animation:none !important}
-@media (prefers-reduced-motion:reduce){
-  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
-  .js .reveal{opacity:1;transform:none}
-  .js .hl-line>span{transform:none}
-  .hero-portrait{clip-path:none !important}
-  .deck-pin{min-height:auto}
-  .deck-stage{height:auto}
-  .loader{display:none}
-}
-</style>
 </head>
 <body>
-<div class="bgfx"></div>
-<div class="blob b1" data-parallax="0.12"></div>
-<div class="blob b2" data-parallax="-0.1"></div>
-<div class="grain"></div>
-<div class="progress" id="progress"></div>
 
-<!-- CURSOR -->
-<div class="cursor-dot" id="cdot"></div>
-<div class="cursor-ring" id="cring"><span class="clabel" id="clabel"></span></div>
-
-<!-- LOADER -->
+<!-- ============================ LOADER ============================ -->
 <div class="loader" id="loader" aria-hidden="true">
   <div class="l-in">
-    <div class="l-name" id="lname"></div>
+    <div class="l-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20L12 4l7 16M8.2 14h7.6"/></svg>
+    </div>
+    <div class="l-name">Opening file</div>
     <div class="l-bar"><i id="lbar"></i></div>
     <div class="l-num" id="lnum">0%</div>
   </div>
 </div>
 
-<!-- NAV -->
+<div class="prog" id="prog"></div>
+
+<!-- ============================ CANVAS ============================ -->
+<div class="dots" id="dots" aria-hidden="true"></div>
+<div class="wash" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="w3"></i></div>
+<div class="spot" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="ruler top" aria-hidden="true"></div>
+<div class="ruler left" aria-hidden="true"></div>
+<div class="rmark x" id="rmx" aria-hidden="true"></div>
+<div class="rmark y" id="rmy" aria-hidden="true"></div>
+
+<!-- the visitor gets a cursor in the file too -->
+<div class="mycur" id="mycur" aria-hidden="true">
+  <span class="halo"></span>
+  <svg viewBox="0 0 24 24"><path d="M5.5 2.5l13 7.2-5.9 1.6-2.6 5.6-4.5-14.4z" fill="#0ACF83" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>
+  <span class="tag">You</span>
+</div>
+
+<!-- ============================ NAV ============================ -->
 <header class="nav" id="nav">
-  <div class="nav-in">
-    <a href="#top" class="logo" data-cursor>
-      <span class="mark">A</span> ARK
+  <div class="wrap nav-in">
+    <a href="#hero" class="brand" data-cursor>
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20L12 4l7 16M8.2 14h7.6"/></svg>
+      </span>
+      Ananya Raj
     </a>
-    <nav class="nav-links">
-      <a href="#work" data-cursor>Work</a>
-      <a href="#about" data-cursor>About</a>
-      <a href="#experience" data-cursor>Experience</a>
-      <a href="#skills" data-cursor>Skills</a>
-      <a href="assets/Ananya-Raj-Khatiwada-Resume.pdf" target="_blank" rel="noopener" data-cursor download>Résumé</a>
-      <a href="#contact" class="nav-cta" data-cursor data-magnetic>Let's talk
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" data-cursor>About</a></li>
+      <li><a href="#work" data-cursor>Work</a></li>
+      <li><a href="#experience" data-cursor>Experience</a></li>
+      <li><a href="#skills" data-cursor>Skills</a></li>
+      <li><a href="#contact" data-cursor>Contact</a></li>
+      <li><a href="assets/Ananya-Raj-Khatiwada-Resume.pdf" target="_blank" rel="noopener" data-cursor>Resume</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="nav-cta" href="#contact" data-cursor data-magnetic>
+        Let's talk
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6"/></svg></span>
       </a>
-    </nav>
+    </div>
   </div>
 </header>
 
-<main id="top">
+<!-- ============================ LAYERS PANEL ============================ -->
+<aside class="layers" id="layers">
+  <div class="lp-h">
+    <span>Layers</span>
+    <button id="lpClose" aria-label="Collapse layers">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+  </div>
+  <div class="lp-list" id="lpList"></div>
+</aside>
+<button class="lp-tab" id="lpTab" aria-label="Show layers">
+  <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+</button>
 
-<!-- HERO -->
-<section class="hero" id="hero">
-  <div class="hero-aurora" aria-hidden="true"></div>
-  <div class="hero-l">
-    <span class="eyebrow" data-hero>Ananya Raj Khatiwada — Kathmandu, Nepal</span>
-    <h1 class="hero-h1">
-      <span class="hl-line"><span>Designing digital</span></span>
-      <span class="hl-line"><span>products people</span></span>
-      <span class="hl-line"><span class="flip" id="flip"><span class="flip-w">trust.</span></span></span>
-    </h1>
-    <p class="sub" data-hero>UI/UX &amp; Product Designer, Product Manager, and AI Fluent Designer — ~3 years, 50+ products shipped.</p>
-    <div class="hero-cta" data-hero>
-      <a href="#work" class="btn btn-p" data-cursor data-magnetic>View work <span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-      <a href="assets/Ananya-Raj-Khatiwada-Resume.pdf" target="_blank" rel="noopener" class="btn btn-g" data-cursor data-magnetic download>Download CV <span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg></span></a>
-      <a href="#contact" class="btn btn-g" data-cursor data-magnetic>Get in touch</a>
+<!-- ============================ TOOLBAR ============================ -->
+<div class="toolbar" role="toolbar" aria-label="Canvas tools">
+  <button class="tool on" data-tool="move" aria-label="Move">
+    <svg viewBox="0 0 24 24"><path d="M5.5 2.8l12.4 6.9-5.7 1.5-2.5 5.4-4.2-13.8z"/></svg>
+    <span class="tip">Move<b>V</b></span>
+  </button>
+  <button class="tool" data-tool="comment" aria-label="Comment">
+    <svg viewBox="0 0 24 24"><path d="M20 12a7.5 7.5 0 0 1-7.5 7.5H8L4 22v-4.4A7.5 7.5 0 1 1 20 12z"/></svg>
+    <span class="tip">Leave a comment<b>C</b></span>
+  </button>
+  <span class="t-div"></span>
+  <button class="tool on" data-tool="grid" aria-label="Toggle grid">
+    <svg viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M9 4v16M15 4v16"/></svg>
+    <span class="tip">Canvas grid<b>G</b></span>
+  </button>
+  <button class="tool on" data-tool="motion" aria-label="Toggle motion">
+    <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+    <span class="tip">Motion<b>M</b></span>
+  </button>
+</div>
+
+<div class="zoom" aria-hidden="true">
+  <span class="vp" id="vpSize">1440 × 900</span>
+  <span class="pc" id="zoomPc">100%</span>
+</div>
+
+<div class="pins" id="pins" aria-hidden="true"></div>
+
+<main>
+
+<!-- ============================ HERO ============================ -->
+<section class="frame hero" id="hero" data-layer="Cover">
+  <div class="wrap">
+    <span class="fl"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16M8 4v16M16 4v16"/></svg>Cover<span class="dim" id="dimHero">1440 × 900</span></span>
+
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow rv"><i></i>Open to work · Kathmandu, Nepal</span>
+        <h1 class="h1">
+          <span class="ln"><span class="hw">Designing digital</span></span>
+          <span class="ln"><span class="hw">products people</span></span>
+          <span class="ln"><span class="hw"><em class="tail">trust.</em></span></span>
+        </h1>
+        <p class="lede rv d1">UI/UX and Product Designer, Product Manager, and AI-fluent designer. Around three years, more than fifty products shipped across healthcare, logistics, gaming, ecommerce and enterprise software.</p>
+        <div class="hero-cta rv d2">
+          <a href="#work" class="btn btn-p" data-cursor data-magnetic>View work
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+          </a>
+          <a href="assets/Ananya-Raj-Khatiwada-Resume.pdf" target="_blank" rel="noopener" class="btn btn-g" data-cursor data-magnetic>Download CV
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg></span>
+          </a>
+        </div>
+        <dl class="hero-meta rv d3">
+          <div><dt>Role</dt><dd>Product Designer &amp; PM</dd></div>
+          <div><dt>Now</dt><dd>Inflancer Technology</dd></div>
+          <div><dt>Also</dt><dd>Co-founder, Kumari Decors</dd></div>
+          <div><dt>Experience</dt><dd>~3 years</dd></div>
+        </dl>
+      </div>
+
+      <div class="portrait rv d2">
+        <div class="bez sel" data-sel>
+          <div class="core">
+            <img src="assets/hero-image.jpg" alt="Ananya Raj Khatiwada" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/ananya.jpg'}else{this.closest('.portrait').remove()}">
+          </div>
+        </div>
+        <span class="tagpill"><i></i>Open to work</span>
+        <span class="cbadge" title="Component">
+          <svg viewBox="0 0 24 24" fill="var(--f-purple)"><path d="M12 2l3.2 3.2L12 8.4 8.8 5.2 12 2zM5.2 8.8L8.4 12l-3.2 3.2L2 12l3.2-3.2zM18.8 8.8L22 12l-3.2 3.2L15.6 12l3.2-3.2zM12 15.6l3.2 3.2L12 22l-3.2-3.2 3.2-3.2z"/></svg>
+        </span>
+      </div>
     </div>
-    <span class="hero-status" data-hero><span class="d"></span>Open to work</span>
   </div>
-  <div class="hero-r">
-    <div class="hero-portrait" id="heroPortrait">
-      <img src="assets/hero-image.jpg" alt="Ananya Raj Khatiwada" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/ananya.jpg'}else{this.remove()}">
-      <span class="hp-badge"><span class="d"></span>Open to work</span>
-    </div>
-  </div>
-  <div class="scrollcue"><span class="ln"></span>Scroll</div>
 </section>
 
-<!-- MARQUEE 1 — two slanted bands (skills) -->
-<div class="mzone" data-cursor>
+<!-- ============================ MARQUEE ============================ -->
+<div class="mzone" aria-hidden="true">
   <div class="mband solid"><div class="mtrack" style="--dur:34s">
-    <span class="mitem">Product Design <span class="mstar">✦</span> User Research <span class="mstar">✦</span> Roadmapping <span class="mstar">✦</span> System Design <span class="mstar">✦</span> Product Strategy <span class="mstar">✦</span> Design Systems <span class="mstar">✦</span> Prototyping <span class="mstar">✦</span></span>
-    <span class="mitem">Product Design <span class="mstar">✦</span> User Research <span class="mstar">✦</span> Roadmapping <span class="mstar">✦</span> System Design <span class="mstar">✦</span> Product Strategy <span class="mstar">✦</span> Design Systems <span class="mstar">✦</span> Prototyping <span class="mstar">✦</span></span>
+    <span>Product Design <b class="st">◆</b> User Research <b class="st">◆</b> Roadmapping <b class="st">◆</b> System Design <b class="st">◆</b> Product Strategy <b class="st">◆</b> Design Systems <b class="st">◆</b> Prototyping <b class="st">◆</b></span>
+    <span>Product Design <b class="st">◆</b> User Research <b class="st">◆</b> Roadmapping <b class="st">◆</b> System Design <b class="st">◆</b> Product Strategy <b class="st">◆</b> Design Systems <b class="st">◆</b> Prototyping <b class="st">◆</b></span>
   </div></div>
   <div class="mband ghost rev"><div class="mtrack" style="--dur:30s">
-    <span class="mitem">Usability Testing <span class="mstar">✦</span> Wireframing <span class="mstar">✦</span> Interaction Design <span class="mstar">✦</span> Information Architecture <span class="mstar">✦</span> Accessibility <span class="mstar">✦</span> Discovery <span class="mstar">✦</span></span>
-    <span class="mitem">Usability Testing <span class="mstar">✦</span> Wireframing <span class="mstar">✦</span> Interaction Design <span class="mstar">✦</span> Information Architecture <span class="mstar">✦</span> Accessibility <span class="mstar">✦</span> Discovery <span class="mstar">✦</span></span>
+    <span>Usability Testing <b class="st">◆</b> Wireframing <b class="st">◆</b> Interaction Design <b class="st">◆</b> Information Architecture <b class="st">◆</b> Accessibility <b class="st">◆</b> Discovery <b class="st">◆</b></span>
+    <span>Usability Testing <b class="st">◆</b> Wireframing <b class="st">◆</b> Interaction Design <b class="st">◆</b> Information Architecture <b class="st">◆</b> Accessibility <b class="st">◆</b> Discovery <b class="st">◆</b></span>
   </div></div>
 </div>
 
-<!-- ABOUT + STATS -->
-<section class="section wrap" id="about">
-  <span class="kick reveal">About</span>
-  <div class="about-grid">
-    <div class="about-body">
-      <p class="big reveal">I work end to end — from research and discovery to design systems and delivery.</p>
-      <p class="reveal">I'm Ananya, a product designer and manager based in Kathmandu. Over about three years I've contributed to more than <strong>50 digital products</strong> across healthcare, logistics, gaming, ecommerce, education, and enterprise software.</p>
-      <p class="reveal">I started as a UI/UX designer and was promoted to <strong>Product Manager</strong> at Inflancer Technology, where I lead product strategy, coordinate design and engineering, and mentor a small design team. Alongside that I co-founded <strong>Kumari Decors</strong>.</p>
-      <p class="reveal">My craft spans user research, information architecture, interaction design, and design systems. I lean on <strong>AI-fluent workflows</strong> to move faster without losing the detail that makes a product feel considered.</p>
-    </div>
-    <aside>
-      <div class="fact-card reveal">
-        <div class="fact"><span class="k">Based in</span><span class="v">Kathmandu, Nepal</span></div>
-        <div class="fact"><span class="k">Experience</span><span class="v">~3 years</span></div>
-        <div class="fact"><span class="k">Now</span><span class="v">Product Manager,<br>Inflancer Technology</span></div>
-        <div class="fact"><span class="k">Also</span><span class="v">Co-founder,<br>Kumari Decors</span></div>
-        <div class="fact"><span class="k">Education</span><span class="v">BIM, Thames<br>International College</span></div>
-        <div class="fact"><span class="k">Status</span><span class="v">Open to work</span></div>
+<!-- ============================ ABOUT ============================ -->
+<section class="frame" id="about" data-layer="About">
+  <div class="wrap">
+    <span class="fl rv"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16M8 4v16M16 4v16"/></svg>About<span class="dim">1240 × auto</span></span>
+
+    <div class="about-grid">
+      <div class="about-body">
+        <p class="big rv scrub" id="scrubLine">I work end to end, from research and discovery through design systems to delivery.</p>
+        <p class="rv d1">I am Ananya, a product designer and manager based in Kathmandu. Over about three years I have contributed to more than <strong>50 digital products</strong> across healthcare, logistics, gaming, ecommerce, education and enterprise software.</p>
+        <p class="rv d2">I started as a UI/UX designer and was promoted to <strong>Product Manager</strong> at Inflancer Technology, where I lead product strategy, coordinate design and engineering, and mentor a small design team. Alongside that I co-founded <strong>Kumari Decors</strong>.</p>
+        <p class="rv d3">My craft spans user research, information architecture, interaction design and design systems. I lean on <strong>AI-fluent workflows</strong> to move faster without losing the detail that makes a product feel considered.</p>
       </div>
-    </aside>
-  </div>
-  <div class="stats">
-    <div class="stat reveal"><div class="n"><span class="ct" data-to="3">0</span><span class="s">yrs</span></div><div class="l">Designing &amp; managing products</div></div>
-    <div class="stat reveal"><div class="n"><span class="ct" data-to="50">0</span><span class="s">+</span></div><div class="l">Digital products contributed to</div></div>
-    <div class="stat reveal"><div class="n"><span class="ct" data-to="100">0</span><span class="s">K+</span></div><div class="l">Daily active users at peak</div></div>
-    <div class="stat reveal"><div class="n"><span class="ct" data-to="1">0</span><span class="s">M+</span></div><div class="l">App downloads shipped</div></div>
+      <aside class="facts rv d2">
+        <div class="bez sel" data-sel>
+          <div class="core">
+            <div class="fact"><span class="k">Based in</span><span class="v">Kathmandu, Nepal</span></div>
+            <div class="fact"><span class="k">Experience</span><span class="v">~3 years</span></div>
+            <div class="fact"><span class="k">Now</span><span class="v">Product Manager,<br>Inflancer Technology</span></div>
+            <div class="fact"><span class="k">Also</span><span class="v">Co-founder,<br>Kumari Decors</span></div>
+            <div class="fact"><span class="k">Education</span><span class="v">BIM, Thames<br>International College</span></div>
+            <div class="fact"><span class="k">Status</span><span class="v">Open to work</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="stats">
+      <div class="stat rv sel" data-sel><div class="n"><span class="ct" data-to="3">0</span><span class="s">yrs</span></div><div class="l">Designing and managing products</div></div>
+      <div class="stat rv d1 sel" data-sel><div class="n"><span class="ct" data-to="50">0</span><span class="s">+</span></div><div class="l">Digital products contributed to</div></div>
+      <div class="stat rv d2 sel" data-sel><div class="n"><span class="ct" data-to="100">0</span><span class="s">K+</span></div><div class="l">Daily active users at peak</div></div>
+      <div class="stat rv d3 sel" data-sel><div class="n"><span class="ct" data-to="1">0</span><span class="s">M+</span></div><div class="l">App downloads shipped</div></div>
+    </div>
   </div>
 </section>
 
-<!-- FEATURED WORK — pinned deck -->
-<section class="deck" id="work">
+<!-- ============================ WORK / PINNED DECK ============================ -->
+<section class="deck frame" id="work" data-layer="Work">
   <div class="deck-pin">
     <div class="deck-head">
-      <span class="kick">Selected work</span>
-      <h2 class="h2">Five products, one through-line: <em>clarity.</em></h2>
+      <span class="fl"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16M8 4v16M16 4v16"/></svg>Work<span class="dim">5 frames</span></span>
+      <h2 class="h2">Five products, one through-line: <em class="acc">clarity.</em></h2>
       <span class="deck-count" id="deckCount">01 / 05</span>
     </div>
-    <div class="deck-stage" id="deckStage">
-      <!-- panels injected by JS from PROJECTS -->
-    </div>
+    <div class="deck-stage" id="deckStage"></div>
   </div>
 </section>
 
-<!-- MARQUEE 2 — two slanted bands (how I help) -->
-<div class="mzone" data-cursor>
-  <div class="mband ghost"><div class="mtrack" style="--dur:31s">
-    <span class="mitem">Product Thinking <span class="mstar">✦</span> Design Systems <span class="mstar">✦</span> AI Fluent Design <span class="mstar">✦</span> Prompt Engineering <span class="mstar">✦</span> Team Leadership <span class="mstar">✦</span></span>
-    <span class="mitem">Product Thinking <span class="mstar">✦</span> Design Systems <span class="mstar">✦</span> AI Fluent Design <span class="mstar">✦</span> Prompt Engineering <span class="mstar">✦</span> Team Leadership <span class="mstar">✦</span></span>
+<!-- ============================ MARQUEE ============================ -->
+<div class="mzone" aria-hidden="true">
+  <div class="mband solid"><div class="mtrack" style="--dur:34s">
+    <span>Product Thinking <b class="st">◆</b> Design Systems <b class="st">◆</b> AI Fluent Design <b class="st">◆</b> Prompt Engineering <b class="st">◆</b> Team Leadership <b class="st">◆</b></span>
+    <span>Product Thinking <b class="st">◆</b> Design Systems <b class="st">◆</b> AI Fluent Design <b class="st">◆</b> Prompt Engineering <b class="st">◆</b> Team Leadership <b class="st">◆</b></span>
   </div></div>
-  <div class="mband solid rev"><div class="mtrack" style="--dur:35s">
-    <span class="mitem">Client Management <span class="mstar">✦</span> Product Strategy <span class="mstar">✦</span> Open to Work <span class="mstar">✦</span> Available Now <span class="mstar">✦</span> Let's Build <span class="mstar">✦</span></span>
-    <span class="mitem">Client Management <span class="mstar">✦</span> Product Strategy <span class="mstar">✦</span> Open to Work <span class="mstar">✦</span> Available Now <span class="mstar">✦</span> Let's Build <span class="mstar">✦</span></span>
+  <div class="mband ghost rev"><div class="mtrack" style="--dur:30s">
+    <span>Client Management <b class="st">◆</b> Product Strategy <b class="st">◆</b> Open to Work <b class="st">◆</b> Available Now <b class="st">◆</b> Let's Build <b class="st">◆</b></span>
+    <span>Client Management <b class="st">◆</b> Product Strategy <b class="st">◆</b> Open to Work <b class="st">◆</b> Available Now <b class="st">◆</b> Let's Build <b class="st">◆</b></span>
   </div></div>
 </div>
 
-<!-- EXPERIENCE -->
-<section class="section wrap" id="experience">
-  <span class="kick reveal">Experience</span>
-  <h2 class="h2 reveal">A short, fast career.</h2>
-  <div class="timeline">
-    <div class="tl reveal">
-      <span class="node"></span>
-      <span class="when">Now</span>
-      <h3>Product Manager → from UI/UX Designer</h3>
-      <div class="org">Inflancer Technology</div>
-      <p>Promoted from UI/UX Designer to Product Manager on the strength of delivery and leadership. I own product strategy and discovery, coordinate design and engineering, run roadmaps and prioritization, and mentor a small design team across multiple live products.</p>
-    </div>
-    <div class="tl reveal">
-      <span class="node"></span>
-      <span class="when">Alongside</span>
-      <h3>UX Designer</h3>
-      <div class="org">Freelance</div>
-      <p>Collaborating with clients across various platforms to deliver UX and product design solutions, focusing on usability, user research, and creating intuitive digital experiences that enhance customer satisfaction and product performance.</p>
-    </div>
-    <div class="tl reveal">
-      <span class="node"></span>
-      <span class="when">Alongside</span>
-      <h3>Co-founder</h3>
-      <div class="org">Kumari Decors</div>
-      <p>Co-founded a decor venture, shaping brand, product, and the customer experience end to end — the entrepreneurial counterpart to my product work.</p>
-    </div>
-    <div class="tl reveal">
-      <span class="node"></span>
-      <span class="when">Earlier</span>
-      <h3>UI/UX Designer</h3>
-      <div class="org">Codynn</div>
-      <p>First design role: UI/UX across early-stage products, building the research-to-interface habits that the rest of my work is built on.</p>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section class="section wrap" id="skills">
-  <span class="kick reveal">What I bring</span>
-  <h2 class="h2 reveal">Six things I'm fluent in.</h2>
-  <div class="skills" id="skillgrid">
-    <!-- cards injected by JS -->
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="section wrap contact" id="contact">
-  <span class="kick reveal">Contact</span>
-  <div class="contact-grid">
-    <div>
-      <p class="big reveal">Let's build something <em>worth shipping.</em></p>
-      <p class="contact-sub reveal">Open to work and new projects. Tell me what you're building and I'll tell you how I can help.</p>
-      <div class="contact-links reveal">
-        <a class="clink" href="mailto:Ananyark.khatiwada@gmail.com" data-cursor><span class="lab">Email</span><span class="val">Ananyark.khatiwada@gmail.com</span></a>
-        <a class="clink" href="https://wa.me/9779821170107" target="_blank" rel="noopener" data-cursor><span class="lab">WhatsApp</span><span class="val">+977 982 117 0107</span></a>
-        <a class="clink" href="https://www.linkedin.com/in/ananya-raj-khatiwada" target="_blank" rel="noopener" data-cursor><span class="lab">LinkedIn</span><span class="val">/ananya-raj-khatiwada</span></a>
-        <a class="clink" href="assets/Ananya-Raj-Khatiwada-Resume.pdf" target="_blank" rel="noopener" data-cursor download><span class="lab">Résumé</span><span class="val">Download CV (PDF)</span></a>
+<!-- ============================ EXPERIENCE ============================ -->
+<section class="frame" id="experience" data-layer="Experience">
+  <div class="wrap">
+    <span class="fl rv"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16M8 4v16M16 4v16"/></svg>Experience<span class="dim">4 layers</span></span>
+    <h2 class="h2 rv">A short, fast career.</h2>
+    <div class="timeline" id="timeline">
+      <div class="tl rv">
+        <span class="node"></span>
+        <span class="when">Now</span>
+        <h3>Product Manager, from UI/UX Designer</h3>
+        <div class="org">Inflancer Technology</div>
+        <p>Promoted from UI/UX Designer to Product Manager on the strength of delivery and leadership. I own product strategy and discovery, coordinate design and engineering, run roadmaps and prioritization, and mentor a small design team across multiple live products.</p>
+      </div>
+      <div class="tl rv">
+        <span class="node"></span>
+        <span class="when">Alongside</span>
+        <h3>UX Designer</h3>
+        <div class="org">Freelance</div>
+        <p>Collaborating with clients across various platforms to deliver UX and product design solutions, focusing on usability, user research, and creating intuitive digital experiences that enhance customer satisfaction and product performance.</p>
+      </div>
+      <div class="tl rv">
+        <span class="node"></span>
+        <span class="when">Alongside</span>
+        <h3>Co-founder</h3>
+        <div class="org">Kumari Decors</div>
+        <p>Co-founded a decor venture, shaping brand, product and the customer experience end to end, the entrepreneurial counterpart to my product work.</p>
+      </div>
+      <div class="tl rv">
+        <span class="node"></span>
+        <span class="when">Earlier</span>
+        <h3>UI/UX Designer</h3>
+        <div class="org">Codynn</div>
+        <p>First design role: UI/UX across early-stage products, building the research-to-interface habits that the rest of my work is built on.</p>
       </div>
     </div>
-    <form class="glassform reveal" id="contactForm">
-      <div class="field"><input type="text" id="cf-name" placeholder=" " required><label for="cf-name">Your name</label><span class="bar"></span></div>
-      <div class="field"><input type="email" id="cf-email" placeholder=" " required><label for="cf-email">Email</label><span class="bar"></span></div>
-      <div class="field"><textarea id="cf-msg" placeholder=" " required></textarea><label for="cf-msg">Tell me about your project</label><span class="bar"></span></div>
-      <button type="submit" class="btn btn-p submit" data-cursor data-magnetic>Send message <span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
-      <p class="form-note" id="formNote">Opens your email app — no data is stored.</p>
-    </form>
   </div>
 </section>
 
-<!-- FOOTER -->
+<!-- ============================ SKILLS ============================ -->
+<section class="frame" id="skills" data-layer="Skills">
+  <div class="wrap">
+    <span class="fl rv"><svg viewBox="0 0 24 24"><path d="M12 2l3.2 3.2L12 8.4 8.8 5.2 12 2zM5.2 8.8L8.4 12l-3.2 3.2L2 12l3.2-3.2zM18.8 8.8L22 12l-3.2 3.2L15.6 12l3.2-3.2zM12 15.6l3.2 3.2L12 22l-3.2-3.2 3.2-3.2z" fill="currentColor" stroke="none"/></svg>Components<span class="dim">7 published</span></span>
+    <h2 class="h2 rv">Seven things I am fluent in.</h2>
+    <div class="bento" id="bento"></div>
+  </div>
+</section>
+
+<!-- ============================ CONTACT ============================ -->
+<section class="frame" id="contact" data-layer="Contact">
+  <div class="wrap">
+    <span class="fl rv"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16M8 4v16M16 4v16"/></svg>Contact<span class="dim">1240 × auto</span></span>
+    <div class="c-grid">
+      <div>
+        <p class="c-big rv">Let's build something <em class="acc">worth shipping.</em></p>
+        <p class="c-sub rv d1">Open to work and new projects. Tell me what you are building and I will tell you how I can help.</p>
+        <div class="clinks rv d2">
+          <a class="clink" href="mailto:Ananyark.khatiwada@gmail.com" data-cursor><span class="lab">Email</span><span class="val">Ananyark.khatiwada@gmail.com</span></a>
+          <a class="clink" href="https://wa.me/9779821170107" target="_blank" rel="noopener" data-cursor><span class="lab">WhatsApp</span><span class="val">+977 982 117 0107</span></a>
+          <a class="clink" href="https://www.linkedin.com/in/ananya-raj-khatiwada" target="_blank" rel="noopener" data-cursor><span class="lab">LinkedIn</span><span class="val">/ananya-raj-khatiwada</span></a>
+          <a class="clink" href="assets/Ananya-Raj-Khatiwada-Resume.pdf" target="_blank" rel="noopener" data-cursor><span class="lab">Resume</span><span class="val">Download CV (PDF)</span></a>
+        </div>
+      </div>
+      <div class="formcard rv d2">
+        <div class="bez sel" data-sel>
+          <form class="core" id="contactForm">
+            <div class="field"><input type="text" id="cf-name" placeholder=" " required><label for="cf-name">Your name</label></div>
+            <div class="field"><input type="email" id="cf-email" placeholder=" " required><label for="cf-email">Email</label></div>
+            <div class="field"><textarea id="cf-msg" placeholder=" " required></textarea><label for="cf-msg">Tell me about your project</label></div>
+            <button type="submit" class="btn btn-p" data-cursor data-magnetic>Send message
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6"/></svg></span>
+            </button>
+            <p class="formnote" id="formNote">Opens your email app. Nothing is stored.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FOOTER ============================ -->
 <footer class="footer">
   <div class="f-photo" aria-hidden="true"><img src="assets/img2.jpg" alt="" onerror="this.closest('.f-photo').remove()"></div>
-  <div class="footer-top">
-    <div class="f-cols">
-      <div class="f-col reveal">
-        <h5>Sitemap</h5>
-        <a href="#work" data-cursor>Work</a>
-        <a href="#about" data-cursor>About</a>
-        <a href="#experience" data-cursor>Experience</a>
-        <a href="#contact" data-cursor>Contact</a>
-      </div>
-      <div class="f-col reveal">
-        <h5>Elsewhere</h5>
-        <a href="https://www.linkedin.com/in/ananya-raj-khatiwada" target="_blank" rel="noopener" data-cursor>LinkedIn</a>
-        <a href="mailto:Ananyark.khatiwada@gmail.com" data-cursor>Email</a>
-        <a href="https://wa.me/9779821170107" target="_blank" rel="noopener" data-cursor>WhatsApp</a>
-      </div>
+  <div class="wrap f-in">
+
+    <div class="f-top">
+      <nav class="f-cols">
+        <div class="f-col rv d1">
+          <h5>Sitemap</h5>
+          <a href="#about" data-cursor>About</a>
+          <a href="#work" data-cursor>Work</a>
+          <a href="#experience" data-cursor>Experience</a>
+          <a href="#skills" data-cursor>Skills</a>
+          <a href="#contact" data-cursor>Contact</a>
+        </div>
+        <div class="f-col rv d2">
+          <h5>Elsewhere</h5>
+          <a href="https://www.linkedin.com/in/ananya-raj-khatiwada" target="_blank" rel="noopener" data-cursor>LinkedIn</a>
+          <a href="mailto:Ananyark.khatiwada@gmail.com" data-cursor>Email</a>
+          <a href="https://wa.me/9779821170107" target="_blank" rel="noopener" data-cursor>WhatsApp</a>
+        </div>
+        <div class="f-col rv d3">
+          <h5>File</h5>
+          <a href="assets/Ananya-Raj-Khatiwada-Resume.pdf" target="_blank" rel="noopener" data-cursor>Resume (PDF)</a>
+          <a href="#hero" data-cursor>Back to cover</a>
+        </div>
+      </nav>
+
+      <aside class="f-promo rv d2">
+        <div class="fp-lockup">
+          <img class="fp-logo" src="assets/kumari-logo.svg" alt="" aria-hidden="true" loading="lazy" width="508" height="554">
+          <h3 class="fp-title">Kumari Decors</h3>
+        </div>
+        <p class="fp-sub">Bringing culture to life</p>
+        <a class="btn btn-p fp-cta" href="https://www.kumaridecors.com/en" target="_blank" rel="noopener" data-cursor data-magnetic>
+          Visit Kumari Decors
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </a>
+      </aside>
     </div>
-  </div>
-  <div class="f-word reveal"><span class="w">Ananya Raj Khatiwada</span></div>
-  <div class="f-bottom">
-    <span>© 2024 Ananya Raj Khatiwada</span>
-    <span>Designed &amp; built with care · Kathmandu</span>
+
+    <div class="f-word rv"><span>Ananya Raj Khatiwada</span></div>
+
+    <div class="f-bot">
+      <span>© 2026 Ananya Raj Khatiwada</span>
+      <span>Designed and built with care · Kathmandu</span>
+    </div>
   </div>
 </footer>
 
 </main>
 
-<!-- LIBS -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-<script>
-(function(){
-  "use strict";
-  var reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
-  var params = new URLSearchParams(location.search);
-  var FLAT = params.get("flat")==="1";
-  if(FLAT) document.documentElement.classList.add("flat");
-  document.documentElement.classList.add("js");
-  var fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
-
-  /* ===== PROJECT DATA ===== */
-  var PROJECTS = [
-    {slug:"tournaop", name:"TournaOP", cv:"cv-tournaop", glyph:"controller", category:"Mobile app + admin", industry:"Gaming & Esports", role:"Product Designer & PM", desc:"A competitive gaming platform for Free Fire, PUBG and Mobile Legends: match rooms, wallets, screenshot verification and a top-up store. Scaled from a spreadsheet to 1M+ downloads."},
-    {slug:"supchar", name:"Supchar", cv:"cv-supchar", glyph:"health", category:"Multi-surface Ecosystem", industry:"Digital Healthcare", role:"Product Designer", desc:"A connected healthcare ecosystem for Nepal: patient app, doctor app and web, pharmacy panel and super admin, plus a bidding marketplace that makes pharmacies compete to fill a prescription."},
-    {slug:"quickzy", name:"Quickzy", cv:"cv-quickzy", glyph:"panel", category:"Desktop SaaS", industry:"Business Software", role:"UI/UX Designer & PM", desc:"A business management platform: inventory, sales, purchasing, accounts, projects and an online store in one desktop web application."},
-    {slug:"zedfo", name:"Zedfo", cv:"cv-zedfo", glyph:"cart", category:"Three mobile apps", industry:"On-demand Delivery", role:"Product Designer & PM", desc:"An all-in-one ordering app for food, groceries, everyday products and medicine, with a vendor app and a rider app behind it. Launched with 5,000+ downloads in the first few weeks."},
-    {slug:"astro", name:"Astro App", cv:"cv-astro", glyph:"star", category:"Mobile App", industry:"Astrology / Lifestyle", role:"UI/UX Designer & PM", desc:"A trusted, all-in-one astrology platform: verified experts, live sessions, and guided remedies — ancient guidance in a modern orbit."}
-  ];
-  var GLYPHS = {
-    controller:'<path d="M7 12h4M9 10v4M15.5 11.5h.01M18 13.5h.01" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="3" y="7" width="18" height="10" rx="5" stroke="#fff" stroke-width="1.6"/>',
-    health:'<path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
-    glasses:'<circle cx="7" cy="14" r="3.2" stroke="#fff" stroke-width="1.6"/><circle cx="17" cy="14" r="3.2" stroke="#fff" stroke-width="1.6"/><path d="M10.2 14h3.6M3.8 14l1.5-4h2M20.2 14l-1.5-4h-2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
-    panel:'<rect x="3" y="4.5" width="18" height="15" rx="2" stroke="#fff" stroke-width="1.6"/><path d="M3 9h18M9 9v10.5" stroke="#fff" stroke-width="1.6"/>',
-    bolt:'<path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>',
-    article:'<rect x="5" y="4" width="14" height="16" rx="2" stroke="#fff" stroke-width="1.6"/><path d="M8 9h8M8 12h8M8 15h5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
-    people:'<circle cx="9" cy="9" r="3" stroke="#fff" stroke-width="1.6"/><path d="M4 19c0-2.8 2.2-5 5-5s5 2.2 5 5M16 6.5a2.8 2.8 0 0 1 0 5.4M18 19c0-2 .9-3.6-1.5-4.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
-    cart:'<path d="M3 5h2.2l2.3 9.5h9.2L19 8H7" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="18.5" r="1.5" stroke="#fff" stroke-width="1.6"/><circle cx="16.5" cy="18.5" r="1.5" stroke="#fff" stroke-width="1.6"/>',
-    bus:'<rect x="4" y="5" width="16" height="12" rx="2" stroke="#fff" stroke-width="1.6"/><path d="M4 12h16M8 17v2M16 17v2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="14.5" r="1" fill="#fff"/><circle cx="16" cy="14.5" r="1" fill="#fff"/>',
-    phone:'<path d="M6.5 4.5 9 4l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5-.5 2.5A2 2 0 0 1 17 19 13 13 0 0 1 5 7a2 2 0 0 1 1.5-2.5Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>',
-    pin:'<path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="#fff" stroke-width="1.6"/>',
-    star:'<path d="M12 3.5 14.4 9l5.6.5-4.3 3.7 1.4 5.5L12 16.9 6.9 18.7l1.4-5.5L4 9.5 9.6 9 12 3.5Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>'
-  };
-  var SKILLS = [
-    {n:"01", t:"UX Design", d:"Flows, IA, interaction design, and usability testing that make products obvious to use."},
-    {n:"02", t:"Product Design", d:"End-to-end UI for web and mobile, plus the design systems that keep it consistent."},
-    {n:"03", t:"Product Management", d:"Strategy, discovery, roadmaps, and prioritization through to delivery."},
-    {n:"04", t:"AI Fluent Design", d:"Building AI into the design and research workflow so teams ship faster."},
-    {n:"05", t:"Research", d:"Interviews, competitive analysis, and journey mapping that ground every decision."},
-    {n:"06", t:"Strategy & Leadership", d:"Aligning business goals, stakeholders, and a small design team toward one outcome."}
-  ];
-
-  /* ===== BUILD DECK PANELS ===== */
-  var TOTAL = (PROJECTS.length<10?"0":"")+PROJECTS.length;
-  var stageEl = document.getElementById("deckStage");
-  PROJECTS.forEach(function(p,i){
-    var num = (i+1<10?"0":"")+(i+1);
-    var a = document.createElement("a");
-    a.className = "panel "+p.cv;
-    a.href = "projects/"+p.slug+".html";
-    a.target = "_blank";
-    a.rel = "noopener";
-    a.setAttribute("data-cursor","");
-    a.setAttribute("data-cursor-label","View case");
-    a.setAttribute("aria-label",p.name+" case study");
-    a.innerHTML =
-      '<img class="p-img" src="assets/work-'+p.slug+'.jpg" alt="'+p.name+'" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'assets/work-'+p.slug+'.png\'}else{this.remove()}">'+
-      '<span class="p-wm">'+p.name+'</span>'+
-      '<svg class="p-glyph" viewBox="0 0 24 24" fill="none">'+(GLYPHS[p.glyph]||"")+'</svg>'+
-      '<span class="p-idx">'+num+' / '+TOTAL+'</span>'+
-      '<div class="p-info">'+
-        '<div class="p-tags"><span>'+p.category+'</span><span>'+p.industry+'</span><span>'+p.role+'</span></div>'+
-        '<h3>'+p.name+'</h3>'+
-        '<p class="p-desc">'+p.desc+'</p>'+
-        '<span class="p-cta">View case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>'+
-      '</div>';
-    stageEl.appendChild(a);
-  });
-
-  /* ===== BUILD SKILL CARDS ===== */
-  var sg = document.getElementById("skillgrid");
-  SKILLS.forEach(function(s){
-    var d = document.createElement("div");
-    d.className = "skill reveal";
-    d.setAttribute("data-cursor","");
-    d.innerHTML = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'+
-      '<div class="sn">'+s.n+'</div><h3>'+s.t+'</h3><p>'+s.d+'</p>';
-    sg.appendChild(d);
-  });
-  // pointer glow on skill cards
-  if(fine){
-    sg.querySelectorAll(".skill").forEach(function(card){
-      card.addEventListener("pointermove",function(e){
-        var r=card.getBoundingClientRect();
-        card.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");
-        card.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%");
-      });
-    });
-  }
-
-  /* ===== CONTACT FORM (mailto) ===== */
-  var form = document.getElementById("contactForm");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
-    var n=encodeURIComponent(document.getElementById("cf-name").value||"");
-    var em=encodeURIComponent(document.getElementById("cf-email").value||"");
-    var m=document.getElementById("cf-msg").value||"";
-    var body=encodeURIComponent(m+"\n\n— "+decodeURIComponent(n)+" ("+decodeURIComponent(em)+")");
-    document.getElementById("formNote").textContent="Opening your email app…";
-    location.href="mailto:Ananyark.khatiwada@gmail.com?subject="+encodeURIComponent("Project enquiry from "+decodeURIComponent(n))+"&body="+body;
-  });
-
-  /* ===== CUSTOM CURSOR ===== */
-  if(fine && !FLAT){
-    var dot=document.getElementById("cdot"), ring=document.getElementById("cring"), clabel=document.getElementById("clabel");
-    var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,dx=mx,dy=my;
-    addEventListener("pointermove",function(e){mx=e.clientX;my=e.clientY;});
-    function cloop(){dx+=(mx-dx)*.9;dy+=(my-dy)*.9;rx+=(mx-rx)*.18;ry+=(my-ry)*.18;
-      dot.style.transform="translate("+dx+"px,"+dy+"px)";
-      ring.style.transform="translate("+rx+"px,"+ry+"px)";
-      requestAnimationFrame(cloop);}
-    requestAnimationFrame(cloop);
-    document.addEventListener("pointerover",function(e){
-      var t=e.target.closest("[data-cursor]");
-      if(t){ring.classList.add("hover");clabel.textContent=t.getAttribute("data-cursor-label")||"";}
-    });
-    document.addEventListener("pointerout",function(e){
-      var t=e.target.closest("[data-cursor]");
-      if(t && !e.relatedTarget?.closest?.("[data-cursor]")){ring.classList.remove("hover");clabel.textContent="";}
-    });
-  } else {
-    document.getElementById("cdot").style.display="none";
-    document.getElementById("cring").style.display="none";
-  }
-
-  /* ===== MAGNETIC BUTTONS ===== */
-  if(fine && !reduce){
-    document.querySelectorAll("[data-magnetic]").forEach(function(el){
-      var str=0.4;
-      el.addEventListener("pointermove",function(e){
-        var r=el.getBoundingClientRect();
-        var x=(e.clientX-(r.left+r.width/2))*str;
-        var y=(e.clientY-(r.top+r.height/2))*str;
-        el.style.transform="translate("+x+"px,"+y+"px)";
-      });
-      el.addEventListener("pointerleave",function(){el.style.transform="translate(0,0)";});
-    });
-  }
-
-  /* ===== NAV + PROGRESS ===== */
-  var nav=document.getElementById("nav"), prog=document.getElementById("progress");
-  function onScroll(y){
-    nav.classList.toggle("scrolled", y>30);
-    var h=document.documentElement.scrollHeight-innerHeight;
-    prog.style.width=(h>0?(y/h*100):0)+"%";
-  }
-
-  /* ===== LOADER ===== */
-  function runLoader(cb){
-    var ln=document.getElementById("lname");
-    "Ananya Raj Khatiwada".split("").forEach(function(ch){
-      var s=document.createElement("span"); s.textContent=(ch===" "?" ":ch); ln.appendChild(s);
-    });
-    if(reduce || FLAT){ document.getElementById("loader").style.display="none"; cb&&cb(); return; }
-    var bar=document.getElementById("lbar"), num=document.getElementById("lnum"), loader=document.getElementById("loader");
-    if(window.gsap){
-      var tl=gsap.timeline({onComplete:function(){cb&&cb();}});
-      tl.to(ln.querySelectorAll("span"),{y:0,duration:.7,ease:"power3.out",stagger:.025},0)
-        .to(bar,{width:"100%",duration:1.1,ease:"power2.inOut"},.1)
-        .to({v:0},{v:100,duration:1.1,ease:"power2.inOut",onUpdate:function(){num.textContent=Math.round(this.targets()[0].v)+"%";}},.1)
-        .to(loader,{yPercent:-100,duration:.8,ease:"power4.inOut"},"+=.15")
-        .set(loader,{display:"none"});
-    } else { loader.style.display="none"; cb&&cb(); }
-  }
-
-  /* ===== ANIMATIONS ===== */
-  function initAnims(){
-    if(reduce || FLAT || !window.gsap || !window.ScrollTrigger){
-      document.querySelectorAll(".ct").forEach(function(el){el.textContent=el.getAttribute("data-to");});
-      addEventListener("scroll",function(){onScroll(window.scrollY);},{passive:true}); onScroll(window.scrollY);
-      return;
-    }
-    gsap.registerPlugin(ScrollTrigger);
-
-    /* rotating hero word */
-    var flipTimer=null;
-    function startFlip(){
-      var el=document.getElementById("flip"); if(!el) return;
-      var w=el.querySelector(".flip-w");
-      var words=["trust.","love.","rely on.","remember."];
-      var idx=0;
-      function next(){
-        idx=(idx+1)%words.length;
-        gsap.to(w,{yPercent:-115,opacity:0,duration:.42,ease:"power2.in",onComplete:function(){
-          w.textContent=words[idx]; gsap.set(w,{yPercent:115,opacity:1});
-          gsap.to(w,{yPercent:0,duration:.55,ease:"power3.out"});
-        }});
-      }
-      if(flipTimer) clearInterval(flipTimer);
-      flipTimer=setInterval(next,2300);
-    }
-
-    /* DECK timeline — shrink current to top-left, slide next in from bottom-right */
-    function initDeck(){
-      var stage=document.getElementById("deckStage"); if(!stage) return;
-      var panels=gsap.utils.toArray(stage.querySelectorAll(".panel"));
-      var N=panels.length; if(!N) return;
-      if(window.innerWidth<=980) return; // mobile keeps the simple stacked layout
-      stage.classList.add("deck-on");
-      var S=0.3, m=14;
-      function sw(){return stage.clientWidth;}
-      function sh(){return stage.clientHeight;}
-      function pw(){return panels[0].offsetWidth;}
-      function ph(){return panels[0].offsetHeight;}
-      /* park to the TOP-RIGHT of the stage, fanned downward */
-      function parkX(i){return (sw()/2)-m-(pw()*S)/2 - i*12;}
-      function parkY(i){return -(sh()/2)+m+(ph()*S)/2 + i*14;}
-      panels.forEach(function(p,i){
-        p.style.zIndex=i+1;
-        /* autoAlpha (opacity + visibility) so off-screen panels can't intercept clicks */
-        if(i===0) gsap.set(p,{x:0,y:0,scale:1,autoAlpha:1,rotate:0});
-        else gsap.set(p,{x:0,y:sh()*0.5,scale:.92,autoAlpha:0,rotate:0});
-      });
-      var dc=document.getElementById("deckCount");
-      var dtl=gsap.timeline({scrollTrigger:{
-        trigger:".deck-pin", start:"top top",
-        end:function(){return "+="+((N-1)*Math.round(window.innerHeight*0.85));},
-        pin:".deck-pin", scrub:.7, invalidateOnRefresh:true, anticipatePin:1,
-        onUpdate:function(self){ if(dc){var idx=Math.min(N-1,Math.round(self.progress*(N-1)));dc.textContent=((idx+1<10?"0":"")+(idx+1))+" / "+((N<10?"0":"")+N);} }
-      }});
-      for(var i=0;i<N-1;i++){(function(i){
-        dtl.to(panels[i],{x:function(){return parkX(i);},y:function(){return parkY(i);},scale:S,rotate:2+i*0.3,ease:"power2.inOut",duration:1},i)
-           .to(panels[i+1],{x:0,y:0,scale:1,autoAlpha:1,rotate:0,ease:"power2.inOut",duration:1},i);
-      })(i);}
-    }
-
-    /* Lenis smooth scroll */
-    var lenis=null;
-    if(window.Lenis){
-      lenis=new Lenis({duration:1.1,easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t));},smoothWheel:true});
-      lenis.on("scroll",function(e){ ScrollTrigger.update(); onScroll(e.scroll||window.scrollY); });
-      gsap.ticker.add(function(time){ lenis.raf(time*1000); });
-      gsap.ticker.lagSmoothing(0);
-      document.body.classList.add("lenis-on");
-    } else {
-      addEventListener("scroll",function(){onScroll(window.scrollY);},{passive:true});
-    }
-    // anchor links via Lenis
-    document.querySelectorAll('a[href^="#"]').forEach(function(a){
-      a.addEventListener("click",function(e){
-        var id=a.getAttribute("href"); if(id.length<2)return;
-        var tgt=document.querySelector(id); if(!tgt)return;
-        e.preventDefault();
-        if(lenis) lenis.scrollTo(tgt,{offset:-70,duration:1.2}); else tgt.scrollIntoView({behavior:"smooth"});
-      });
-    });
-
-    /* hero entrance — headline clip-reveal, portrait clip-reveal, supporting fade-up */
-    var tl=gsap.timeline({delay:.1});
-    tl.to(".hl-line > span",{y:0,duration:.95,ease:"power4.out",stagger:.12},0)
-      .fromTo("#heroPortrait",{clipPath:"inset(0 0 100% 0)"},{clipPath:"inset(0 0 0% 0)",duration:1.1,ease:"power3.inOut"},.25)
-      .from("[data-hero]",{y:24,opacity:0,duration:.9,ease:"power3.out",stagger:.09},.2)
-      .add(startFlip,"-=.2");
-
-    /* portrait mouse-tilt (desktop) */
-    var portrait=document.getElementById("heroPortrait");
-    if(portrait && fine){
-      var hr=portrait.parentElement;
-      hr.addEventListener("pointermove",function(e){
-        var r=hr.getBoundingClientRect();
-        var rx=((e.clientY-r.top)/r.height-.5)*-10;
-        var ry=((e.clientX-r.left)/r.width-.5)*12;
-        gsap.to(portrait,{rotateX:rx,rotateY:ry,duration:.5,ease:"power2.out",overwrite:"auto"});
-      });
-      hr.addEventListener("pointerleave",function(){gsap.to(portrait,{rotateX:0,rotateY:0,duration:.6,ease:"power3.out"});});
-    }
-
-    /* reveals */
-    gsap.utils.toArray(".reveal").forEach(function(el){
-      gsap.to(el,{y:0,opacity:1,duration:.9,ease:"power3.out",
-        scrollTrigger:{trigger:el,start:"top 88%"}});
-    });
-
-    /* count-ups */
-    document.querySelectorAll(".ct").forEach(function(el){
-      var to=+el.getAttribute("data-to");
-      ScrollTrigger.create({trigger:el,start:"top 90%",once:true,onEnter:function(){
-        gsap.fromTo(el,{innerText:0},{innerText:to,duration:1.4,ease:"power2.out",snap:{innerText:1},
-          onUpdate:function(){el.textContent=Math.round(el.innerText);}});
-      }});
-    });
-
-    /* parallax */
-    gsap.utils.toArray("[data-parallax]").forEach(function(el){
-      var sp=parseFloat(el.getAttribute("data-parallax"))||.1;
-      gsap.to(el,{yPercent:sp*100,ease:"none",
-        scrollTrigger:{trigger:el.closest("section")||document.body,start:"top bottom",end:"bottom top",scrub:true}});
-    });
-
-    /* DECK — pin & shuffle: current panel shrinks to top-left, next slides in from bottom-right */
-    initDeck();
-
-    /* hero parallax out */
-    gsap.to(".hero-l",{yPercent:-9,opacity:.55,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
-    gsap.to(".hero-portrait",{yPercent:8,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
-
-    ScrollTrigger.refresh();
-    onScroll(window.scrollY);
-  }
-
-  /* boot — initialize the site immediately and independently; the loader is a
-     cosmetic overlay. A hard timeout force-clears it so a throttled rAF ticker
-     (background tab, slow device, headless preview) can never trap the page. */
-  function boot(){
-    initAnims();
-    runLoader();
-    setTimeout(function(){ var l=document.getElementById("loader"); if(l) l.style.display="none"; }, 3400);
-  }
-  if(document.readyState==="complete") boot();
-  else addEventListener("load", boot);
-})();
-</script>
+<script src="js/app.js"></script>
 </body>
 </html>
