@@ -196,15 +196,17 @@ header.nav.scrolled{height:62px;background:rgba(10,8,20,.6);backdrop-filter:blur
 .panel .p-cta svg{width:16px;height:16px;transition:transform .3s var(--ease)}
 .panel:hover .p-cta svg{transform:translateX(4px)}
 /* cover gradients (matched to each case study) */
-.cv-tournaop{background:linear-gradient(135deg,#2A1A4A 0%,#6D28D9 44%,#7C3AED 100%)}
-.cv-supchar{background:linear-gradient(135deg,#1A1340 0%,#0E7490 60%,#2DD4A7 100%)}
+.cv-tournaop{background:linear-gradient(135deg,#080B12 0%,#004AAD 50%,#E11D48 100%)}
+.cv-supchar{background:linear-gradient(135deg,#0D1230 0%,#0E7490 46%,#2CB7DF 100%)}
 .cv-specsy{background:linear-gradient(135deg,#1A1340 0%,#0E8C7E 58%,#46DBC8 100%)}
+.cv-quickzy{background:linear-gradient(135deg,#0A1730 0%,#0575E6 56%,#7FB9F5 100%)}
 .cv-chargeghar{background:linear-gradient(135deg,#13112A 0%,#143E22 50%,#2FD37E 100%)}
 .cv-gistfeed{background:linear-gradient(135deg,#1F1330 0%,#7F1D1D 56%,#EBB23F 100%)}
 .cv-manpower{background:linear-gradient(135deg,#1E1B4B 0%,#4338CA 54%,#8B5CF6 100%)}
 .cv-meroseat{background:linear-gradient(135deg,#171A4A 0%,#2563EB 52%,#A78BFA 100%)}
 .cv-callexa{background:linear-gradient(135deg,#161A4B 0%,#2563EB 56%,#6FA8FF 100%)}
 .cv-bookezzy{background:linear-gradient(135deg,#13112A 0%,#0F766E 54%,#37D399 100%)}
+.cv-zedfo{background:linear-gradient(135deg,#1C0A08 0%,#CB0000 52%,#F56900 100%)}
 .cv-astro{background:linear-gradient(135deg,#0C0920 0%,#241C5C 50%,#8B5CF6 100%)}
 
 /* ====== EXPERIENCE TIMELINE ====== */
@@ -427,8 +429,8 @@ html.flat *{animation:none !important}
   <div class="deck-pin">
     <div class="deck-head">
       <span class="kick">Selected work</span>
-      <h2 class="h2">Ten products, one through-line: <em>clarity.</em></h2>
-      <span class="deck-count" id="deckCount">01 / 10</span>
+      <h2 class="h2">Five products, one through-line: <em>clarity.</em></h2>
+      <span class="deck-count" id="deckCount">01 / 05</span>
     </div>
     <div class="deck-stage" id="deckStage">
       <!-- panels injected by JS from PROJECTS -->
@@ -562,24 +564,21 @@ html.flat *{animation:none !important}
 
   /* ===== PROJECT DATA ===== */
   var PROJECTS = [
-    {slug:"tournaop", name:"TournaOP", cv:"cv-tournaop", glyph:"controller", category:"Mobile · Platform", industry:"Gaming & Esports", role:"Product Designer & PM", desc:"Gaming tournament and rewards platform. Led product scaling, migration, and growth to 100K+ daily users and 1M+ downloads."},
-    {slug:"supchar", name:"Supchar", cv:"cv-supchar", glyph:"health", category:"Multi-app Ecosystem", industry:"Healthcare", role:"UI/UX Designer", desc:"A digital healthcare ecosystem: patient app, doctor app, and a medical-institute admin panel in one connected system."},
-    {slug:"specsy", name:"Specsy", cv:"cv-specsy", glyph:"glasses", category:"AR Commerce", industry:"Eyewear / Retail", role:"Product Designer", desc:"AR-powered eyewear commerce with a virtual try-on, prescription management, and a complete buying flow."},
-    {slug:"chargeghar", name:"ChargeGhar", cv:"cv-chargeghar", glyph:"bolt", category:"App + Admin", industry:"Hardware / IoT", role:"Product Designer", desc:"A power-bank rental platform: subscription app, admin panel, and real-time asset tracking for hardware in the field."},
-    {slug:"gistfeed", name:"GistFeed", cv:"cv-gistfeed", glyph:"article", category:"Mobile App", industry:"News & Media", role:"UI/UX Designer", desc:"A gamified news app that turns staying informed into a habit, with a reading loop that rewards consistency."},
-    {slug:"manpower", name:"Manpower SAAS", cv:"cv-manpower", glyph:"people", category:"SaaS Dashboard", industry:"Enterprise / HR", role:"Product Designer", desc:"A workforce management SaaS that gives operations teams one place to plan, assign, and track their people."},
-    {slug:"meroseat", name:"Mero Seat", cv:"cv-meroseat", glyph:"bus", category:"Mobile App", industry:"Travel / Mobility", role:"UI/UX Designer", desc:"Bus seat booking with route discovery and an interactive seat picker built for the realities of local travel."},
-    {slug:"callexa", name:"CallExa", cv:"cv-callexa", glyph:"phone", category:"Mobile App", industry:"Communication", role:"Product Designer", desc:"A smart calling app built around call intent, giving people a cleaner way to manage who reaches them."},
-    {slug:"bookezzy", name:"BookEzzy", cv:"cv-bookezzy", glyph:"pin", category:"Mobile App", industry:"Travel / Hospitality", role:"UI/UX Designer", desc:"Hotel booking for Nepal: discovery, rooms, and a booking flow tuned for how people plan local trips."},
+    {slug:"tournaop", name:"TournaOP", cv:"cv-tournaop", glyph:"controller", category:"Mobile app + admin", industry:"Gaming & Esports", role:"Product Designer & PM", desc:"A competitive gaming platform for Free Fire, PUBG and Mobile Legends: match rooms, wallets, screenshot verification and a top-up store. Scaled from a spreadsheet to 1M+ downloads."},
+    {slug:"supchar", name:"Supchar", cv:"cv-supchar", glyph:"health", category:"Multi-surface Ecosystem", industry:"Digital Healthcare", role:"Product Designer", desc:"A connected healthcare ecosystem for Nepal: patient app, doctor app and web, pharmacy panel and super admin, plus a bidding marketplace that makes pharmacies compete to fill a prescription."},
+    {slug:"quickzy", name:"Quickzy", cv:"cv-quickzy", glyph:"panel", category:"Desktop SaaS", industry:"Business Software", role:"UI/UX Designer & PM", desc:"A business management platform: inventory, sales, purchasing, accounts, projects and an online store in one desktop web application."},
+    {slug:"zedfo", name:"Zedfo", cv:"cv-zedfo", glyph:"cart", category:"Three mobile apps", industry:"On-demand Delivery", role:"Product Designer & PM", desc:"An all-in-one ordering app for food, groceries, everyday products and medicine, with a vendor app and a rider app behind it. Launched with 5,000+ downloads in the first few weeks."},
     {slug:"astro", name:"Astro App", cv:"cv-astro", glyph:"star", category:"Mobile App", industry:"Astrology / Lifestyle", role:"UI/UX Designer & PM", desc:"A trusted, all-in-one astrology platform: verified experts, live sessions, and guided remedies — ancient guidance in a modern orbit."}
   ];
   var GLYPHS = {
     controller:'<path d="M7 12h4M9 10v4M15.5 11.5h.01M18 13.5h.01" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="3" y="7" width="18" height="10" rx="5" stroke="#fff" stroke-width="1.6"/>',
     health:'<path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
     glasses:'<circle cx="7" cy="14" r="3.2" stroke="#fff" stroke-width="1.6"/><circle cx="17" cy="14" r="3.2" stroke="#fff" stroke-width="1.6"/><path d="M10.2 14h3.6M3.8 14l1.5-4h2M20.2 14l-1.5-4h-2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+    panel:'<rect x="3" y="4.5" width="18" height="15" rx="2" stroke="#fff" stroke-width="1.6"/><path d="M3 9h18M9 9v10.5" stroke="#fff" stroke-width="1.6"/>',
     bolt:'<path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>',
     article:'<rect x="5" y="4" width="14" height="16" rx="2" stroke="#fff" stroke-width="1.6"/><path d="M8 9h8M8 12h8M8 15h5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
     people:'<circle cx="9" cy="9" r="3" stroke="#fff" stroke-width="1.6"/><path d="M4 19c0-2.8 2.2-5 5-5s5 2.2 5 5M16 6.5a2.8 2.8 0 0 1 0 5.4M18 19c0-2 .9-3.6-1.5-4.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+    cart:'<path d="M3 5h2.2l2.3 9.5h9.2L19 8H7" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="18.5" r="1.5" stroke="#fff" stroke-width="1.6"/><circle cx="16.5" cy="18.5" r="1.5" stroke="#fff" stroke-width="1.6"/>',
     bus:'<rect x="4" y="5" width="16" height="12" rx="2" stroke="#fff" stroke-width="1.6"/><path d="M4 12h16M8 17v2M16 17v2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="14.5" r="1" fill="#fff"/><circle cx="16" cy="14.5" r="1" fill="#fff"/>',
     phone:'<path d="M6.5 4.5 9 4l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5-.5 2.5A2 2 0 0 1 17 19 13 13 0 0 1 5 7a2 2 0 0 1 1.5-2.5Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>',
     pin:'<path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="#fff" stroke-width="1.6"/>',
@@ -595,6 +594,7 @@ html.flat *{animation:none !important}
   ];
 
   /* ===== BUILD DECK PANELS ===== */
+  var TOTAL = (PROJECTS.length<10?"0":"")+PROJECTS.length;
   var stageEl = document.getElementById("deckStage");
   PROJECTS.forEach(function(p,i){
     var num = (i+1<10?"0":"")+(i+1);
@@ -610,7 +610,7 @@ html.flat *{animation:none !important}
       '<img class="p-img" src="assets/work-'+p.slug+'.jpg" alt="'+p.name+'" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'assets/work-'+p.slug+'.png\'}else{this.remove()}">'+
       '<span class="p-wm">'+p.name+'</span>'+
       '<svg class="p-glyph" viewBox="0 0 24 24" fill="none">'+(GLYPHS[p.glyph]||"")+'</svg>'+
-      '<span class="p-idx">'+num+' / 10</span>'+
+      '<span class="p-idx">'+num+' / '+TOTAL+'</span>'+
       '<div class="p-info">'+
         '<div class="p-tags"><span>'+p.category+'</span><span>'+p.industry+'</span><span>'+p.role+'</span></div>'+
         '<h3>'+p.name+'</h3>'+
@@ -769,7 +769,7 @@ html.flat *{animation:none !important}
         trigger:".deck-pin", start:"top top",
         end:function(){return "+="+((N-1)*Math.round(window.innerHeight*0.85));},
         pin:".deck-pin", scrub:.7, invalidateOnRefresh:true, anticipatePin:1,
-        onUpdate:function(self){ if(dc){var idx=Math.min(N-1,Math.round(self.progress*(N-1)));dc.textContent=((idx+1<10?"0":"")+(idx+1))+" / "+N;} }
+        onUpdate:function(self){ if(dc){var idx=Math.min(N-1,Math.round(self.progress*(N-1)));dc.textContent=((idx+1<10?"0":"")+(idx+1))+" / "+((N<10?"0":"")+N);} }
       }});
       for(var i=0;i<N-1;i++){(function(i){
         dtl.to(panels[i],{x:function(){return parkX(i);},y:function(){return parkY(i);},scale:S,rotate:2+i*0.3,ease:"power2.inOut",duration:1},i)
